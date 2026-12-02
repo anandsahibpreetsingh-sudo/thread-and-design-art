@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSaved } from "./saved";
+import RugMark from "./RugMark";
 
 const NAV = [
   { href: "/shop", label: "Shop all" },
@@ -40,6 +41,7 @@ export default function Header() {
           </svg>
         </button>
         <Link href="/" className="logo" onClick={() => setOpen(false)}>
+          <RugMark width={48} bg="transparent" className="logo-mark" />
           THREAD <i>&amp;</i> DESIGN ART
         </Link>
         <nav className="nav" aria-label="Main">
