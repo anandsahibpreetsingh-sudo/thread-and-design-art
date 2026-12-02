@@ -30,7 +30,11 @@ export function describe(item) {
       item.material ? `, in ${item.material.toLowerCase()}` : ""
     }${item.size ? `, size ${item.size}` : ""}.`
   );
-  bits.push(TECH[item.technique] || TECH["Other handmade"]);
+  if (/namda/i.test(item.name))
+    bits.push(
+      "A namda is made by hand-felting layers of wool into a dense, soft mat; the design is then chain-stitched by hand with a hooked needle (ari), stitch by stitch."
+    );
+  else bits.push(TECH[item.technique] || TECH["Other handmade"]);
   if (item.era) bits.push("A vintage or antique-style piece with established character.");
   bits.push(CATEGORY_USE[item.category] || "");
   bits.push(
