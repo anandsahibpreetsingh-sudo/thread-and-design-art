@@ -47,6 +47,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hdr-right { justify-self: end; display: flex; gap: 6px; }
 .logo { font-family: var(--serif); font-size: 24px; letter-spacing: 0.22em; font-weight: 500; white-space: nowrap; color: var(--ink); }
 .logo i { font-style: normal; color: var(--brass); }
+.logo { display: inline-flex; align-items: center; gap: 12px; }
+.logo-seal { flex: none; }
+.ftr-seal { display: block; margin-bottom: 16px; }
+@media (max-width: 520px) { .logo-seal { width: 30px; height: 30px; } .logo { gap: 8px; } }
+@media (max-width: 400px) { .logo-seal { display: none; } }
 .logo.sm { font-size: 18px; margin-bottom: 14px; color: #f3eee5; }
 .nav { display: none; }
 .icon-btn { background: none; border: 0; padding: 8px; display: inline-flex; position: relative; color: var(--ink); }

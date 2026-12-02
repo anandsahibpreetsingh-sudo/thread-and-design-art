@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSaved } from "./saved";
+import Seal from "./Seal";
 
 const NAV = [
   { href: "/shop", label: "Shop all" },
@@ -40,6 +41,7 @@ export default function Header() {
           </svg>
         </button>
         <Link href="/" className="logo" onClick={() => setOpen(false)}>
+          <Seal size={38} className="logo-seal" />
           THREAD <i>&amp;</i> DESIGN ART
         </Link>
         <nav className="nav" aria-label="Main">
