@@ -21,6 +21,7 @@ export function imgUrl(code, size = "794xN") {
 }
 
 const KEYWORDS = [
+  ["Namda", /namda/i],
   ["Tree of Life", /tree of life/i],
   ["Kandinsky", /kandin?sky|kandisky/i],
   ["Aubusson", /aubusson/i],
