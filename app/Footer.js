@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { SHOP_URL, CONTACT } from "./catalog";
-import Seal from "./Seal";
 
 const PINTEREST = "https://in.pinterest.com/Threadandesignart/";
 
@@ -9,7 +8,6 @@ export default function Footer() {
     <footer className="ftr">
       <div className="wrap ftr-grid">
         <div>
-          <Seal size={96} full label ink="#f3eee5" brass="#c9a876" bg="transparent" className="ftr-seal" />
           <p className="logo sm">
             THREAD <i>&amp;</i> DESIGN ART
           </p>
