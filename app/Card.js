@@ -12,8 +12,8 @@ export default function Card({ item }) {
     <article className="card">
       <div className="thumb">
         <Link href={`/product/${item.id}`} aria-label={item.title}>
-          <img className="i1" src={imgUrl(a)} alt={item.title} loading="lazy" />
-          {b && <img className="i2" src={imgUrl(b)} alt="" loading="lazy" />}
+          <img className="i1" src={imgUrl(a)} alt={item.pageTitle} loading="lazy" />
+          {b && <img className="i2" src={imgUrl(b)} alt={`${item.pageTitle}, detail view`} loading="lazy" />}
         </Link>
         {item.isNew && <span className="badge">New</span>}
         <button
@@ -29,7 +29,7 @@ export default function Card({ item }) {
         </button>
       </div>
       <div className="meta">
-        <h3><Link href={`/product/${item.id}`}>{item.name}</Link></h3>
+        <h3><Link href={`/product/${item.id}`}>{item.pageTitle}</Link></h3>
         <p className="sub">{item.sub}</p>
         {item.size && <p className="size">{item.size}</p>}
         <a className="btn-line" href={href} target="_blank" rel="noopener noreferrer">

@@ -44,7 +44,7 @@ export function describe(item) {
 }
 
 export function shortTitle(item) {
-  return [item.name, item.size, item.sub && `(${item.sub})`].filter(Boolean).join(" ");
+  return item.pageTitle;
 }
 
 export function related(item, n = 4) {
