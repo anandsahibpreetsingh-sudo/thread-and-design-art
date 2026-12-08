@@ -1,0 +1,208 @@
+import Link from "next/link";
+import Card from "../Card";
+import { LISTINGS, CONTACT } from "../catalog";
+import { SITE_URL } from "../seo";
+
+// Shared by /collections/[slug] and its numbered pages /collections/[slug]/page/[n].
+// Every product is linked from one of these static pages, so search engines can reach all of them.
+export const PER_PAGE = 48;
+
+export const PAGES = {
+  "kashmiri-rugs": {
+    h1: "Handmade Kashmiri Rugs",
+    metaTitle: "Handmade Kashmiri Rugs | Chain Stitch, Hand-Tufted & Vintage",
+    lede: "Hand-embroidered, hand-tufted and vintage rugs made by artisans in Kashmir, shipped to homes around the world.",
+    filter: (l) => l.category === "Rugs",
+    body: [
+      "Every rug in this collection is made by hand in Kashmir. Many are chain-stitch rugs, embroidered loop by loop with a hooked needle in wool or silk; others are hand-tufted or hand-knotted, and a few are vintage pieces. You will find runners, small accent rugs and large room-size rugs in florals, medallions, Suzani, Aubusson, Kilim and modern abstract designs.",
+      "Not sure which size or colour suits your room? Message us. We can make almost any design to order, in the size and colours you need, and we ship worldwide.",
+    ],
+    faq: [
+      ["Are these rugs really handmade?", "Yes. Each rug is made by hand by artisans in Kashmir, whether it is chain-stitched, hand-tufted or hand-knotted."],
+      ["Can I order a custom size or design?", "Yes. We can make almost any design on request, in custom sizes and colours. Message us on WhatsApp with your idea."],
+      ["Do you ship internationally?", "Yes. We ship worldwide, and you check out securely on Etsy."],
+    ],
+  },
+  "chain-stitch-rugs": {
+    h1: "Chain Stitch Rugs",
+    metaTitle: "Handmade Chain Stitch Rugs from Kashmir",
+    lede: "Embroidered, not woven: chain-stitch rugs worked stitch by stitch in wool and silk.",
+    filter: (l) => l.category === "Rugs" && l.technique === "Chain stitch",
+    body: [
+      "A chain-stitch rug is embroidered by hand. A hooked needle draws loop after loop of wool or silk through a cotton base cloth until the design fills in. The result is a soft, textured rug with a distinctive looped surface, a craft Kashmir has practised for generations.",
+      "Anand Creations, the family business behind Thread and Design Art, has exported chain-stitch products since 1998. Read how a chain-stitch rug is made, or browse the designs below.",
+    ],
+    faq: [
+      ["What is a chain-stitch rug?", "A rug embroidered by hand with a hooked needle, which forms a continuous chain of loops on a base cloth, instead of being woven on a loom."],
+      ["What are chain-stitch rugs made of?", "Mostly wool, and some in silk or a wool and silk blend, worked on a cotton base."],
+      ["Can chain-stitch rugs be made in custom designs?", "Yes. We make custom designs and sizes to order."],
+    ],
+    craft: true,
+  },
+  "chain-stitch-cushion-covers": {
+    h1: "Chain Stitch Cushion Covers",
+    metaTitle: "Handmade Kashmiri Chain Stitch Cushion Covers",
+    lede: "Hand-embroidered Kashmiri cushion and pillow covers in silk and wool.",
+    filter: (l) => l.category === "Cushion covers",
+    body: [
+      "These cushion covers are embroidered by hand in Kashmir in chain stitch, in florals, paisleys, cranes and abstract designs. They add colour and texture to a sofa, bed or reading chair, and they make a thoughtful gift.",
+      "Looking for a set, a particular colour or a different size? Message us and we will make it for you.",
+    ],
+    faq: [
+      ["Are the covers hand-embroidered?", "Yes. Each cover is embroidered by hand in chain stitch by artisans in Kashmir."],
+      ["Can you make a set or custom colours?", "Yes. Send us a message with the colours and sizes you need."],
+      ["Do you ship worldwide?", "Yes. We ship to customers all over the world, with secure checkout on Etsy."],
+    ],
+  },
+  "pashmina-shawls": {
+    h1: "Handcrafted Pashmina Shawls",
+    metaTitle: "Handcrafted Kashmiri Pashmina Shawls & Scarves",
+    lede: "Soft, light pashmina shawls and scarves from Kashmir, some with delicate embroidery.",
+    filter: (l) => l.category === "Pashmina",
+    body: [
+      "Pashmina is the fine undercoat of mountain goats, spun and woven by hand in Kashmir. The result is a shawl that is very soft, light and warm. Some of our pieces are finished with embroidery.",
+      "Learn how a pashmina shawl is made and how to care for it, or browse the pieces below.",
+    ],
+    faq: [
+      ["What is pashmina?", "Pashmina is the fine, soft undercoat wool of mountain goats, traditionally spun and woven by hand in Kashmir."],
+      ["How should I care for a pashmina shawl?", "Dry clean or hand wash gently in cool water, and store it folded in a breathable bag."],
+      ["Do you ship pashmina worldwide?", "Yes, we ship worldwide, with secure checkout on Etsy."],
+    ],
+    craft: "pashmina",
+  },
+};
+
+export const itemsFor = (slug) => LISTINGS.filter(PAGES[slug].filter);
+export const pageCount = (slug) => Math.max(1, Math.ceil(itemsFor(slug).length / PER_PAGE));
+export const pagePath = (slug, n) => (n <= 1 ? `/collections/${slug}` : `/collections/${slug}/page/${n}`);
+
+export function collectionParams() {
+  const out = [];
+  for (const slug of Object.keys(PAGES)) for (let n = 2; n <= pageCount(slug); n++) out.push({ slug, n: String(n) });
+  return out;
+}
+
+export function collectionMetadata(slug, n = 1) {
+  const p = PAGES[slug];
+  if (!p) return {};
+  const total = pageCount(slug);
+  if (n < 1 || n > total) return {};
+  const suffix = n > 1 ? ` – Page ${n} of ${total}` : "";
+  return {
+    title: p.metaTitle + suffix,
+    description: n > 1 ? `${p.lede} Page ${n} of ${total}.` : p.lede,
+    alternates: { canonical: pagePath(slug, n) },
+  };
+}
+
+function Pager({ slug, n, total }) {
+  if (total < 2) return null;
+  return (
+    <nav className="pager" aria-label="Collection pages">
+      {n > 1 && <Link href={pagePath(slug, n - 1)} rel="prev">← Previous</Link>}
+      {Array.from({ length: total }, (_, i) => i + 1).map((k) =>
+        k === n ? (
+          <b key={k} aria-current="page">{k}</b>
+        ) : (
+          <Link key={k} href={pagePath(slug, k)}>{k}</Link>
+        )
+      )}
+      {n < total && <Link href={pagePath(slug, n + 1)} rel="next">Next →</Link>}
+    </nav>
+  );
+}
+
+export default function CollectionView({ slug, n = 1 }) {
+  const p = PAGES[slug];
+  const items = itemsFor(slug);
+  const total = pageCount(slug);
+  const shown = items.slice((n - 1) * PER_PAGE, n * PER_PAGE);
+  const first = n === 1;
+  const craftHref = p.craft === "pashmina" ? "/craft/pashmina" : "/craft/chain-stitch-rugs";
+  const url = `${SITE_URL}${pagePath(slug, n)}`;
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: first ? p.h1 : `${p.h1} – Page ${n}`,
+      url,
+      description: p.lede,
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: items.length,
+        itemListElement: shown.map((it, i) => ({
+          "@type": "ListItem",
+          position: (n - 1) * PER_PAGE + i + 1,
+          url: `${SITE_URL}/product/${it.id}`,
+          name: it.pageTitle,
+        })),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: p.h1, item: `${SITE_URL}${pagePath(slug, 1)}` },
+        ...(first ? [] : [{ "@type": "ListItem", position: 3, name: `Page ${n}` }]),
+      ],
+    },
+  ];
+  if (first)
+    ld.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    });
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <section className="page-head">
+        <p className="eyebrow">Collection{first ? "" : ` · Page ${n} of ${total}`}</p>
+        <h1>{first ? p.h1 : `${p.h1}, page ${n}`}</h1>
+        <p className="lede">{p.lede}</p>
+      </section>
+      {first && (
+        <section className="wrap prose">
+          {p.body.map((t, i) => (
+            <p key={i}>{t}</p>
+          ))}
+          {p.craft && (
+            <p>
+              <Link href={craftHref} className="btn-line">How it is made</Link>
+            </p>
+          )}
+        </section>
+      )}
+      <section className="wrap section">
+        <p className="center muted">
+          Showing {(n - 1) * PER_PAGE + 1}–{(n - 1) * PER_PAGE + shown.length} of {items.length} designs
+        </p>
+        <div className="grid">
+          {shown.map((it) => (
+            <Card key={it.id} item={it} />
+          ))}
+        </div>
+        <Pager slug={slug} n={n} total={total} />
+        <p className="center mt">
+          <Link href="/shop" className="btn">See all {LISTINGS.length} listings, with filters</Link>
+        </p>
+      </section>
+      {first && (
+        <section className="wrap prose">
+          <h2>Frequently asked questions</h2>
+          {p.faq.map(([q, a]) => (
+            <div key={q}>
+              <h3>{q}</h3>
+              <p>{a}</p>
+            </div>
+          ))}
+          <p>
+            Questions? <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>.
+          </p>
+        </section>
+      )}
+    </>
+  );
+}
