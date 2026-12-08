@@ -6,9 +6,9 @@ import RugMark from "./RugMark";
 
 const NAV = [
   { href: "/shop", label: "Shop all" },
-  { href: "/shop?cat=Rugs", label: "Rugs" },
-  { href: "/shop?cat=Cushion%20covers", label: "Cushion covers" },
-  { href: "/shop?cat=Pashmina", label: "Pashmina" },
+  { href: "/collections/kashmiri-rugs", label: "Rugs" },
+  { href: "/collections/chain-stitch-cushion-covers", label: "Cushion covers" },
+  { href: "/collections/pashmina-shawls", label: "Pashmina" },
   { href: "/craft/chain-stitch-rugs", label: "Chain-stitch rugs" },
   { href: "/craft/pashmina", label: "Pashmina shawls" },
   { href: "/about", label: "About us" },

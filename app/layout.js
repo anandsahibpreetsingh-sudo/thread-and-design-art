@@ -42,7 +42,7 @@ const jsonLd = {
       description: DESC,
       email: CONTACT.email,
       telephone: CONTACT.phone,
-      foundingDate: "2000",
+      foundingDate: "1998",
       areaServed: "Worldwide",
       sameAs: [CONTACT.instagram, SHOP_URL, "https://in.pinterest.com/Threadandesignart/"],
     },

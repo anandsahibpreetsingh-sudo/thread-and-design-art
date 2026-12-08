@@ -4,7 +4,8 @@ import { SHOP_URL, CONTACT } from "../catalog";
 export const metadata = {
   title: "About us",
   description:
-    "Thread and Design Art carries forward Anand Creations, a Kashmiri handicraft exporter since 2000 and one of the leading chain-stitch exporters in India.",
+    "Thread and Design Art carries forward Anand Creations, a Kashmiri handicraft exporter since 1998 and one of the leading chain-stitch exporters in India.",
+  alternates: { canonical: "/about" },
 };
 
 export default function About() {
@@ -12,7 +13,7 @@ export default function About() {
     <>
       <section className="page-head">
         <p className="eyebrow">About us</p>
-        <h1>Handmade Kashmiri textiles, with a legacy since 2000</h1>
+        <h1>Handmade Kashmiri textiles, with a legacy since 1998</h1>
         <p className="lede">
           Thread and Design Art is the retail side of Anand Creations, a family business that has
           exported handmade carpets, cushion covers and chain stitch from India for more than two
@@ -24,12 +25,12 @@ export default function About() {
         <div>
           <h2>Our story</h2>
           <p>
-            Anand Creations was started in 2000 by my father, Mr. Gurpreet Singh Anand, beginning very small as an exporter of
+            Anand Creations was started in 1998 by my father, Mr. Gurpreet Singh Anand, beginning very small as an exporter of
             handmade carpets, cushion covers, chain stitch and other home furnishing items.
           </p>
           <p>
             Over the years it grew into one of the leading exporters of chain stitch, and was
-            awarded the highest exports from EPCH in 2007-08 and 2008-09.
+            awarded the highest exports from CEPC in 2007-08 and 2008-09.
           </p>
           <p>
             I took that legacy further by starting the retail business for these products, bringing
@@ -53,7 +54,7 @@ export default function About() {
         <h2 className="center">Our journey</h2>
         <ol className="steps">
           <li>
-            <span className="num">2000</span>
+            <span className="num">1998</span>
             <div>
               <h3>Anand Creations begins</h3>
               <p>A small export business for handmade carpets, cushion covers, chain stitch and home furnishings.</p>
@@ -63,7 +64,7 @@ export default function About() {
             <span className="num">2007-09</span>
             <div>
               <h3>Recognised for exports</h3>
-              <p>Awarded the highest exports from EPCH in 2007-08 and 2008-09, as one of the leading chain-stitch exporters.</p>
+              <p>Awarded the highest exports from CEPC in 2007-08 and 2008-09, as one of the leading chain-stitch exporters.</p>
             </div>
           </li>
           <li>

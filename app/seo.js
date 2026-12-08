@@ -43,6 +43,13 @@ export function describe(item) {
   return bits.filter(Boolean).join(" ");
 }
 
+// Keyword collection page for each category (used for breadcrumbs and navigation).
+export const COLLECTION_FOR = {
+  Rugs: "/collections/kashmiri-rugs",
+  "Cushion covers": "/collections/chain-stitch-cushion-covers",
+  Pashmina: "/collections/pashmina-shawls",
+};
+
 export function shortTitle(item) {
   return item.pageTitle;
 }

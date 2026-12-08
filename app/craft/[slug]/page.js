@@ -75,7 +75,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }) {
   const p = PAGES[params.slug];
-  return p ? { title: p.metaTitle, description: p.lede } : {};
+  return p ? { title: p.metaTitle, description: p.lede, alternates: { canonical: `/craft/${params.slug}` } } : {};
 }
 
 export default function Craft({ params }) {

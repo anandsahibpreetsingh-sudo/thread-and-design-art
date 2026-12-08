@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Card from "../../Card";
 import { LISTINGS, byId, imgUrl, listingUrl, CONTACT } from "../../catalog";
-import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage } from "../../seo";
+import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR } from "../../seo";
 
 export function generateStaticParams() {
   return LISTINGS.map((l) => ({ id: l.id }));
@@ -22,7 +22,7 @@ export function generateMetadata({ params }) {
       title: `${title} | ${SITE_NAME}`,
       description,
       url: `/product/${item.id}`,
-      images: [{ url: productImage(item), alt: item.title }],
+      images: [{ url: productImage(item), alt: item.pageTitle }],
     },
   };
 }
@@ -59,7 +59,7 @@ export default function Product({ params }) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: item.category, item: `${SITE_URL}/shop?cat=${encodeURIComponent(item.category)}` },
+          { "@type": "ListItem", position: 2, name: item.category, item: `${SITE_URL}${COLLECTION_FOR[item.category]}` },
           { "@type": "ListItem", position: 3, name: shortTitle(item) },
         ],
       },
@@ -71,7 +71,7 @@ export default function Product({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="wrap pd">
         <nav className="crumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link> / <Link href={`/shop?cat=${encodeURIComponent(item.category)}`}>{item.category}</Link>
+          <Link href="/">Home</Link> / <Link href={COLLECTION_FOR[item.category]}>{item.category}</Link>
         </nav>
         <div className="pd-grid">
           <div className="pd-gallery">
@@ -80,8 +80,8 @@ export default function Product({ params }) {
             ))}
           </div>
           <div className="pd-info">
-            <p className="eyebrow">{item.category}</p>
-            <h1>{item.name}</h1>
+            <p className="eyebrow">{item.category} · {item.name}</p>
+            <h1>{item.pageTitle}</h1>
             <p className="pd-title">{item.title}</p>
             <p>{desc}</p>
             <dl className="pd-facts">

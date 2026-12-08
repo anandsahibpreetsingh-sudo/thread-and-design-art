@@ -21,7 +21,7 @@ export default function Home() {
         <img src="/images/navy-hallway.jpg" alt="Navy medallion chain-stitch runner in a sunlit hallway" />
         <div className="hero-text">
           <p className="eyebrow">Handmade in Kashmir</p>
-          <h1>Rugs, cushions &amp; pashmina, stitched loop by loop</h1>
+          <h1>Handmade Kashmiri chain-stitch rugs, cushions &amp; pashmina</h1>
           <p>
             Every piece is worked by hand in chain stitch by artisans in Kashmir. Browse the
             collection, then check out safely on Etsy.
@@ -36,15 +36,15 @@ export default function Home() {
       <section className="wrap section">
         <h2 className="center">Shop by category</h2>
         <div className="tiles">
-          <Link href="/shop?cat=Rugs" className="tile">
+          <Link href="/collections/kashmiri-rugs" className="tile">
             <img src="/images/orange-hallway.jpg" alt="Orange handmade chain-stitch rug runner in a hallway" loading="lazy" />
             <span>Rugs <small>{rugs} designs</small></span>
           </Link>
-          <Link href="/shop?cat=Cushion%20covers" className="tile">
+          <Link href="/collections/chain-stitch-cushion-covers" className="tile">
             {cushionImg && <img src={imgUrl(cushionImg)} alt="Hand-embroidered chain-stitch cushion cover" loading="lazy" />}
             <span>Cushion covers <small>{cushions} designs</small></span>
           </Link>
-          <Link href="/shop?cat=Pashmina" className="tile">
+          <Link href="/collections/pashmina-shawls" className="tile">
             {pashImg && <img src={imgUrl(pashImg)} alt="Handcrafted Kashmiri pashmina shawl" loading="lazy" />}
             <span>Pashmina <small>{pash} pieces</small></span>
           </Link>
