@@ -142,5 +142,25 @@ export const LISTINGS = RAW.split("\n")
     return classify(id, T[+ti], rest.join("|").split(";"), i);
   });
 
+// Unique, keyword-rich page title built from the Etsy title.
+// Etsy reuses titles across variant listings, so any that still collide get a "Style n" suffix.
+function baseTitle(item) {
+  const segs = item.title.split(/\s*·\s*/).filter(Boolean);
+  let t = segs.join(" | ");
+  if (t.length > 62 && segs.length > 1) t = `${segs[0]} | ${segs[segs.length - 1]}`;
+  if (t.length > 62) t = t.slice(0, 62).replace(/\s+\S*$/, "").replace(/[\s|,·-]+$/, "");
+  return t;
+}
+{
+  const groups = {};
+  LISTINGS.forEach((l) => {
+    l.pageTitle = baseTitle(l);
+    (groups[l.pageTitle] ||= []).push(l);
+  });
+  Object.values(groups).forEach((g) => {
+    if (g.length > 1) g.forEach((l, i) => (l.pageTitle = `${l.pageTitle} | Style ${i + 1}`));
+  });
+}
+
 export const byId = Object.fromEntries(LISTINGS.map((l) => [l.id, l]));
 export const pick = (ids) => ids.map((id) => byId[id]).filter(Boolean);

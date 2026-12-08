@@ -76,7 +76,7 @@ export default function Product({ params }) {
         <div className="pd-grid">
           <div className="pd-gallery">
             {item.images.map((c, i) => (
-              <img key={c} src={imgUrl(c)} alt={i === 0 ? item.title : `${item.name}, view ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} />
+              <img key={c} src={imgUrl(c)} alt={i === 0 ? item.pageTitle : `${item.pageTitle}, view ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} />
             ))}
           </div>
           <div className="pd-info">
