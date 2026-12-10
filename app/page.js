@@ -21,7 +21,7 @@ export default function Home() {
         <img src="/images/navy-hallway.jpg" alt="Navy medallion chain-stitch runner in a sunlit hallway" />
         <div className="hero-text">
           <p className="eyebrow">Handmade in Kashmir</p>
-          <h1>Handmade rugs, cushions &amp; cushion covers from Kashmir</h1>
+          <h1>Handmade Kashmiri chain-stitch rugs, cushions, cushion covers &amp; pashmina</h1>
           <p>
             Every piece is worked by hand in chain stitch by artisans in Kashmir. Browse the
             collection, then check out safely on Etsy.

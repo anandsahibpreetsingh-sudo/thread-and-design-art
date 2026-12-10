@@ -10,7 +10,7 @@ export const PER_PAGE = 48;
 export const PAGES = {
   "kashmiri-rugs": {
     h1: "Handmade Kashmiri Rugs",
-    metaTitle: "Handmade Rugs | Kashmiri Chain Stitch, Hand-Tufted & Vintage Rugs",
+    metaTitle: "Handmade Kashmiri Rugs | Handmade Rugs: Chain Stitch, Hand-Tufted & Vintage",
     lede: "Handmade rugs from Kashmir: hand-embroidered, hand-tufted and vintage rugs made by artisans, shipped to homes around the world.",
     filter: (l) => l.category === "Rugs",
     body: [
@@ -40,8 +40,8 @@ export const PAGES = {
     craft: true,
   },
   "chain-stitch-cushion-covers": {
-    h1: "Handmade Cushions & Cushion Covers",
-    metaTitle: "Handmade Cushions & Cushion Covers | Kashmiri Chain Stitch",
+    h1: "Handmade Cushions & Chain Stitch Cushion Covers",
+    metaTitle: "Handmade Kashmiri Chain Stitch Cushion Covers | Handmade Cushions",
     lede: "Handmade cushions and cushion covers: hand-embroidered Kashmiri cushion and pillow covers in silk and wool.",
     filter: (l) => l.category === "Cushion covers",
     body: [

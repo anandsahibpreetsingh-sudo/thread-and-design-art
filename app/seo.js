@@ -25,9 +25,9 @@ const CATEGORY_USE = {
 
 // Search phrases shoppers use for each category.
 export const CATEGORY_KEYWORDS = {
-  Rugs: ["Rugs", "Handmade Rugs", "Kashmiri Rugs", "Area Rugs", "Chain Stitch Rugs"],
-  "Cushion covers": ["Cushions", "Cushion Covers", "Handmade Cushions", "Handmade Cushion Covers", "Pillow Covers"],
-  Pashmina: ["Pashmina Shawls", "Handmade Shawls", "Kashmiri Pashmina"],
+  Rugs: ["Rugs", "Handmade Rugs", "Handmade Kashmiri Rugs", "Kashmiri Rugs", "Chain Stitch Rugs", "Hand-Tufted Rugs", "Vintage Rugs", "Area Rugs"],
+  "Cushion covers": ["Cushions", "Cushion Covers", "Handmade Cushions", "Handmade Cushion Covers", "Chain Stitch Cushion Covers", "Embroidered Cushion Covers", "Kashmiri Cushion Covers", "Pillow Covers"],
+  Pashmina: ["Pashmina", "Pashmina Shawls", "Handcrafted Pashmina Shawls", "Kashmiri Pashmina", "Pashmina Scarves"],
 };
 
 export const SITE_KEYWORDS = [
@@ -37,9 +37,13 @@ export const SITE_KEYWORDS = [
   "Cushion Covers",
   "Handmade Cushions",
   "Handmade Cushion Covers",
+  "Handmade Kashmiri Rugs",
   "Kashmiri Rugs",
   "Chain Stitch Rugs",
+  "Chain Stitch Cushion Covers",
+  "Embroidered Cushion Covers",
   "Pashmina Shawls",
+  "Kashmir Handicraft",
 ];
 
 const CATEGORY_LINE = {

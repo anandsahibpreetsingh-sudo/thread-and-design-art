@@ -152,12 +152,11 @@ function titleKeyword(item) {
 }
 
 function baseTitle(item) {
-  const kw = titleKeyword(item);
-  const max = kw ? 62 - kw.length - 3 : 62;
   const segs = item.title.split(/\s*·\s*/).filter(Boolean);
   let t = segs.join(" | ");
-  if (t.length > max && segs.length > 1) t = `${segs[0]} | ${segs[segs.length - 1]}`;
-  if (t.length > max) t = t.slice(0, max).replace(/\s+\S*$/, "").replace(/[\s|,·-]+$/, "");
+  if (t.length > 62 && segs.length > 1) t = `${segs[0]} | ${segs[segs.length - 1]}`;
+  if (t.length > 62) t = t.slice(0, 62).replace(/\s+\S*$/, "").replace(/[\s|,·-]+$/, "");
+  const kw = titleKeyword(item);
   return kw ? `${t} | ${kw}` : t;
 }
 {

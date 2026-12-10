@@ -9,12 +9,12 @@ const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable:
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-serif" });
 
 const DESC =
-  "Handmade rugs, handmade cushions and cushion covers from Kashmir: chain-stitch rugs, embroidered cushion covers and pashmina shawls, made by artisans and shipped worldwide. Custom sizes and designs on request.";
+  "Handmade Kashmiri chain-stitch rugs, embroidered cushion covers and pashmina shawls, made by artisans and shipped worldwide. Shop handmade rugs, handmade cushions and cushion covers. Custom sizes and designs on request.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Thread and Design Art | Handmade Rugs, Cushions & Cushion Covers from Kashmir",
+    default: "Thread and Design Art | Handmade Kashmiri Rugs, Cushions, Cushion Covers & Pashmina",
     template: "%s | Thread and Design Art",
   },
   description: DESC,
