@@ -2,22 +2,23 @@ import "./globals.css";
 import { Jost, Cormorant_Garamond } from "next/font/google";
 import Header from "./Header";
 import Footer from "./Footer";
-import { SITE_URL, SITE_NAME } from "./seo";
+import { SITE_URL, SITE_NAME, SITE_KEYWORDS } from "./seo";
 import { CONTACT, SHOP_URL } from "./catalog";
 
 const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-jost" });
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-serif" });
 
 const DESC =
-  "Handmade Kashmiri chain-stitch rugs, embroidered cushion covers and pashmina shawls, made by artisans and shipped worldwide. Custom sizes and designs on request.";
+  "Handmade Kashmiri chain-stitch rugs, embroidered cushion covers and pashmina shawls, made by artisans and shipped worldwide. Shop handmade rugs, handmade cushions and cushion covers. Custom sizes and designs on request.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Thread and Design Art | Handmade Kashmiri Rugs, Cushion Covers & Pashmina",
+    default: "Thread and Design Art | Handmade Kashmiri Rugs, Cushions, Cushion Covers & Pashmina",
     template: "%s | Thread and Design Art",
   },
   description: DESC,
+  keywords: SITE_KEYWORDS,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

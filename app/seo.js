@@ -23,6 +23,76 @@ const CATEGORY_USE = {
     "Light, soft and warm, to wear as a wrap, scarf or shawl through the cooler months.",
 };
 
+// Search phrases shoppers use for each category.
+// Includes high-volume Google searches (area rugs, runner rugs, wool rugs, custom rugs,
+// cushion covers, pillow covers, throw / decorative pillow covers).
+export const CATEGORY_KEYWORDS = {
+  Rugs: ["Rugs", "Handmade Rugs", "Handmade Kashmiri Rugs", "Kashmiri Rugs", "Chain Stitch Rugs", "Hand-Tufted Rugs", "Vintage Rugs", "Area Rugs", "Custom Rugs", "Luxury Rugs", "Unique Rugs"],
+  "Cushion covers": ["Cushions", "Cushion Covers", "Handmade Cushions", "Handmade Cushion Covers", "Chain Stitch Cushion Covers", "Embroidered Cushion Covers", "Kashmiri Cushion Covers", "Pillow Covers", "Throw Pillow Covers", "Decorative Pillow Covers", "Embroidered Pillow Covers"],
+  Pashmina: ["Pashmina", "Pashmina Shawls", "Handcrafted Pashmina Shawls", "Kashmiri Pashmina", "Pashmina Scarves"],
+};
+
+export const SITE_KEYWORDS = [
+  "Rugs",
+  "Handmade Rugs",
+  "Cushions",
+  "Cushion Covers",
+  "Handmade Cushions",
+  "Handmade Cushion Covers",
+  "Handmade Kashmiri Rugs",
+  "Kashmiri Rugs",
+  "Chain Stitch Rugs",
+  "Area Rugs",
+  "Runner Rugs",
+  "Wool Rugs",
+  "Silk Rugs",
+  "Vintage Rugs",
+  "Custom Rugs",
+  "Chain Stitch Cushion Covers",
+  "Embroidered Cushion Covers",
+  "Pillow Covers",
+  "Throw Pillow Covers",
+  "Decorative Pillow Covers",
+  "Pashmina Shawls",
+  "Kashmir Handicraft",
+];
+
+// Search terms that truthfully describe this particular item.
+export function itemKeywords(item) {
+  const generic = ["Chain Stitch Rugs", "Hand-Tufted Rugs", "Vintage Rugs", "Chain Stitch Cushion Covers"];
+  const k = (CATEGORY_KEYWORDS[item.category] || []).filter((w) => !generic.includes(w));
+  if (item.technique === "Chain stitch") k.push(item.category === "Rugs" ? "Chain Stitch Rugs" : "Chain Stitch Cushion Covers");
+  if (item.technique === "Hand-tufted" && item.category === "Rugs") k.push("Hand-Tufted Rugs");
+  if (item.technique === "Hand-knotted" && item.category === "Rugs") k.push("Hand-Knotted Rugs");
+  if (item.era && item.category === "Rugs") k.push("Vintage Rugs");
+  const m = (item.material || "").toLowerCase();
+  if (item.category === "Rugs") {
+    if (/runner/i.test(item.name)) k.push("Runner Rugs", "Hallway Runners");
+    if (/wool/.test(m)) k.push("Wool Rugs", "Wool Area Rugs");
+    if (/silk/.test(m)) k.push("Silk Rugs");
+    if (/bohemian|boho|suzani|kilim/i.test(item.title)) k.push("Boho Rugs", "Bohemian Rugs");
+  }
+  if (item.category === "Cushion covers") {
+    if (/silk/.test(m)) k.push("Silk Cushion Covers");
+    if (/wool/.test(m)) k.push("Wool Cushion Covers");
+  }
+  return [...new Set(k)];
+}
+
+function categoryLine(item) {
+  const m = (item.material || "").toLowerCase();
+  if (item.category === "Rugs") {
+    const runner = /runner/i.test(item.name);
+    const kind = runner ? "runner rug for hallways" : "area rug";
+    const mat = /wool/.test(m) && /silk/.test(m) ? "wool and silk " : /wool/.test(m) ? "wool " : /silk/.test(m) ? "silk " : "";
+    return `Part of our collection of handmade rugs: a ${mat}${kind} made by hand in Kashmir, and available as a custom rug in your size and colours.`;
+  }
+  if (item.category === "Cushion covers")
+    return "Part of our collection of handmade cushions and cushion covers: decorative pillow covers and throw pillow covers, embroidered by hand.";
+  if (item.category === "Pashmina") return "Part of our collection of handmade pashmina shawls from Kashmir.";
+  return "";
+}
+
 export function describe(item) {
   const bits = [];
   bits.push(
@@ -30,6 +100,7 @@ export function describe(item) {
       item.material ? `, in ${item.material.toLowerCase()}` : ""
     }${item.size ? `, size ${item.size}` : ""}.`
   );
+  bits.push(categoryLine(item));
   if (/namda/i.test(item.name))
     bits.push(
       "A namda is made by hand-felting layers of wool into a dense, soft mat; the design is then chain-stitched by hand with a hooked needle (ari), stitch by stitch."

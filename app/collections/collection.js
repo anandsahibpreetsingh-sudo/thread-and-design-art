@@ -10,12 +10,13 @@ export const PER_PAGE = 48;
 export const PAGES = {
   "kashmiri-rugs": {
     h1: "Handmade Kashmiri Rugs",
-    metaTitle: "Handmade Kashmiri Rugs | Chain Stitch, Hand-Tufted & Vintage",
-    lede: "Hand-embroidered, hand-tufted and vintage rugs made by artisans in Kashmir, shipped to homes around the world.",
+    metaTitle: "Handmade Kashmiri Rugs | Handmade Rugs: Chain Stitch, Hand-Tufted & Vintage",
+    lede: "Handmade rugs from Kashmir: hand-embroidered, hand-tufted and vintage rugs made by artisans, shipped to homes around the world.",
     filter: (l) => l.category === "Rugs",
     body: [
       "Every rug in this collection is made by hand in Kashmir. Many are chain-stitch rugs, embroidered loop by loop with a hooked needle in wool or silk; others are hand-tufted or hand-knotted, and a few are vintage pieces. You will find runners, small accent rugs and large room-size rugs in florals, medallions, Suzani, Aubusson, Kilim and modern abstract designs.",
-      "Not sure which size or colour suits your room? Message us. We can make almost any design to order, in the size and colours you need, and we ship worldwide.",
+      "Shop handmade area rugs for the living room and bedroom, runner rugs and hallway runners, wool rugs, silk rugs, vintage rugs and luxury rugs, each one unique and made by hand.",
+      "Not sure which size or colour suits your room? Message us. We make custom rugs: almost any design to order, in the size and colours you need, and we ship worldwide.",
     ],
     faq: [
       ["Are these rugs really handmade?", "Yes. Each rug is made by hand by artisans in Kashmir, whether it is chain-stitched, hand-tufted or hand-knotted."],
@@ -40,12 +41,13 @@ export const PAGES = {
     craft: true,
   },
   "chain-stitch-cushion-covers": {
-    h1: "Chain Stitch Cushion Covers",
-    metaTitle: "Handmade Kashmiri Chain Stitch Cushion Covers",
-    lede: "Hand-embroidered Kashmiri cushion and pillow covers in silk and wool.",
+    h1: "Handmade Cushions & Chain Stitch Cushion Covers",
+    metaTitle: "Handmade Kashmiri Chain Stitch Cushion Covers | Handmade Cushions",
+    lede: "Handmade cushions and cushion covers: hand-embroidered Kashmiri cushion and pillow covers in silk and wool.",
     filter: (l) => l.category === "Cushion covers",
     body: [
       "These cushion covers are embroidered by hand in Kashmir in chain stitch, in florals, paisleys, cranes and abstract designs. They add colour and texture to a sofa, bed or reading chair, and they make a thoughtful gift.",
+      "Use them as decorative pillow covers or throw pillow covers to dress a sofa, bed or window seat. Each embroidered pillow cover is a handmade cushion cover, so no two are exactly alike.",
       "Looking for a set, a particular colour or a different size? Message us and we will make it for you.",
     ],
     faq: [
