@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Card from "../../Card";
 import { LISTINGS, byId, imgUrl, listingUrl, CONTACT } from "../../catalog";
-import { PRICES, PRICES_CURRENCY } from "../../../data/prices";
+import { PRICES, FULL_PRICES, PRICES_CURRENCY } from "../../../data/prices";
 import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, itemKeywords } from "../../seo";
 
 export function generateStaticParams() {
@@ -44,7 +44,10 @@ export default function Product({ params }) {
   ].filter(([, v]) => v);
 
   const price = PRICES[item.id];
-  const priceText = price ? new Intl.NumberFormat("en-IN", { style: "currency", currency: PRICES_CURRENCY, maximumFractionDigits: 0 }).format(price) : null;
+  const money = (v) => new Intl.NumberFormat("en-IN", { style: "currency", currency: PRICES_CURRENCY, maximumFractionDigits: 0 }).format(v);
+  const priceText = price ? money(price) : null;
+  const fullPrice = price && FULL_PRICES[item.id] > price ? FULL_PRICES[item.id] : null;
+  const percentOff = fullPrice ? Math.round((1 - price / fullPrice) * 100) : 0;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -69,6 +72,19 @@ export default function Product({ params }) {
                 itemCondition: "https://schema.org/NewCondition",
                 url: `${SITE_URL}/product/${item.id}`,
                 seller: { "@type": "Organization", name: SITE_NAME },
+                ...(fullPrice
+                  ? {
+                      priceSpecification: [
+                        { "@type": "UnitPriceSpecification", price: String(price), priceCurrency: PRICES_CURRENCY },
+                        {
+                          "@type": "UnitPriceSpecification",
+                          priceType: "https://schema.org/StrikethroughPrice",
+                          price: String(fullPrice),
+                          priceCurrency: PRICES_CURRENCY,
+                        },
+                      ],
+                    }
+                  : {}),
               },
             }
           : {}),
@@ -112,7 +128,13 @@ export default function Product({ params }) {
             </dl>
             {priceText && (
               <p className="pd-price">
-                <strong>{priceText}</strong> <span className="muted">on Etsy, converted to your currency at checkout</span>
+                <strong>{priceText}</strong>
+                {fullPrice && (
+                  <>
+                    <s className="pd-was">{money(fullPrice)}</s> <span className="pd-off">{percentOff}% off</span>{" "}
+                  </>
+                )}
+                <span className="muted">on Etsy, converted to your currency at checkout</span>
               </p>
             )}
             <p className="row">
