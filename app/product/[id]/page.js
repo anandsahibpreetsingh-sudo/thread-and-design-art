@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Card from "../../Card";
 import { LISTINGS, byId, imgUrl, listingUrl, CONTACT } from "../../catalog";
+import { PRICES, PRICES_CURRENCY } from "../../../data/prices";
 import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, itemKeywords } from "../../seo";
 
 export function generateStaticParams() {
@@ -42,6 +43,8 @@ export default function Product({ params }) {
     ["Origin", "Kashmir, India"],
   ].filter(([, v]) => v);
 
+  const price = PRICES[item.id];
+  const priceText = price ? new Intl.NumberFormat("en-IN", { style: "currency", currency: PRICES_CURRENCY, maximumFractionDigits: 0 }).format(price) : null;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -55,6 +58,20 @@ export default function Product({ params }) {
         material: item.material || undefined,
         countryOfOrigin: "IN",
         url: `${SITE_URL}/product/${item.id}`,
+        ...(price
+          ? {
+              offers: {
+                "@type": "Offer",
+                price: String(price),
+                priceCurrency: PRICES_CURRENCY,
+                priceValidUntil: "2027-12-31",
+                availability: "https://schema.org/InStock",
+                itemCondition: "https://schema.org/NewCondition",
+                url: `${SITE_URL}/product/${item.id}`,
+                seller: { "@type": "Organization", name: SITE_NAME },
+              },
+            }
+          : {}),
       },
       {
         "@type": "BreadcrumbList",
@@ -93,6 +110,11 @@ export default function Product({ params }) {
                 </div>
               ))}
             </dl>
+            {priceText && (
+              <p className="pd-price">
+                <strong>{priceText}</strong> <span className="muted">on Etsy, converted to your currency at checkout</span>
+              </p>
+            )}
             <p className="row">
               <a className="btn" href={listingUrl(item.id)} target="_blank" rel="noopener noreferrer">Buy on Etsy</a>
               <a
