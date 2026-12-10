@@ -144,12 +144,21 @@ export const LISTINGS = RAW.split("\n")
 
 // Unique, keyword-rich page title built from the Etsy title.
 // Etsy reuses titles across variant listings, so any that still collide get a "Style n" suffix.
+// Category phrase added to titles that don't already say "rug" / "cushion".
+function titleKeyword(item) {
+  if (item.category === "Rugs" && !/\brugs?\b/i.test(item.title)) return "Handmade Rug";
+  if (item.category === "Cushion covers" && !/cushion/i.test(item.title)) return "Handmade Cushion Cover";
+  return "";
+}
+
 function baseTitle(item) {
+  const kw = titleKeyword(item);
+  const max = kw ? 62 - kw.length - 3 : 62;
   const segs = item.title.split(/\s*·\s*/).filter(Boolean);
   let t = segs.join(" | ");
-  if (t.length > 62 && segs.length > 1) t = `${segs[0]} | ${segs[segs.length - 1]}`;
-  if (t.length > 62) t = t.slice(0, 62).replace(/\s+\S*$/, "").replace(/[\s|,·-]+$/, "");
-  return t;
+  if (t.length > max && segs.length > 1) t = `${segs[0]} | ${segs[segs.length - 1]}`;
+  if (t.length > max) t = t.slice(0, max).replace(/\s+\S*$/, "").replace(/[\s|,·-]+$/, "");
+  return kw ? `${t} | ${kw}` : t;
 }
 {
   const groups = {};

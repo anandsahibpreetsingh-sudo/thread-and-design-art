@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Card from "../../Card";
 import { LISTINGS, byId, imgUrl, listingUrl, CONTACT } from "../../catalog";
-import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR } from "../../seo";
+import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, CATEGORY_KEYWORDS } from "../../seo";
 
 export function generateStaticParams() {
   return LISTINGS.map((l) => ({ id: l.id }));
@@ -16,6 +16,7 @@ export function generateMetadata({ params }) {
   return {
     title,
     description,
+    keywords: CATEGORY_KEYWORDS[item.category],
     alternates: { canonical: `/product/${item.id}` },
     openGraph: {
       type: "website",

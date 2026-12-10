@@ -23,6 +23,32 @@ const CATEGORY_USE = {
     "Light, soft and warm, to wear as a wrap, scarf or shawl through the cooler months.",
 };
 
+// Search phrases shoppers use for each category.
+export const CATEGORY_KEYWORDS = {
+  Rugs: ["Rugs", "Handmade Rugs", "Kashmiri Rugs", "Area Rugs", "Chain Stitch Rugs"],
+  "Cushion covers": ["Cushions", "Cushion Covers", "Handmade Cushions", "Handmade Cushion Covers", "Pillow Covers"],
+  Pashmina: ["Pashmina Shawls", "Handmade Shawls", "Kashmiri Pashmina"],
+};
+
+export const SITE_KEYWORDS = [
+  "Rugs",
+  "Handmade Rugs",
+  "Cushions",
+  "Cushion Covers",
+  "Handmade Cushions",
+  "Handmade Cushion Covers",
+  "Kashmiri Rugs",
+  "Chain Stitch Rugs",
+  "Pashmina Shawls",
+];
+
+const CATEGORY_LINE = {
+  Rugs: "Part of our collection of handmade rugs: Kashmiri rugs and area rugs made by hand.",
+  "Cushion covers":
+    "Part of our collection of handmade cushions and cushion covers: decorative cushion covers embroidered by hand.",
+  Pashmina: "Part of our collection of handmade pashmina shawls from Kashmir.",
+};
+
 export function describe(item) {
   const bits = [];
   bits.push(
@@ -30,6 +56,7 @@ export function describe(item) {
       item.material ? `, in ${item.material.toLowerCase()}` : ""
     }${item.size ? `, size ${item.size}` : ""}.`
   );
+  if (CATEGORY_LINE[item.category]) bits.push(CATEGORY_LINE[item.category]);
   if (/namda/i.test(item.name))
     bits.push(
       "A namda is made by hand-felting layers of wool into a dense, soft mat; the design is then chain-stitched by hand with a hooked needle (ari), stitch by stitch."
