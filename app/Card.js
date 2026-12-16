@@ -16,6 +16,7 @@ export default function Card({ item }) {
           {b && <img className="i2" src={imgUrl(b)} alt={`${item.pageTitle}, detail view`} loading="lazy" />}
         </Link>
         {item.isNew && <span className="badge">New</span>}
+        {item.sold && <span className="badge">Sold</span>}
         <button
           type="button"
           className={"heart" + (saved ? " on" : "")}

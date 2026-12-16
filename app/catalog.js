@@ -1,6 +1,7 @@
 import { T, RAW } from "../data/listings";
 import { DETAILS } from "../data/details";
 import { SIZES } from "../data/sizes";
+import { SOLD } from "../data/sold";
 
 export const SHOP_URL = "https://www.etsy.com/shop/ThreadAndDesignArt";
 export const listingUrl = (id) => `https://www.etsy.com/listing/${id}`;
@@ -93,7 +94,7 @@ function classify(id, title, images, index) {
       area = a * b;
     }
   } else if (/round/i.test(t)) {
-    const r = t.match(/(\d+)\s*ft/i);
+    const r = t.match(/(\d+)\s*ft/i) || (SIZES[id] || "").match(/(\d+)\s*ft/i);
     if (r) {
       size = `${r[1]} ft round`;
       area = Math.PI * (r[1] / 2) ** 2;
@@ -144,7 +145,8 @@ function classify(id, title, images, index) {
     design: DETAILS[id]?.[0] || "",
     detail: DETAILS[id]?.[1] || "",
     images,
-    isNew: index < 12,
+    sold: SOLD.includes(id),
+    isNew: index < 12 && !SOLD.includes(id),
     order: index,
   };
 }

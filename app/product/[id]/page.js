@@ -68,7 +68,7 @@ export default function Product({ params }) {
                 price: String(price),
                 priceCurrency: PRICES_CURRENCY,
                 priceValidUntil: "2027-12-31",
-                availability: "https://schema.org/InStock",
+                availability: item.sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
                 itemCondition: "https://schema.org/NewCondition",
                 url: `${SITE_URL}/product/${item.id}`,
                 seller: { "@type": "Organization", name: SITE_NAME },
@@ -126,7 +126,8 @@ export default function Product({ params }) {
                 </div>
               ))}
             </dl>
-            {priceText && (
+            {item.sold && <p><strong>This piece has sold.</strong> Message us on WhatsApp and we can make a similar one for you.</p>}
+            {priceText && !item.sold && (
               <p className="pd-price">
                 <strong>{priceText}</strong>
                 {fullPrice && (
@@ -138,10 +139,10 @@ export default function Product({ params }) {
               </p>
             )}
             <p className="row">
-              <a className="btn" href={listingUrl(item.id)} target="_blank" rel="noopener noreferrer">Buy on Etsy</a>
+              {!item.sold && <a className="btn" href={listingUrl(item.id)} target="_blank" rel="noopener noreferrer">Buy on Etsy</a>}
               <a
                 className="btn ghost dark"
-                href={`${CONTACT.whatsapp}?text=${encodeURIComponent(`Hi, I'm interested in this: ${item.title} (${SITE_URL}/product/${item.id})`)}`}
+                href={`${CONTACT.whatsapp}?text=${encodeURIComponent(`Hi, I'm interested in ${item.sold ? "something like this sold piece" : "this"}: ${item.title} (${SITE_URL}/product/${item.id})`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
