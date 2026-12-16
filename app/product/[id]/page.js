@@ -38,7 +38,7 @@ export default function Product({ params }) {
     ["Type", item.name],
     ["Technique", item.technique === "Other handmade" ? "Handmade" : item.technique],
     ["Material", item.material],
-    ["Size", item.size],
+    ["Size", item.size || (item.category === "Pashmina" ? "" : "See the Etsy listing")],
     ["Style", item.era],
     ["Origin", "Kashmir, India"],
   ].filter(([, v]) => v);

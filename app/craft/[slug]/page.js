@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { byId, imgUrl } from "../../catalog";
+import { byId, imgUrl, ARTISANS } from "../../catalog";
 
 const PAGES = {
   "chain-stitch-rugs": {
@@ -106,6 +106,11 @@ export default function Craft({ params }) {
       )}
 
       <section className="wrap section">
+        <div className="tiles two artisans">
+          {ARTISANS.map((a) => (
+            <img key={a.src} src={a.src} alt={a.alt} width="760" height="508" loading="lazy" />
+          ))}
+        </div>
         <h2 className="center">From start to finish</h2>
         <ol className="steps">
           {p.steps.map(([h, t], i) => (

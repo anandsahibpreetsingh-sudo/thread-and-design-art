@@ -259,3 +259,7 @@ tbody th { font-weight: 500; color: var(--ink); }
 .pager a, .pager b { min-width: 38px; padding: 8px 12px; text-align: center; border: 1px solid var(--line); color: var(--text); text-decoration: none; }
 .pager b { background: var(--ink); color: var(--ivory); font-weight: 400; border-color: var(--ink); }
 .pager a:hover { border-color: var(--ink); }
+
+/* Artisans at work */
+.artisans { margin: 0 0 40px; }
+.artisans img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--stone); }

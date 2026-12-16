@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Card from "../Card";
-import { LISTINGS, CONTACT, byId, imgUrl } from "../catalog";
+import { LISTINGS, CONTACT, byId, imgUrl, ARTISANS } from "../catalog";
 import { PRICES, PRICES_CURRENCY } from "../../data/prices";
 import { SITE_URL } from "../seo";
 
@@ -147,6 +147,11 @@ function Extras({ p, items }) {
           </>
         )}
         <h2>A family craft since 1998</h2>
+        <div className="tiles two artisans">
+          {ARTISANS.map((a) => (
+            <img key={a.src} src={a.src} alt={a.alt} width="760" height="508" loading="lazy" />
+          ))}
+        </div>
         {p.story.map((t) => <p key={t}>{t}</p>)}
         <p><Link href="/about" className="btn-line">Read our story</Link></p>
         <h2>Helpful guides</h2>

@@ -93,14 +93,32 @@ function categoryLine(item) {
   return "";
 }
 
-export function describe(item) {
-  if (item.detail)
+// Facts that follow the hand-written sentence for a listing in data/details.js.
+function detailLines(item) {
+  const mat = (item.material || "").toLowerCase();
+  const size = item.size ? ` It measures ${item.size.replace(" ft", " feet").replace(" in", " inches")}.` : "";
+  const made = "Other sizes and colours can be made to order, and we ship worldwide.";
+  if (item.category === "Cushion covers") {
+    const pair = /pair/i.test(item.title);
+    const each = item.size ? `${pair ? " Each cover" : " The cover"} measures ${item.size.replace(" in", " inches")}.` : "";
     return [
-      item.detail,
-      `Sold as a pair of handmade cushion covers, embroidered in ${(item.material || "wool").toLowerCase()} chain stitch by artisans in Kashmir.`,
-      "Each loop is worked by hand with a hooked needle (ari), so small differences between the two are part of the charm.",
-      "Other sizes and colours can be made to order, and we ship worldwide.",
-    ].join(" ");
+      `${pair ? "Sold as a pair of handmade cushion covers" : "A single handmade cushion cover"}, embroidered in ${mat ? mat + " " : ""}chain stitch by artisans in Kashmir.${each}`,
+      "Each loop is worked by hand with a hooked needle (ari), so small variations are part of the charm.",
+      made,
+    ];
+  }
+  if (item.category === "Pashmina")
+    return ["Made by hand in Kashmir. It is light, soft and warm, to wear as a wrap through the cooler months or to give as a gift.", "We ship worldwide."];
+  const kind = /runner/i.test(item.title) ? "runner rug for hallways and kitchens" : /round/i.test(item.title) ? "round rug" : "rug";
+  return [
+    `A handmade ${mat ? mat + " " : ""}${kind}${item.era ? ", sold as a vintage or antique piece" : ""}.${size}`,
+    TECH[item.technique] || TECH["Other handmade"],
+    item.era ? "We ship worldwide." : made,
+  ];
+}
+
+export function describe(item) {
+  if (item.detail) return [item.detail, ...detailLines(item)].join(" ");
   const bits = [];
   bits.push(
     `${item.title}. A handmade ${item.name.toLowerCase()} from Kashmir${

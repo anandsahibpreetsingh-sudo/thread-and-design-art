@@ -23,7 +23,10 @@ export default function sitemap() {
     lastModified: now,
     priority: 0.5,
   }));
-  const products = LISTINGS.map((l) => ({
+  // Newly added listings go last, so the positions used by the daily indexing task do not shift.
+  const added = ["4640675331", "4640654698", "4640648895", "4640626755", "4640016750", "4639996742", "4639946628", "4361373578", "4357764826", "4357764768"];
+  const ordered = [...LISTINGS.filter((l) => !added.includes(l.id)), ...LISTINGS.filter((l) => added.includes(l.id))];
+  const products = ordered.map((l) => ({
     url: `${SITE_URL}/product/${l.id}`,
     lastModified: now,
     priority: 0.6,

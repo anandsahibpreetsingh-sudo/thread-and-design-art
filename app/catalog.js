@@ -1,11 +1,18 @@
 import { T, RAW } from "../data/listings";
 import { DETAILS } from "../data/details";
+import { SIZES } from "../data/sizes";
 
 export const SHOP_URL = "https://www.etsy.com/shop/ThreadAndDesignArt";
 export const listingUrl = (id) => `https://www.etsy.com/listing/${id}`;
 
 // Shop rating shown on Etsy. Update these when the number of reviews changes.
 export const ETSY_RATING = { score: "5.0", count: 9 };
+
+// Photos of our artisans at work, from the Etsy shop page.
+export const ARTISANS = [
+  { src: "https://i.etsystatic.com/isa/b75a15/1392559441487/isa_760xN.1392559441487_qp5b.jpg", alt: "Kashmiri artisan embroidering a floral design by hand, with finished textiles stacked beside him" },
+  { src: "https://i.etsystatic.com/isa/457e85/1392559458141/isa_760xN.1392559458141_qxvn.jpg", alt: "Women artisans in Kashmir embroidering one large floral piece together" },
+];
 
 export const CONTACT = {
   whatsapp: "https://wa.me/919797555005",
@@ -75,7 +82,8 @@ function classify(id, title, images, index) {
 
   let size = "";
   let area = 0;
-  const m = t.match(/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/i);
+  const dims = /(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/i;
+  const m = t.match(dims) || (SIZES[id] || "").match(dims);
   if (m) {
     const a = +m[1];
     const b = +m[2];
@@ -157,8 +165,21 @@ function titleKeyword(item) {
   return "";
 }
 
+// Product type that follows the design name, e.g. "Navy & Rust Daisy" + "Chain Stitch Cushion Covers (Pair)".
+function designNoun(item) {
+  if (item.category === "Cushion covers")
+    return `Chain Stitch Cushion Cover${/pair/i.test(item.title) ? "s (Pair)" : ""}`;
+  if (item.category === "Pashmina") return /scarf/i.test(item.title) ? "Kashmiri Pashmina Scarf" : "Kashmiri Pashmina Shawl";
+  const how = item.technique === "Other handmade" ? "Handmade" : item.technique.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+  const what = /runner/i.test(item.title) ? "Runner Rug" : "Rug";
+  return `${/round/i.test(item.title) ? "Round " : ""}${how} ${what}`;
+}
+
 function baseTitle(item) {
-  if (item.detail) return `${item.design} Chain Stitch Cushion Covers (Pair)`;
+  if (item.detail) {
+    const size = item.size ? ` | ${item.size}` : "";
+    return `${item.design} ${designNoun(item)}${size}`;
+  }
   const segs = item.title.split(/\s*·\s*/).filter(Boolean);
   let t = segs.join(" | ");
   if (t.length > 62 && segs.length > 1) t = `${segs[0]} | ${segs[segs.length - 1]}`;
