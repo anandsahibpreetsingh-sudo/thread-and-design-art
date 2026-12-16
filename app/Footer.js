@@ -33,6 +33,7 @@ export default function Footer() {
           <ul>
             <li><Link href="/craft/chain-stitch-rugs">How chain-stitch rugs are made</Link></li>
             <li><Link href="/craft/pashmina">Handcrafted pashmina shawls</Link></li>
+            <li><Link href="/guides">Rug buying and care guides</Link></li>
             <li><Link href="/about">About us &amp; Anand Creations</Link></li>
           </ul>
         </div>

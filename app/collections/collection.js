@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Card from "../Card";
-import { LISTINGS, CONTACT } from "../catalog";
+import { LISTINGS, CONTACT, byId, imgUrl } from "../catalog";
+import { PRICES, PRICES_CURRENCY } from "../../data/prices";
 import { SITE_URL } from "../seo";
 
 // Shared by /collections/[slug] and its numbered pages /collections/[slug]/page/[n].
@@ -39,6 +40,24 @@ export const PAGES = {
       ["Can chain-stitch rugs be made in custom designs?", "Yes. We make custom designs and sizes to order."],
     ],
     craft: true,
+    photos: [["4332018119", 1], ["4331608121", 2], ["4338424780", 1], ["4411348850", 2]],
+    sizes: [
+      ["2 × 3 ft (60 × 90 cm)", "Beside a bed, at a door or as a wall hanging"],
+      ["3 × 5 ft (90 × 150 cm)", "Entryway, study or reading corner"],
+      ["4 × 6 ft (120 × 180 cm)", "Under a coffee table in a small living room"],
+      ["5 × 8 ft (150 × 240 cm)", "Living room, with the front legs of the sofa on the rug"],
+      ["8 × 10 ft (240 × 300 cm)", "Large living room, or under a double bed"],
+      ["Runner, 2.5 ft (75 cm) wide", "Hallways and kitchens"],
+    ],
+    story: [
+      "Our family has worked with chain stitch since 1998, when Mr. Gurpreet Singh Anand started Anand Creations as a small exporter of handmade carpets, cushion covers and chain stitch.",
+      "It grew into one of the leading exporters of chain stitch, and was awarded the highest exports from CEPC in 2007-08 and 2008-09. Thread and Design Art now brings the same work directly to your home.",
+    ],
+    guides: [
+      ["Chain stitch vs hand-knotted rugs", "/guides/chain-stitch-vs-hand-knotted-rugs"],
+      ["How to clean a chain stitch rug", "/guides/how-to-clean-a-chain-stitch-rug"],
+      ["What size runner do you need?", "/guides/hallway-runner-size-guide"],
+    ],
   },
   "chain-stitch-cushion-covers": {
     h1: "Handmade Cushions & Chain Stitch Cushion Covers",
@@ -95,6 +114,46 @@ export function collectionMetadata(slug, n = 1) {
     description: n > 1 ? `${p.lede} Page ${n} of ${total}.` : p.lede,
     alternates: { canonical: pagePath(slug, n) },
   };
+}
+
+function Extras({ p, items }) {
+  const prices = items.map((i) => PRICES[i.id]).filter(Boolean);
+  const money = (v) => new Intl.NumberFormat("en-IN", { style: "currency", currency: PRICES_CURRENCY, maximumFractionDigits: 0 }).format(v);
+  return (
+    <>
+      <section className="wrap photo-strip">
+        {p.photos.map(([id, i]) => {
+          const it = byId[id];
+          const code = it && (it.images[i] || it.images[0]);
+          return code ? <img key={id} src={imgUrl(code)} alt={`${it.pageTitle}, close view`} loading="lazy" /> : null;
+        })}
+      </section>
+      <section className="wrap prose narrow">
+        <h2>What size do you need?</h2>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Size</th><th>Works well for</th></tr></thead>
+            <tbody>{p.sizes.map(([s, u]) => <tr key={s}><th scope="row">{s}</th><td>{u}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p className="mt">These are common sizes to help you choose. Custom sizes are made to order.</p>
+        {prices.length > 0 && (
+          <>
+            <h2>What do they cost?</h2>
+            <p>
+              Our chain stitch rugs currently run from {money(Math.min(...prices))} to {money(Math.max(...prices))}, depending on
+              size, material and detail. Etsy converts the price to your currency at checkout.
+            </p>
+          </>
+        )}
+        <h2>A family craft since 1998</h2>
+        {p.story.map((t) => <p key={t}>{t}</p>)}
+        <p><Link href="/about" className="btn-line">Read our story</Link></p>
+        <h2>Helpful guides</h2>
+        <ul className="ticks">{p.guides.map(([t, h]) => <li key={h}><Link href={h}>{t}</Link></li>)}</ul>
+      </section>
+    </>
+  );
 }
 
 function Pager({ slug, n, total }) {
@@ -191,6 +250,7 @@ export default function CollectionView({ slug, n = 1 }) {
           <Link href="/shop" className="btn">See all {LISTINGS.length} listings, with filters</Link>
         </p>
       </section>
+      {first && p.sizes && <Extras p={p} items={items} />}
       {first && (
         <section className="wrap prose">
           <h2>Frequently asked questions</h2>

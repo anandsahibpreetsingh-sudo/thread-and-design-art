@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Card from "../../Card";
-import { LISTINGS, byId, imgUrl, listingUrl, CONTACT } from "../../catalog";
+import { LISTINGS, byId, imgUrl, listingUrl, CONTACT, SHOP_URL, ETSY_RATING } from "../../catalog";
 import { PRICES, FULL_PRICES, PRICES_CURRENCY } from "../../../data/prices";
 import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, itemKeywords } from "../../seo";
 
@@ -53,7 +53,7 @@ export default function Product({ params }) {
     "@graph": [
       {
         "@type": "Product",
-        name: item.title,
+        name: item.detail ? item.pageTitle : item.title,
         description: desc,
         image: item.images.map((c) => imgUrl(c)),
         brand: { "@type": "Brand", name: SITE_NAME },
@@ -116,7 +116,7 @@ export default function Product({ params }) {
           <div className="pd-info">
             <p className="eyebrow">{item.category} · {item.name}</p>
             <h1>{item.pageTitle}</h1>
-            <p className="pd-title">{item.title}</p>
+            {!item.detail && <p className="pd-title">{item.title}</p>}
             <p>{desc}</p>
             <dl className="pd-facts">
               {facts.map(([k, v]) => (
@@ -155,6 +155,10 @@ export default function Product({ params }) {
               >
                 Save to Pinterest
               </a>
+            </p>
+            <p className="muted">
+              Our Etsy shop is rated {ETSY_RATING.score} out of 5 from {ETSY_RATING.count} reviews.{" "}
+              <a href={`${SHOP_URL}#reviews`} target="_blank" rel="noopener noreferrer">Read them on Etsy</a>
             </p>
             <p className="muted">Secure checkout on Etsy. Shipping worldwide. Custom sizes and designs on request.</p>
           </div>

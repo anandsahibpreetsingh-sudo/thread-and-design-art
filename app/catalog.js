@@ -1,7 +1,11 @@
 import { T, RAW } from "../data/listings";
+import { DETAILS } from "../data/details";
 
 export const SHOP_URL = "https://www.etsy.com/shop/ThreadAndDesignArt";
 export const listingUrl = (id) => `https://www.etsy.com/listing/${id}`;
+
+// Shop rating shown on Etsy. Update these when the number of reviews changes.
+export const ETSY_RATING = { score: "5.0", count: 9 };
 
 export const CONTACT = {
   whatsapp: "https://wa.me/919797555005",
@@ -129,6 +133,8 @@ function classify(id, title, images, index) {
     sizeBucket,
     material,
     era: vintage ? "Vintage & antique" : "",
+    design: DETAILS[id]?.[0] || "",
+    detail: DETAILS[id]?.[1] || "",
     images,
     isNew: index < 12,
     order: index,
@@ -152,6 +158,7 @@ function titleKeyword(item) {
 }
 
 function baseTitle(item) {
+  if (item.detail) return `${item.design} Chain Stitch Cushion Covers (Pair)`;
   const segs = item.title.split(/\s*·\s*/).filter(Boolean);
   let t = segs.join(" | ");
   if (t.length > 62 && segs.length > 1) t = `${segs[0]} | ${segs[segs.length - 1]}`;

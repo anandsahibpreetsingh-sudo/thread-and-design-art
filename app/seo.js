@@ -94,6 +94,13 @@ function categoryLine(item) {
 }
 
 export function describe(item) {
+  if (item.detail)
+    return [
+      item.detail,
+      `Sold as a pair of handmade cushion covers, embroidered in ${(item.material || "wool").toLowerCase()} chain stitch by artisans in Kashmir.`,
+      "Each loop is worked by hand with a hooked needle (ari), so small differences between the two are part of the charm.",
+      "Other sizes and colours can be made to order, and we ship worldwide.",
+    ].join(" ");
   const bits = [];
   bits.push(
     `${item.title}. A handmade ${item.name.toLowerCase()} from Kashmir${

@@ -1,4 +1,5 @@
 import { LISTINGS } from "./catalog";
+import { GUIDES } from "../data/guides";
 import { SITE_URL } from "./seo";
 import { collectionParams, pagePath } from "./collections/collection";
 
@@ -14,6 +15,8 @@ export default function sitemap() {
     ["/about", 0.7],
     ["/craft/chain-stitch-rugs", 0.8],
     ["/craft/pashmina", 0.8],
+    ["/guides", 0.6],
+    ...Object.keys(GUIDES).map((s) => [`/guides/${s}`, 0.7]),
   ].map(([p, priority]) => ({ url: `${SITE_URL}${p}`, lastModified: now, priority }));
   const listPages = collectionParams().map(({ slug, n }) => ({
     url: `${SITE_URL}${pagePath(slug, +n)}`,
