@@ -2,6 +2,7 @@ import "./globals.css";
 import { Jost, Cormorant_Garamond } from "next/font/google";
 import Header from "./Header";
 import Footer from "./Footer";
+import { CurrencyProvider } from "./currency";
 import { SITE_URL, SITE_NAME, SITE_KEYWORDS } from "./seo";
 import { CONTACT, SHOP_URL } from "./catalog";
 
@@ -62,9 +63,11 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${jost.variable} ${serif.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <CurrencyProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </CurrencyProvider>
       </body>
     </html>
   );

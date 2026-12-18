@@ -17,6 +17,10 @@ export default function sitemap() {
     ["/craft/chain-stitch-rugs", 0.8],
     ["/craft/pashmina", 0.8],
     ["/guides", 0.6],
+    ["/policies/shipping", 0.3],
+    ["/policies/returns", 0.3],
+    ["/policies/terms", 0.2],
+    ["/policies/privacy", 0.2],
     ...Object.keys(GUIDES).map((s) => [`/guides/${s}`, 0.7]),
   ].map(([p, priority]) => ({ url: `${SITE_URL}${p}`, lastModified: now, priority }));
   const listPages = collectionParams().map(({ slug, n }) => ({

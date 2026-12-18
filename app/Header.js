@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSaved } from "./saved";
 import RugMark from "./RugMark";
+import { CurrencyPicker } from "./currency";
+import { PAY_ON } from "../lib/pay";
 
 const NAV = [
   { href: "/shop", label: "Shop all" },
@@ -33,7 +35,7 @@ export default function Header() {
         <span className="dot">·</span>
         <span>Shipping worldwide</span>
         <span className="dot hide-sm">·</span>
-        <span className="hide-sm">Secure checkout on Etsy</span>
+        <span className="hide-sm">{PAY_ON ? "Secure checkout" : "Secure checkout on Etsy"}</span>
       </div>
       <header className="hdr">
         <button className="icon-btn" aria-label="Open menu" onClick={() => setOpen(true)}>
@@ -46,16 +48,16 @@ export default function Header() {
           THREAD <i>&amp;</i> DESIGN ART
         </Link>
         <nav className="nav" aria-label="Main">
-          {NAV.slice(0, 4).map((n) => (
+          {NAV.slice(0, 5).map((n) => (
             <Link key={n.href} href={n.href}>
-              {n.label}
+              {n.label === "Namda rugs" ? "Namdas" : n.label}
             </Link>
           ))}
-          <Link href="/craft/chain-stitch-rugs">Our craft</Link>
           <Link href="/about">About</Link>
           <Link href="/about#contact">Contact</Link>
         </nav>
         <div className="hdr-right">
+          <CurrencyPicker className="hide-mobile" />
           <Link href="/shop?saved=1" className="icon-btn" aria-label={`Saved items (${ids.length})`}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
               <path
@@ -85,6 +87,9 @@ export default function Header() {
               </Link>
             </li>
           ))}
+          <li className="drawer-cur">
+            <span>Currency</span> <CurrencyPicker />
+          </li>
           <li>
             <a href="https://www.etsy.com/shop/ThreadAndDesignArt" target="_blank" rel="noopener noreferrer">
               Our Etsy shop ↗

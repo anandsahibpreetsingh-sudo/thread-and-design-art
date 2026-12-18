@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Card from "../../Card";
 import { LISTINGS, byId, imgUrl, listingUrl, CONTACT, SHOP_URL, ETSY_RATING } from "../../catalog";
 import { PRICES, FULL_PRICES, PRICES_CURRENCY } from "../../../data/prices";
+import { Price } from "../../currency";
+import { PAY_ON } from "../../../lib/pay";
 import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, itemKeywords } from "../../seo";
 
 export function generateStaticParams() {
@@ -129,17 +131,17 @@ export default function Product({ params }) {
             {item.sold && <p><strong>This piece has sold.</strong> Message us on WhatsApp and we can make a similar one for you.</p>}
             {priceText && !item.sold && (
               <p className="pd-price">
-                <strong>{priceText}</strong>
-                {fullPrice && (
-                  <>
-                    <s className="pd-was">{money(fullPrice)}</s> <span className="pd-off">{percentOff}% off</span>{" "}
-                  </>
-                )}
-                <span className="muted">on Etsy, converted to your currency at checkout</span>
+                <Price inr={price} full={fullPrice} />
+                <span className="muted"> · Free shipping worldwide</span>
               </p>
             )}
             <p className="row">
-              {!item.sold && <a className="btn" href={listingUrl(item.id)} target="_blank" rel="noopener noreferrer">Buy on Etsy</a>}
+              {!item.sold && price && PAY_ON && <Link className="btn" href={`/checkout?id=${item.id}`}>Buy now</Link>}
+              {!item.sold && (
+                <a className={PAY_ON && price ? "btn ghost dark" : "btn"} href={listingUrl(item.id)} target="_blank" rel="noopener noreferrer">
+                  Buy on Etsy
+                </a>
+              )}
               <a
                 className="btn ghost dark"
                 href={`${CONTACT.whatsapp}?text=${encodeURIComponent(`Hi, I'm interested in ${item.sold ? "something like this sold piece" : "this"}: ${item.title} (${SITE_URL}/product/${item.id})`)}`}
@@ -161,7 +163,10 @@ export default function Product({ params }) {
               Our Etsy shop is rated {ETSY_RATING.score} out of 5 from {ETSY_RATING.count} reviews.{" "}
               <a href={`${SHOP_URL}#reviews`} target="_blank" rel="noopener noreferrer">Read them on Etsy</a>
             </p>
-            <p className="muted">Secure checkout on Etsy. Shipping worldwide. Custom sizes and designs on request.</p>
+            <p className="muted">
+              {PAY_ON ? "Secure checkout with PayPal or card, or on Etsy." : "Secure checkout on Etsy."} Free shipping worldwide. Custom sizes and designs on request.{" "}
+              <Link href="/policies/shipping">Shipping</Link> · <Link href="/policies/returns">Returns</Link>
+            </p>
           </div>
         </div>
       </section>

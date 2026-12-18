@@ -59,7 +59,11 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="wrap fine">© {new Date().getFullYear()} Thread and Design Art. All rights reserved.</div>
+      <div className="wrap fine">
+        © {new Date().getFullYear()} Thread and Design Art. All rights reserved. ·{" "}
+        <Link href="/policies/shipping">Shipping</Link> · <Link href="/policies/returns">Returns &amp; refunds</Link> ·{" "}
+        <Link href="/policies/terms">Terms</Link> · <Link href="/policies/privacy">Privacy</Link>
+      </div>
     </footer>
   );
 }

@@ -1,0 +1,44 @@
+import { quote, cleanBuyer, addressText } from "../../../../lib/order";
+import { razorpayUnits } from "../../../../lib/currency";
+
+export const dynamic = "force-dynamic";
+
+export async function POST(request) {
+  const body = await request.json().catch(() => ({}));
+  const q = await quote(body.id, "razorpay", (body.currency || "USD").toUpperCase());
+  if (q.error) return Response.json({ error: q.error }, { status: 400 });
+  const b = cleanBuyer(body.buyer);
+  if (b.error) return Response.json({ error: b.error }, { status: 400 });
+  const id = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+  const secret = process.env.RAZORPAY_KEY_SECRET;
+  if (!id || !secret) return Response.json({ error: "Card payment is not set up yet." }, { status: 503 });
+
+  const { item, amount, currency } = q;
+  const buyer = b.buyer;
+  const res = await fetch("https://api.razorpay.com/v1/orders", {
+    method: "POST",
+    headers: {
+      Authorization: "Basic " + Buffer.from(`${id}:${secret}`).toString("base64"),
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      amount: razorpayUnits(amount),
+      currency,
+      receipt: `tda-${item.id}-${Date.now().toString(36)}`.slice(0, 40),
+      // Notes show in the Razorpay dashboard next to the payment (each value max 256 characters).
+      notes: {
+        listing: item.id,
+        item: item.pageTitle.slice(0, 250),
+        ship_to: addressText(buyer).slice(0, 250),
+        buyer_note: buyer.note.slice(0, 250),
+      },
+    }),
+    cache: "no-store",
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    console.error("razorpay order", res.status, JSON.stringify(data));
+    return Response.json({ error: "Card payment could not start. Please try PayPal, or try again." }, { status: 502 });
+  }
+  return Response.json({ orderId: data.id, amount: data.amount, currency: data.currency, key: id });
+}

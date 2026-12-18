@@ -1,13 +1,14 @@
 "use client";
 import Link from "next/link";
-import { imgUrl, listingUrl } from "./catalog";
+import { imgUrl } from "./catalog";
 import { useSaved } from "./saved";
+import { Price } from "./currency";
+import { PRICES, FULL_PRICES } from "../data/prices";
 
 export default function Card({ item }) {
   const { ids, toggle } = useSaved();
   const saved = ids.includes(item.id);
   const [a, b] = item.images;
-  const href = listingUrl(item.id);
   return (
     <article className="card">
       <div className="thumb">
@@ -33,9 +34,12 @@ export default function Card({ item }) {
         <h3><Link href={`/product/${item.id}`}>{item.pageTitle}</Link></h3>
         <p className="sub">{item.sub}</p>
         {item.size && <p className="size">{item.size}</p>}
-        <a className="btn-line" href={href} target="_blank" rel="noopener noreferrer">
-          View on Etsy
-        </a>
+        {!item.sold && PRICES[item.id] && (
+          <p className="card-price"><Price inr={PRICES[item.id]} full={FULL_PRICES[item.id]} /></p>
+        )}
+        <Link className="btn-line" href={`/product/${item.id}`}>
+          View details
+        </Link>
       </div>
     </article>
   );

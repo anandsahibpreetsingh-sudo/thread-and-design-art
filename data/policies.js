@@ -1,0 +1,60 @@
+// Shop policies for orders placed on this website. Kept in line with the Etsy shop's policies.
+// Each section: [heading, paragraph or list of paragraphs].
+export const POLICIES_UPDATED = "18 December 2026";
+
+export const POLICIES = {
+  shipping: {
+    title: "Shipping policy",
+    intro: "Every piece is shipped from India with free shipping worldwide.",
+    sections: [
+      ["Cost", "Shipping is free to every country we ship to. The price you see is the price you pay us; there is nothing added at checkout."],
+      [
+        "When your order ships",
+        [
+          "Pieces marked “ready to dispatch”, such as our pashmina shawls, ship within 1–2 business days.",
+          "Other pieces ship within the dispatch time shown on their Etsy listing. We will email you within one business day of your order to confirm when it will ship.",
+        ],
+      ],
+      ["Delivery", "We ship by tracked international courier. You will receive the tracking number by email as soon as your order ships. Delivery usually takes 1–3 weeks after dispatch, depending on the destination and customs."],
+      ["Customs, duties and taxes", "Import duties, taxes and customs charges, if your country applies any, are not included in the price and are paid by the buyer to the courier or customs on delivery."],
+      ["Address", "Please check your shipping address at checkout. If you need to change it, contact us before the order ships."],
+    ],
+  },
+  returns: {
+    title: "Returns & refunds policy",
+    intro: "We want you to love your piece. If it is not right for you, you can return it.",
+    sections: [
+      ["Returns", "Returns are accepted within 14 days of delivery. Contact us within that time to start a return, and we will send you the return address."],
+      ["Condition", "Items must be returned unused and in their original condition. If an item is not returned in its original condition, the buyer is responsible for any loss in value."],
+      ["Return postage", "Buyers are responsible for return postage costs, and for any import charges in India on the returned parcel."],
+      ["Refunds", "Once we receive and check the returned item, we refund the full price you paid to your original payment method (PayPal or card). Refunds are made within 7 business days of the item reaching us; your bank may take a few more days to show it."],
+      ["Damaged or wrong item", "If your piece arrives damaged, or is not the item you ordered, message us within 7 days of delivery with photos and we will put it right, at our cost."],
+      ["Cancellations", "You can cancel your order for a full refund at any time before it ships. Once it has shipped, please use the return process above."],
+      ["Custom orders", "Pieces made to your own size, colours or design can't be returned unless they arrive damaged or differ from what we agreed."],
+    ],
+  },
+  terms: {
+    title: "Terms & conditions",
+    intro: "These terms apply when you buy from threadanddesignart.com. Purchases made on Etsy follow Etsy's terms.",
+    sections: [
+      ["Who we are", "Thread and Design Art is the retail business of the Anand family, whose company Anand Creations has made and exported handmade Kashmiri textiles since 1998. We are based in India."],
+      ["Products", "Every piece is handmade, and most are one of a kind. Colours can look slightly different on different screens, and small variations in stitching are part of handmade work. Sizes are approximate."],
+      ["Prices and currency", "Our prices are set in Indian rupees. Prices in other currencies are converted at the current exchange rate, and you are charged the amount shown on the payment button at checkout. Your bank may add its own foreign-transaction fee."],
+      ["Payment", "Payments are processed securely by PayPal or Razorpay. We never see or store your full card details."],
+      ["Availability", "Because most pieces are one of a kind and are also listed on our Etsy shop, a piece can occasionally sell elsewhere at the same moment. If that happens, we will contact you straight away and either offer a similar piece made to order or refund you in full."],
+      ["Shipping and returns", "See our shipping policy and returns & refunds policy."],
+      ["Law", "These terms are governed by the laws of India."],
+    ],
+  },
+  privacy: {
+    title: "Privacy policy",
+    intro: "This explains what we collect when you use this website and what we do with it.",
+    sections: [
+      ["What we collect", "When you place an order we collect your name, email address, phone number and shipping address. Payment details are entered with PayPal or Razorpay, not on our site."],
+      ["How we use it", "We use your details only to process, ship and support your order, and to reply when you contact us. We share your shipping details with the courier, and your payment details are handled by PayPal or Razorpay under their own privacy policies."],
+      ["What we don't do", "We do not sell your personal information, and we do not send marketing emails unless you ask us to."],
+      ["Stored in your browser", "The site remembers your saved pieces and your chosen currency in your own browser. Your approximate country is used only to show prices in your currency."],
+      ["Your choices", "You can ask us to see, correct or delete the information we hold about you by emailing us."],
+    ],
+  },
+};
