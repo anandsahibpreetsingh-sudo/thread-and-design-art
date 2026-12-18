@@ -107,7 +107,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tile.text span { position: static; background: none; color: var(--ink); padding: 0; }
 .tile.text small { color: var(--muted); opacity: 1; }
 .tile.text:hover { background: #ebe5d9; }
-@media (min-width: 720px) { .tiles { grid-template-columns: repeat(3, 1fr); } .tiles.two { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 720px) { .tiles { grid-template-columns: repeat(3, 1fr); } .tiles.two { grid-template-columns: repeat(2, 1fr); } .tiles.four { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .tiles.four { grid-template-columns: repeat(4, 1fr); } }
 
 /* grid + cards */
 .grid { display: grid; gap: 52px 24px; grid-template-columns: repeat(2, 1fr); }

@@ -12,6 +12,8 @@ export default function Home() {
   const rugs = LISTINGS.filter((l) => l.category === "Rugs").length;
   const cushions = LISTINGS.filter((l) => l.category === "Cushion covers").length;
   const pash = LISTINGS.filter((l) => l.category === "Pashmina").length;
+  const namdas = LISTINGS.filter((l) => /namda/i.test(l.title)).length;
+  const namdaImg = byId["4630286838"]?.images[0];
   const cushionImg = byId["4508913109"]?.images[0];
   const pashImg = byId["4486232059"]?.images[0];
 
@@ -35,10 +37,14 @@ export default function Home() {
 
       <section className="wrap section">
         <h2 className="center">Shop by category</h2>
-        <div className="tiles">
+        <div className="tiles four">
           <Link href="/collections/kashmiri-rugs" className="tile">
             <img src="/images/orange-hallway.jpg" alt="Orange handmade chain-stitch rug runner in a hallway" loading="lazy" />
             <span>Rugs <small>{rugs} designs</small></span>
+          </Link>
+          <Link href="/collections/namda-rugs" className="tile">
+            {namdaImg && <img src={imgUrl(namdaImg)} alt="Hand-felted Kashmiri namda rug with chain-stitch floral embroidery" loading="lazy" />}
+            <span>Namda rugs <small>{namdas} designs</small></span>
           </Link>
           <Link href="/collections/chain-stitch-cushion-covers" className="tile">
             {cushionImg && <img src={imgUrl(cushionImg)} alt="Hand-embroidered chain-stitch cushion cover" loading="lazy" />}

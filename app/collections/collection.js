@@ -59,6 +59,22 @@ export const PAGES = {
       ["What size runner do you need?", "/guides/hallway-runner-size-guide"],
     ],
   },
+  "namda-rugs": {
+    h1: "Kashmiri Namda Rugs",
+    metaTitle: "Handmade Kashmiri Namda Rugs | Hand-Felted Wool, Chain Stitch Embroidered",
+    lede: "Hand-felted wool namda rugs from Kashmir, embroidered by hand in bold chain-stitch florals and fern leaves.",
+    filter: (l) => l.category === "Rugs" && /namda/i.test(l.title),
+    body: [
+      "A namda is one of Kashmir's oldest rug crafts. Layers of raw wool are pressed, soaked and rolled by hand until they felt into a dense, soft mat, with no loom involved. The design is then embroidered by hand in chain stitch with a hooked needle (ari), loop by loop, in bright wool.",
+      "Each of these namda rugs is 6 × 10 ft, large enough for a living room, bedroom or under a dining table, and each one is unique. They are warm and soft underfoot and bring strong colour to a room.",
+      "Want a namda in a different size or colour? Message us and we can make one for you.",
+    ],
+    faq: [
+      ["What is a namda rug?", "A namda is a traditional Kashmiri rug made by hand-felting wool into a thick mat instead of weaving it, then embroidering the design in chain stitch."],
+      ["What size are these namda rugs?", "These namda rugs are 6 × 10 ft (about 180 × 300 cm). Other sizes can be made to order."],
+      ["Do you ship namda rugs worldwide?", "Yes. We ship worldwide, and you check out securely on Etsy."],
+    ],
+  },
   "chain-stitch-cushion-covers": {
     h1: "Handmade Cushions & Chain Stitch Cushion Covers",
     metaTitle: "Handmade Kashmiri Chain Stitch Cushion Covers | Handmade Cushions",

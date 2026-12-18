@@ -10,6 +10,7 @@ export default function sitemap() {
     ["/shop", 0.9],
     ["/collections/kashmiri-rugs", 0.9],
     ["/collections/chain-stitch-rugs", 0.9],
+    ["/collections/namda-rugs", 0.8],
     ["/collections/chain-stitch-cushion-covers", 0.8],
     ["/collections/pashmina-shawls", 0.9],
     ["/about", 0.7],

@@ -1,6 +1,12 @@
 // Hand-written name and description per listing, based on looking at each product photo.
 // id: [design name, one-sentence description]. Listings not here fall back to the Etsy title.
 export const DETAILS = {
+  "4630286838": ["Blue & Green Floral Vine Namda","Curling vines and leaves in royal blue and leaf green, outlined in gold, cover a deep brown felted ground inside a striped border."],
+  "4630277093": ["Royal Blue & Orange Floral Namda","Royal blue flowers and scrolling orange leaves fill a dark brown felted ground, finished with a striped rust border."],
+  "4630278197": ["Ivory & Sage Fern Leaf Namda","Soft ivory and sage-green fern fronds sweep across a dark brown felted ground, edged with a fine striped border."],
+  "4630279067": ["Black & Magenta Fern Leaf Namda","Dense fern fronds in magenta, rose and coral spread over a black felted ground, framed by a striped border."],
+  "4630291164": ["Turquoise & Orange Floral Namda","Turquoise flowers and vines, outlined in warm orange, cover a dark felted ground inside a striped border."],
+  "4630280857": ["Black & Coral Floral Scroll Namda","Flowing scrolls and leaves in coral pink, orange and rose fill a black felted ground, with a striped border."],
   "4361392457": ["Pink & Sky Blue Starburst Medallion","Fine starburst flowers in sky blue and bright pink radiate around an eight-sided medallion on white, framed by a matching flower border."],
   "4361392451": ["Navy & Rust Daisy","Large daisies with navy petals and rust centres are scattered over an ivory ground with olive-gold leaves, finished with a rust border."],
   "4361392447": ["Coral Maple Leaf","Coral maple leaves spread from a small red star on an ivory ground, linked by fine grey-green vines and edged in dusty rose."],
