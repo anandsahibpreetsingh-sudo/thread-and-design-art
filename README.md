@@ -15,3 +15,21 @@ A product-showcase site for the Etsy shop. Visitors browse here and buy on Etsy 
 Open `data/products.js`. Each product has an Etsy listing id, title, size and images.
 To add photos, copy them into `public/images/` and list the file names in `images: [...]`.
 Products with no images show a "Photos on Etsy" tile.
+
+## Payments (PayPal and Razorpay)
+Checkout is built in but stays off until the keys are added. Without keys, buyers use the Etsy button.
+
+In Vercel: Project > Settings > Environment Variables, add these, then Deployments > Redeploy.
+
+| Name | Where to find it |
+|---|---|
+| `NEXT_PUBLIC_PAYPAL_CLIENT_ID` | developer.paypal.com > Apps & Credentials (Live) > your app > Client ID |
+| `PAYPAL_CLIENT_SECRET` | same app > Secret |
+| `PAYPAL_ENV` | `live` (or `sandbox` while testing with sandbox keys) |
+| `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Razorpay Dashboard > Account & Settings > API Keys (starts `rzp_live_`) |
+| `RAZORPAY_KEY_SECRET` | shown once when you generate the key |
+| `RESEND_API_KEY` (optional) | resend.com, to get an order email with the shipping address |
+
+Add only one gateway's keys and only that one shows. Buyers in India see Razorpay only (PayPal can't take domestic payments).
+Prices are converted from rupees (data/prices.js) at live rates from open.er-api.com, refreshed every 6 hours.
+Shop policies are in data/policies.js.
