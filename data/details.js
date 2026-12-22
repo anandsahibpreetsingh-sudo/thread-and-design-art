@@ -1,6 +1,15 @@
 // Hand-written name and description per listing, based on looking at each product photo.
 // id: [design name, one-sentence description]. Listings not here fall back to the Etsy title.
 export const DETAILS = {
+  "4645570308": ["Blue Tiger", "Pink tigers prowl through an ochre jungle on royal blue velvet, front and back."],
+  "4645555248": ["Navy Cat", "Playful cats, fish, clouds and butterflies on midnight velvet, with a big sitting cat on the back."],
+  "4645570872": ["Grey Faces & Poppies", "Dreamy women's faces with flowing hair under trailing vines and red poppies on soft slate velvet, front and back."],
+  "4645571358": ["Sacred Heart & Evil Eye", "Flaming sacred hearts and protective evil eyes in teal, sage and sand on black velvet, with one big radiant heart on the back."],
+  "4645580441": ["Grey Unicorn Garden", "Two rearing white unicorns face each other in a garden of pink and green blooms, with a third unicorn on the back."],
+  "4645573434": ["Green Octopus", "Lilac octopuses and bright orange fish swim across deep bottle-green velvet, front and back."],
+  "4645574392": ["Black Folk Floral", "Bright folk florals, coral hearts and silver-grey vines bloom across black velvet."],
+  "4645583325": ["Red Dove & Cactus", "Twin cream doves fly above an indigo cactus garden on rich red velvet."],
+  "4645576246": ["Pastel Horses", "Pastel blue and pink horses meet nose to nose on black velvet, with little smiling flowers scattered all over."],
   "4630286838": ["Blue & Green Floral Vine Namda","Curling vines and leaves in royal blue and leaf green, outlined in gold, cover a deep brown felted ground inside a striped border."],
   "4630277093": ["Royal Blue & Orange Floral Namda","Royal blue flowers and scrolling orange leaves fill a dark brown felted ground, finished with a striped rust border."],
   "4630278197": ["Ivory & Sage Fern Leaf Namda","Soft ivory and sage-green fern fronds sweep across a dark brown felted ground, edged with a fine striped border."],

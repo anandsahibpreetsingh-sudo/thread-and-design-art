@@ -16,6 +16,8 @@ export default function Home() {
   const namdaImg = byId["4630286838"]?.images[0];
   const cushionImg = byId["4508913109"]?.images[0];
   const pashImg = byId["4486232059"]?.images[0];
+  const jackets = LISTINGS.filter((l) => l.category === "Jackets").length;
+  const jacketImg = byId["4645555248"]?.images[0];
 
   return (
     <>
@@ -37,7 +39,7 @@ export default function Home() {
 
       <section className="wrap section">
         <h2 className="center">Shop by category</h2>
-        <div className="tiles four">
+        <div className="tiles four five">
           <Link href="/collections/kashmiri-rugs" className="tile">
             <img src="/images/orange-hallway.jpg" alt="Orange handmade chain-stitch rug runner in a hallway" loading="lazy" />
             <span>Rugs <small>{rugs} designs</small></span>
@@ -53,6 +55,10 @@ export default function Home() {
           <Link href="/collections/pashmina-shawls" className="tile">
             {pashImg && <img src={imgUrl(pashImg)} alt="Handcrafted Kashmiri pashmina shawl" loading="lazy" />}
             <span>Pashmina <small>{pash} pieces</small></span>
+          </Link>
+          <Link href="/collections/velvet-suzani-jackets" className="tile">
+            {jacketImg && <img src={imgUrl(jacketImg)} alt="Handmade velvet Suzani jacket with hand embroidery" loading="lazy" />}
+            <span>Suzani jackets <small>{jackets} designs</small></span>
           </Link>
         </div>
       </section>

@@ -50,13 +50,17 @@ const KEYWORDS = [
 
 function classify(id, title, images, index) {
   const t = title;
-  const category = /cushion|pillow/i.test(t)
+  const category = /jacket/i.test(t)
+    ? "Jackets"
+    : /cushion|pillow/i.test(t)
     ? "Cushion covers"
     : /pashmina|shawl|scarf/i.test(t)
     ? "Pashmina"
     : "Rugs";
   const vintage = /vintage|antique/i.test(t);
-  const technique = /hand[- ]?tufted/i.test(t)
+  const technique = category === "Jackets"
+    ? "Hand-embroidered"
+    : /hand[- ]?tufted/i.test(t)
     ? "Hand-tufted"
     : /hand[- ]?knotted/i.test(t)
     ? "Hand-knotted"
@@ -67,7 +71,9 @@ function classify(id, title, images, index) {
   const silk = /silk/i.test(t);
   const wool = /wool|pashmina|crewel/i.test(t);
   const bamboo = /bamboo/i.test(t);
-  const material = bamboo && wool
+  const material = category === "Jackets"
+    ? "Cotton velvet"
+    : bamboo && wool
     ? "Wool & bamboo silk"
     : bamboo
     ? "Bamboo silk"
@@ -81,10 +87,10 @@ function classify(id, title, images, index) {
     ? "Wool"
     : "";
 
-  let size = "";
+  let size = category === "Jackets" ? "Free size, fits most" : "";
   let area = 0;
   const dims = /(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/i;
-  const m = t.match(dims) || (SIZES[id] || "").match(dims);
+  const m = category === "Jackets" ? null : t.match(dims) || (SIZES[id] || "").match(dims);
   if (m) {
     const a = +m[1];
     const b = +m[2];
@@ -93,7 +99,7 @@ function classify(id, title, images, index) {
       size = `${a} × ${b} ft`;
       area = a * b;
     }
-  } else if (/round/i.test(t)) {
+  } else if (category !== "Jackets" && /round/i.test(t)) {
     const r = t.match(/(\d+)\s*ft/i) || (SIZES[id] || "").match(/(\d+)\s*ft/i);
     if (r) {
       size = `${r[1]} ft round`;
@@ -115,6 +121,8 @@ function classify(id, title, images, index) {
       ? /runner/i.test(t) || /hall runner/i.test(t)
         ? "runner"
         : "rug"
+      : category === "Jackets"
+      ? "velvet Suzani jacket"
       : category === "Cushion covers"
       ? /pair/i.test(t)
         ? "cushion covers (pair)"
@@ -122,7 +130,7 @@ function classify(id, title, images, index) {
       : /scarf/i.test(t)
       ? "scarf"
       : "shawl";
-  const lead = kw || (technique === "Other handmade" ? "Handmade" : technique);
+  const lead = category === "Jackets" ? "Hand-embroidered" : kw || (technique === "Other handmade" ? "Handmade" : technique);
   const name = `${lead} ${noun}`;
   const sub = [
     vintage ? "Vintage" : technique === "Other handmade" ? "Handmade" : technique,
@@ -171,6 +179,7 @@ function titleKeyword(item) {
 function designNoun(item) {
   if (item.category === "Cushion covers")
     return `Chain Stitch Cushion Cover${/pair/i.test(item.title) ? "s (Pair)" : ""}`;
+  if (item.category === "Jackets") return "Velvet Suzani Jacket";
   if (item.category === "Pashmina") return /scarf/i.test(item.title) ? "Kashmiri Pashmina Scarf" : "Kashmiri Pashmina Shawl";
   const how = item.technique === "Other handmade" ? "Handmade" : item.technique.replace(/\b[a-z]/g, (c) => c.toUpperCase());
   const what = /runner/i.test(item.title) ? "Runner Rug" : "Rug";
@@ -179,7 +188,7 @@ function designNoun(item) {
 
 function baseTitle(item) {
   if (item.detail) {
-    const size = item.size ? ` | ${item.size}` : "";
+    const size = item.category === "Jackets" ? " | Handmade, Free Size" : item.size ? ` | ${item.size}` : "";
     return `${item.design} ${designNoun(item)}${size}`;
   }
   const segs = item.title.split(/\s*·\s*/).filter(Boolean);

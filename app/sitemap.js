@@ -13,6 +13,7 @@ export default function sitemap() {
     ["/collections/namda-rugs", 0.8],
     ["/collections/chain-stitch-cushion-covers", 0.8],
     ["/collections/pashmina-shawls", 0.9],
+    ["/collections/velvet-suzani-jackets", 0.9],
     ["/about", 0.7],
     ["/craft/chain-stitch-rugs", 0.8],
     ["/craft/pashmina", 0.8],
@@ -29,7 +30,7 @@ export default function sitemap() {
     priority: 0.5,
   }));
   // Newly added listings go last, so the positions used by the daily indexing task do not shift.
-  const added = ["4640675331", "4640654698", "4640648895", "4640626755", "4640016750", "4639996742", "4639946628", "4361373578", "4357764826", "4357764768"];
+  const added = ["4640675331", "4640654698", "4640648895", "4640626755", "4640016750", "4639996742", "4639946628", "4361373578", "4357764826", "4357764768", "4645570308", "4645555248", "4645570872", "4645571358", "4645580441", "4645573434", "4645574392", "4645583325", "4645576246"];
   const ordered = [...LISTINGS.filter((l) => !added.includes(l.id)), ...LISTINGS.filter((l) => added.includes(l.id))];
   const products = ordered.map((l) => ({
     url: `${SITE_URL}/product/${l.id}`,

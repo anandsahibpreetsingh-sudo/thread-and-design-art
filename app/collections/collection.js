@@ -107,6 +107,23 @@ export const PAGES = {
     ],
     craft: "pashmina",
   },
+  "velvet-suzani-jackets": {
+    h1: "Velvet Suzani Jackets",
+    metaTitle: "Handmade Velvet Suzani Jackets | Hand Embroidered Boho Jackets for Women",
+    lede: "Open-front velvet jackets covered in hand Suzani embroidery, completely handmade in India. One free size that fits most.",
+    filter: (l) => l.category === "Jackets",
+    body: [
+      "Suzani takes its name from suzan, the Persian word for needle. The craft began centuries ago in Central Asia, in what is now Uzbekistan and Tajikistan, where mothers and daughters embroidered suzanis together for a bride's dowry. Their flowers, vines, suns and birds were stitched as wishes for joy, health and a long life. Over time the needlework travelled along the old trade routes into India, where artisans have made it their own.",
+      "Each jacket is completely handmade. Heavyweight 450 GSM cotton velvet is cut to the pattern, the design is drawn onto it by hand, and every motif is filled in by hand with chain stitch and couching, building dense, slightly raised colour. A single panel can take days. The panels are then joined, lined and finished by hand.",
+      "Every jacket is one free size: open front, embroidered stand collar, full-length sleeves and a relaxed boxy fit that suits most people. Shipping is free worldwide.",
+    ],
+    faq: [
+      ["Are the jackets really handmade?", "Yes. Each jacket is completely handmade in India, and all of the Suzani embroidery is done by hand."],
+      ["What size are they?", "One free size that fits most people: chest 46 in (117 cm) all round, length 26 in (66 cm), shoulder 17.5 in, sleeve 24 in. The open front and boxy shape leave room to layer."],
+      ["How do I care for a velvet Suzani jacket?", "Dry clean only, and store it on a hanger away from damp."],
+      ["Do you ship worldwide?", "Yes, shipping is free worldwide."],
+    ],
+  },
 };
 
 export const itemsFor = (slug) => LISTINGS.filter(PAGES[slug].filter);

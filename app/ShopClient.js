@@ -6,10 +6,10 @@ import { LISTINGS } from "./catalog";
 import { useSaved } from "./saved";
 
 const GROUPS = [
-  { key: "category", label: "Category", opts: ["Rugs", "Cushion covers", "Pashmina"] },
-  { key: "technique", label: "Technique", opts: ["Chain stitch", "Hand-tufted", "Hand-knotted", "Other handmade"] },
+  { key: "category", label: "Category", opts: ["Rugs", "Cushion covers", "Pashmina", "Jackets"] },
+  { key: "technique", label: "Technique", opts: ["Chain stitch", "Hand-tufted", "Hand-knotted", "Hand-embroidered", "Other handmade"] },
   { key: "sizeBucket", label: "Rug size", opts: ["Small · up to 3×5 ft", "Medium · 4×6 to 5×8 ft", "Large · 6×9 ft and up"] },
-  { key: "material", label: "Material", opts: ["Wool", "Silk", "Wool & silk", "Wool & bamboo silk", "Bamboo silk", "Viscose"] },
+  { key: "material", label: "Material", opts: ["Wool", "Silk", "Wool & silk", "Wool & bamboo silk", "Bamboo silk", "Viscose", "Cotton velvet"] },
   { key: "era", label: "Style", opts: ["Vintage & antique"] },
 ];
 
