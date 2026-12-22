@@ -11,6 +11,8 @@ const TECH = {
     "It is hand-tufted by artisans, then carved and sheared by hand to give the pattern its soft, sculpted relief.",
   "Hand-knotted":
     "It is hand-knotted, one knot at a time, which gives a dense pile, crisp pattern detail and years of wear.",
+  "Hand-embroidered":
+    "The Suzani embroidery is worked entirely by hand in chain stitch and couching, thread laid along a hand-drawn outline and held with tiny stitches, so every jacket is one of a kind.",
   "Other handmade":
     "It is made by hand by skilled Kashmiri artisans using traditional methods.",
 };
@@ -21,6 +23,8 @@ const CATEGORY_USE = {
     "A hand-embroidered cover that adds colour and texture to a sofa, bed or reading chair.",
   Pashmina:
     "Light, soft and warm, to wear as a wrap, scarf or shawl through the cooler months.",
+  Jackets:
+    "An open-front statement jacket to layer over a sweater, shirt or dress through autumn and winter.",
 };
 
 // Search phrases shoppers use for each category.
@@ -30,6 +34,7 @@ export const CATEGORY_KEYWORDS = {
   Rugs: ["Rugs", "Handmade Rugs", "Handmade Kashmiri Rugs", "Kashmiri Rugs", "Chain Stitch Rugs", "Hand-Tufted Rugs", "Vintage Rugs", "Area Rugs", "Custom Rugs", "Luxury Rugs", "Unique Rugs"],
   "Cushion covers": ["Cushions", "Cushion Covers", "Handmade Cushions", "Handmade Cushion Covers", "Chain Stitch Cushion Covers", "Embroidered Cushion Covers", "Kashmiri Cushion Covers", "Pillow Covers", "Throw Pillow Covers", "Decorative Pillow Covers", "Embroidered Pillow Covers"],
   Pashmina: ["Pashmina", "Pashmina Shawls", "Handcrafted Pashmina Shawls", "Kashmiri Pashmina", "Pashmina Scarves"],
+  Jackets: ["Suzani Jacket", "Velvet Suzani Jacket", "Velvet Jacket Women", "Embroidered Jacket", "Embroidered Coat", "Boho Velvet Coat", "Hand Embroidered Jacket", "Statement Jacket", "Wearable Art"],
 };
 
 export const SITE_KEYWORDS = [
@@ -54,6 +59,8 @@ export const SITE_KEYWORDS = [
   "Throw Pillow Covers",
   "Decorative Pillow Covers",
   "Pashmina Shawls",
+  "Velvet Suzani Jackets",
+  "Embroidered Velvet Jackets",
   "Kashmir Handicraft",
 ];
 
@@ -90,6 +97,7 @@ function categoryLine(item) {
   if (item.category === "Cushion covers")
     return "Part of our collection of handmade cushions and cushion covers: decorative pillow covers and throw pillow covers, embroidered by hand.";
   if (item.category === "Pashmina") return "Part of our collection of handmade pashmina shawls from Kashmir.";
+  if (item.category === "Jackets") return "Part of our collection of handmade velvet Suzani jackets, hand-embroidered in India.";
   return "";
 }
 
@@ -107,6 +115,12 @@ function detailLines(item) {
       made,
     ];
   }
+  if (item.category === "Jackets")
+    return [
+      "Completely handmade in India, with hand Suzani embroidery on heavyweight 450 GSM cotton velvet, an embroidered stand collar, full-length sleeves and a striped lining.",
+      "Free size: one standard size with an open front and a relaxed boxy fit that suits most people (chest 46 in / 117 cm all round, length 26 in / 66 cm).",
+      "Suzani takes its name from suzan, the Persian word for needle. The craft began in Central Asia and travelled along the old trade routes into India. Dry clean only. Free shipping worldwide.",
+    ];
   if (item.category === "Pashmina")
     return [
       "Made by hand in Kashmir. It is light, soft and warm, to wear as a wrap through the cooler months or to give as a gift.",
@@ -147,6 +161,7 @@ export const COLLECTION_FOR = {
   Rugs: "/collections/kashmiri-rugs",
   "Cushion covers": "/collections/chain-stitch-cushion-covers",
   Pashmina: "/collections/pashmina-shawls",
+  Jackets: "/collections/velvet-suzani-jackets",
 };
 
 export function shortTitle(item) {

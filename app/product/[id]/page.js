@@ -42,7 +42,7 @@ export default function Product({ params }) {
     ["Material", item.material],
     ["Size", item.size || (item.category === "Pashmina" ? "" : "See the Etsy listing")],
     ["Style", item.era],
-    ["Origin", "Kashmir, India"],
+    ["Origin", item.category === "Jackets" ? "Handmade in India" : "Kashmir, India"],
   ].filter(([, v]) => v);
 
   const price = PRICES[item.id];
