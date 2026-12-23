@@ -5,7 +5,7 @@ import { LISTINGS, byId, imgUrl, listingUrl, CONTACT, SHOP_URL, ETSY_RATING } fr
 import { PRICES, FULL_PRICES, PRICES_CURRENCY } from "../../../data/prices";
 import { Price } from "../../currency";
 import { PAY_ON } from "../../../lib/pay";
-import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, itemKeywords } from "../../seo";
+import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, itemKeywords, shippingDetailsLd, RETURN_POLICY_LD } from "../../seo";
 
 export function generateStaticParams() {
   return LISTINGS.map((l) => ({ id: l.id }));
@@ -69,11 +69,14 @@ export default function Product({ params }) {
                 "@type": "Offer",
                 price: String(price),
                 priceCurrency: PRICES_CURRENCY,
+                validFrom: "2026-01-01",
                 priceValidUntil: "2027-12-31",
                 availability: item.sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
                 itemCondition: "https://schema.org/NewCondition",
                 url: `${SITE_URL}/product/${item.id}`,
                 seller: { "@type": "Organization", name: SITE_NAME },
+                shippingDetails: shippingDetailsLd(PRICES_CURRENCY),
+                hasMerchantReturnPolicy: RETURN_POLICY_LD,
                 ...(fullPrice
                   ? {
                       priceSpecification: [

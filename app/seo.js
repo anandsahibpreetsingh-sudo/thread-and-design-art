@@ -4,6 +4,37 @@ import { LISTINGS, imgUrl } from "./catalog";
 export const SITE_URL = "https://threadanddesignart.com";
 export const SITE_NAME = "Thread and Design Art";
 
+// Countries we ship to (same list as checkout). Used in product structured data
+// for Google Merchant listings: shipping is free to all of them, and returns are
+// accepted within 14 days with the buyer paying return postage (see data/policies.js).
+export const SHIP_COUNTRIES = (
+  "US GB CA AU NZ IE DE FR IT ES NL BE AT CH SE NO DK FI PT GR PL CZ HU RO BG HR SI SK EE LV LT LU MT CY IS LI MC " +
+  "AE SA QA KW BH OM IL TR JP KR SG HK TW MY TH PH ID VN CN IN LK NP BD MV ZA NG KE EG MA MX BR AR CL CO PE UY CR PA"
+).split(" ");
+
+// Free shipping worldwide; 1-5 business days to dispatch, 1-3 weeks in transit.
+export const shippingDetailsLd = (currency) => ({
+  "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", value: "0", currency },
+  shippingDestination: SHIP_COUNTRIES.map((c) => ({ "@type": "DefinedRegion", addressCountry: c })),
+  deliveryTime: {
+    "@type": "ShippingDeliveryTime",
+    handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 5, unitCode: "DAY" },
+    transitTime: { "@type": "QuantitativeValue", minValue: 7, maxValue: 21, unitCode: "DAY" },
+  },
+});
+
+// 14-day returns by mail; the buyer pays return postage.
+export const RETURN_POLICY_LD = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: SHIP_COUNTRIES,
+  returnPolicyCountry: "IN",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: 14,
+  returnMethod: "https://schema.org/ReturnByMail",
+  returnFees: "https://schema.org/ReturnShippingFees",
+};
+
 const TECH = {
   "Chain stitch":
     "Every loop is hand-worked with a hooked needle (ari) on a cotton base cloth, so the design is embroidered stitch by stitch rather than machine-woven.",
