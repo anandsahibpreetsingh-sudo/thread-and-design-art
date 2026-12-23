@@ -6,7 +6,7 @@ import { byId, imgUrl, listingUrl } from "../catalog";
 import { PRICES } from "../../data/prices";
 import { useCurrency, Price } from "../currency";
 import { formatMoney } from "../../lib/currency";
-import { PAY } from "../../lib/pay";
+import { PAY, RAZORPAY_INTL } from "../../lib/pay";
 
 const COUNTRIES =
   "US GB CA AU NZ IE DE FR IT ES NL BE AT CH SE NO DK FI PT GR PL CZ HU RO BG HR SI SK EE LV LT LU MT CY IS LI MC " +
@@ -61,7 +61,8 @@ export default function CheckoutClient() {
   const inIndia = buyer.country === "IN";
   // PayPal cannot take payments from buyers in India for an Indian seller, so Indian buyers pay by Razorpay in rupees.
   const usePaypal = PAY.paypal && !inIndia;
-  const useRazorpay = PAY.razorpay;
+  const useRazorpay = PAY.razorpay && (inIndia || RAZORPAY_INTL);
+  const cannotPay = !!buyer.country && !usePaypal && !useRazorpay;
   const viewing = inIndia ? "INR" : currency;
 
   // Fetch the exact amounts once the address is filled in.
@@ -193,6 +194,7 @@ export default function CheckoutClient() {
   const set = (k) => (e) => setBuyer((b) => ({ ...b, [k]: e.target.value }));
   const submitAddress = (e) => {
     e.preventDefault();
+    if (cannotPay) return;
     setError("");
     setStep("pay");
   };
@@ -231,7 +233,14 @@ export default function CheckoutClient() {
               </div>
               <label>Note (optional)<textarea rows={2} value={buyer.note} onChange={set("note")} placeholder="Gift message, delivery instructions…" /></label>
               <p className="muted small">My country isn&apos;t listed? <a href={listingUrl(id)} target="_blank" rel="noopener noreferrer">Buy on Etsy</a> instead.</p>
-              <button className="btn" type="submit">Continue to payment</button>
+              {cannotPay ? (
+                <>
+                  <p role="alert">Payment on this website isn&apos;t available for {regionName(buyer.country)} yet. You can buy this piece on Etsy, with free shipping.</p>
+                  <a className="btn" href={listingUrl(id)} target="_blank" rel="noopener noreferrer">Buy on Etsy</a>
+                </>
+              ) : (
+                <button className="btn" type="submit">Continue to payment</button>
+              )}
             </form>
           ) : (
             <div className="co-pay">
