@@ -263,6 +263,10 @@ tbody th { font-weight: 500; color: var(--ink); }
 .pager a:hover { border-color: var(--ink); }
 
 /* Artisans at work */
+.film { max-width: 860px; margin: 28px auto 0; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 640 / 352; object-fit: cover; background: #1f1d1b; }
+.film figcaption { margin-top: 14px; text-align: center; font-size: 15px; }
+.artisans.film-photos { max-width: 860px; margin: 22px auto 28px; }
 .artisans { margin: 0 0 40px; }
 .artisans img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--stone); }
 
