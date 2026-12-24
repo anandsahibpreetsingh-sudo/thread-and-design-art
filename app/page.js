@@ -12,7 +12,7 @@ const FEATURED = [
 // Banner slideshow. Each entry is a listing; `src` overrides its first photo, `focus` keeps the piece in frame.
 const BANNER = [
   { id: "4342135795", name: "Navy medallion runner", src: "/images/navy-hallway.jpg", focus: "50% 45%" },
-  { id: "4331608121", name: "Mustard floral chain-stitch rug", focus: "50% 62%" },
+  { id: "4332018119", name: "Multicolour floral chain-stitch rug", focus: "50% 70%" },
   { id: "4647624840", name: "Peacock silk wall hanging", focus: "50% 35%" },
   { id: "4647015883", name: "Coral lotus cushion covers, sold as a pair", focus: "50% 45%" },
   { id: "4640675331", name: "Turquoise floral pashmina shawl", focus: "50% 6%" },
