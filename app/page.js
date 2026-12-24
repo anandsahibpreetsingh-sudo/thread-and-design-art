@@ -22,9 +22,7 @@ export default function Home() {
   const slides = BANNER.filter((b) => byId[b.id] && !byId[b.id].sold).map((b) => {
     const code = byId[b.id].images[0];
     return {
-      name: b.name,
       focus: b.focus,
-      href: `/product/${b.id}`,
       alt: byId[b.id].pageTitle,
       src: b.src || imgUrl(code, "1588xN"),
       srcSet: b.src ? undefined : `${imgUrl(code)} 794w, ${imgUrl(code, "1588xN")} 1588w`,
@@ -48,7 +46,7 @@ export default function Home() {
     <>
       <Hero slides={slides}>
         <p className="eyebrow">Family craft since 1998</p>
-        <h1>Handmade Kashmiri rugs, cushion covers &amp; pashmina</h1>
+        <h1>Handmade Kashmiri chain-stitch rugs, cushions, cushion covers &amp; pashmina</h1>
         <p>
           Chain-stitch rugs and cushion covers embroidered loop by loop, and pashmina shawls made in
           Kashmir. From a family that has worked with these crafts since 1998.
