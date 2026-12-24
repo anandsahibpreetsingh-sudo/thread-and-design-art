@@ -19,7 +19,9 @@ const tag = (name, value) => (value ? `<g:${name}>${esc(value)}</g:${name}>` : "
 const money = (v) => `${v}.00 ${PRICES_CURRENCY}`;
 
 // Vintage pieces are left out: Google needs them marked "used", but their pages say "new".
-const inFeed = (l) => PRICES[l.id] && !l.sold && !l.era;
+// These four are made to order in 4-6 weeks, longer than the delivery time set in Merchant Center.
+const SLOW = ["4479504921", "4479508801", "4479514470", "4479514904"];
+const inFeed = (l) => PRICES[l.id] && !l.sold && !l.era && !SLOW.includes(l.id);
 
 function entry(l) {
   const price = PRICES[l.id];
