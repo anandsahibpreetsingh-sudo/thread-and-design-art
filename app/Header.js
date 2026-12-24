@@ -32,7 +32,7 @@ export default function Header() {
   return (
     <>
       <div className="announce">
-        <span>Handmade in Kashmir</span>
+        <span>Handmade by artisans</span>
         <span className="dot">·</span>
         <span>Shipping worldwide</span>
         <span className="dot hide-sm">·</span>

@@ -1,6 +1,6 @@
 // Shop policies for orders placed on this website. Kept in line with the Etsy shop's policies.
 // Each section: [heading, paragraph or list of paragraphs].
-export const POLICIES_UPDATED = "18 December 2026";
+export const POLICIES_UPDATED = "24 December 2026";
 
 export const POLICIES = {
   shipping: {
@@ -27,7 +27,7 @@ export const POLICIES = {
       ["Returns", "Returns are accepted within 14 days of delivery. Contact us within that time to start a return, and we will send you the return address."],
       ["Condition", "Items must be returned unused and in their original condition. If an item is not returned in its original condition, the buyer is responsible for any loss in value."],
       ["Return postage", "Buyers are responsible for return postage costs, and for any import charges in India on the returned parcel."],
-      ["Refunds", "Once we receive and check the returned item, we refund the full price you paid to your original payment method (PayPal or card). Refunds are made within 7 business days of the item reaching us; your bank may take a few more days to show it."],
+      ["Refunds", "Once we receive and check the returned item, we refund the full price you paid to your original payment method. Refunds are made within 7 business days of the item reaching us; your bank may take a few more days to show it."],
       ["Damaged or wrong item", "If your piece arrives damaged, or is not the item you ordered, message us within 7 days of delivery with photos and we will put it right, at our cost."],
       ["Cancellations", "You can cancel your order for a full refund at any time before it ships. Once it has shipped, please use the return process above."],
       ["Custom orders", "Pieces made to your own size, colours or design can't be returned unless they arrive damaged or differ from what we agreed."],
@@ -37,12 +37,13 @@ export const POLICIES = {
     title: "Terms & conditions",
     intro: "These terms apply when you buy from threadanddesignart.com. Purchases made on Etsy follow Etsy's terms.",
     sections: [
-      ["Who we are", "Thread and Design Art is the retail business of the Anand family, whose company Anand Creations has made and exported handmade Kashmiri textiles since 1998. We are based in India."],
+      ["Who we are", "Thread and Design Art is the retail business of the Anand family, whose company Anand Creations has made and exported handmade Kashmiri textiles since 1998. The website is run by JAGS, a sole proprietorship owned by Sahibpreet Singh Anand, at O-2 LGF, Chittaranjan Park, New Delhi 110019, India."],
       ["Products", "Every piece is handmade, and most are one of a kind. Colours can look slightly different on different screens, and small variations in stitching are part of handmade work. Sizes are approximate."],
       ["Prices and currency", "Our prices are set in Indian rupees. Prices in other currencies are converted at the current exchange rate, and you are charged the amount shown on the payment button at checkout. Your bank may add its own foreign-transaction fee."],
-      ["Payment", "Payments are processed securely by PayPal or Razorpay. We never see or store your full card details."],
+      ["Payment", "Payments on this website are processed securely by Razorpay. We never see or store your full card details."],
       ["Availability", "Because most pieces are one of a kind and are also listed on our Etsy shop, a piece can occasionally sell elsewhere at the same moment. If that happens, we will contact you straight away and either offer a similar piece made to order or refund you in full."],
       ["Shipping and returns", "See our shipping policy and returns & refunds policy."],
+      ["Questions and complaints", "Customer care and grievance officer: Sahibpreet Singh Anand, proprietor. Email threadanddesignart@gmail.com or WhatsApp +91 97975 55005. We acknowledge every complaint within 48 hours and aim to resolve it within one month."],
       ["Law", "These terms are governed by the laws of India."],
     ],
   },
@@ -50,8 +51,8 @@ export const POLICIES = {
     title: "Privacy policy",
     intro: "This explains what we collect when you use this website and what we do with it.",
     sections: [
-      ["What we collect", "When you place an order we collect your name, email address, phone number and shipping address. Payment details are entered with PayPal or Razorpay, not on our site."],
-      ["How we use it", "We use your details only to process, ship and support your order, and to reply when you contact us. We share your shipping details with the courier, and your payment details are handled by PayPal or Razorpay under their own privacy policies."],
+      ["What we collect", "When you place an order we collect your name, email address, phone number and shipping address. Payment details are entered with Razorpay, not on our site."],
+      ["How we use it", "We use your details only to process, ship and support your order, and to reply when you contact us. We share your shipping details with the courier, and your payment details are handled by Razorpay under its own privacy policy."],
       ["What we don't do", "We do not sell your personal information, and we do not send marketing emails unless you ask us to."],
       ["Stored in your browser", "The site remembers your saved pieces and your chosen currency in your own browser. Your approximate country is used only to show prices in your currency."],
       ["Your choices", "You can ask us to see, correct or delete the information we hold about you by emailing us."],

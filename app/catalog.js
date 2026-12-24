@@ -15,6 +15,13 @@ export const ARTISANS = [
   { src: "https://i.etsystatic.com/isa/457e85/1392559458141/isa_760xN.1392559458141_qxvn.jpg", alt: "Women artisans in Kashmir embroidering one large floral piece together" },
 ];
 
+// Business details shown in the footer, About page and policies.
+export const BUSINESS = {
+  legalName: "JAGS",
+  proprietor: "Sahibpreet Singh Anand",
+  address: "O-2 LGF, Chittaranjan Park, New Delhi 110019, India",
+};
+
 export const CONTACT = {
   whatsapp: "https://wa.me/919797555005",
   phone: "+91 97975 55005",
@@ -73,6 +80,8 @@ function classify(id, title, images, index) {
   const bamboo = /bamboo/i.test(t);
   const material = category === "Jackets"
     ? "Cotton velvet"
+    : category === "Pashmina"
+    ? "100% pashmina"
     : bamboo && wool
     ? "Wool & bamboo silk"
     : bamboo
