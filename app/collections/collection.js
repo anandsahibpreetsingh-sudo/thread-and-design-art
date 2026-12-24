@@ -97,7 +97,7 @@ export const PAGES = {
     lede: "Soft, light pashmina shawls and scarves from Kashmir, some with delicate embroidery.",
     filter: (l) => l.category === "Pashmina",
     body: [
-      "Pashmina is the fine undercoat of mountain goats, spun and woven by hand in Kashmir. The result is a shawl that is very soft, light and warm. Some of our pieces are finished with embroidery.",
+      "Our shawls and scarves are 100% pure pashmina, made in Kashmir. Pashmina is the fine undercoat of mountain goats, traditionally spun and woven by hand. The result is a shawl that is very soft, light and warm. Some of our pieces are finished with embroidery.",
       "Learn how a pashmina shawl is made and how to care for it, or browse the pieces below.",
     ],
     faq: [

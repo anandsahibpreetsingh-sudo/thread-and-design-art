@@ -37,7 +37,7 @@ export const POLICIES = {
     title: "Terms & conditions",
     intro: "These terms apply when you buy from threadanddesignart.com. Purchases made on Etsy follow Etsy's terms.",
     sections: [
-      ["Who we are", "Thread and Design Art is the retail business of the Anand family, whose company Anand Creations has made and exported handmade Kashmiri textiles since 1998. The website is run by JAGS, a sole proprietorship owned by Sahibpreet Singh Anand, at O Block, Chittaranjan Park, New Delhi 110019, India."],
+      ["Who we are", "Thread and Design Art is the retail business of the Anand family, whose company Anand Creations has made and exported handmade Kashmiri textiles since 1998. The website is run by JAGS, a sole proprietorship owned by Sahibpreet Singh Anand, at O-2 LGF, Chittaranjan Park, New Delhi 110019, India."],
       ["Products", "Every piece is handmade, and most are one of a kind. Colours can look slightly different on different screens, and small variations in stitching are part of handmade work. Sizes are approximate."],
       ["Prices and currency", "Our prices are set in Indian rupees. Prices in other currencies are converted at the current exchange rate, and you are charged the amount shown on the payment button at checkout. Your bank may add its own foreign-transaction fee."],
       ["Payment", "Payments on this website are processed securely by Razorpay. We never see or store your full card details."],

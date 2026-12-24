@@ -19,7 +19,7 @@ export const ARTISANS = [
 export const BUSINESS = {
   legalName: "JAGS",
   proprietor: "Sahibpreet Singh Anand",
-  address: "O Block, Chittaranjan Park, New Delhi 110019, India",
+  address: "O-2 LGF, Chittaranjan Park, New Delhi 110019, India",
 };
 
 export const CONTACT = {
@@ -80,6 +80,8 @@ function classify(id, title, images, index) {
   const bamboo = /bamboo/i.test(t);
   const material = category === "Jackets"
     ? "Cotton velvet"
+    : category === "Pashmina"
+    ? "100% pashmina"
     : bamboo && wool
     ? "Wool & bamboo silk"
     : bamboo

@@ -123,7 +123,7 @@ function detailLines(item) {
     ];
   if (item.category === "Pashmina")
     return [
-      "Made by hand in Kashmir. It is light, soft and warm, to wear as a wrap through the cooler months or to give as a gift.",
+      "100% pure pashmina, made by hand in Kashmir. It is light, soft and warm, to wear as a wrap through the cooler months or to give as a gift.",
       /scarf/i.test(item.title) ? "We ship worldwide." : "In stock and ready to dispatch in 1–2 days. We ship worldwide.",
     ];
   const kind = /runner/i.test(item.title) ? "runner rug for hallways and kitchens" : /round/i.test(item.title) ? "round rug" : "rug";

@@ -44,7 +44,7 @@ const PAGES = {
     eyebrow: "Our craft",
     title: "From mountain goat to pashmina shawl",
     lede:
-      "Pashmina begins on the high, cold plateau of Ladakh and is finished in the workshops of the Kashmir valley. Our pashmina shawls are made in Kashmir. This is how the traditional craft works.",
+      "Pashmina begins on the high, cold plateau of Ladakh and is finished in the workshops of the Kashmir valley. Our shawls and scarves are 100% pure pashmina, made in Kashmir. This is how the traditional craft works.",
     story: {
       title: "Where pashmina comes from",
       paras: [
