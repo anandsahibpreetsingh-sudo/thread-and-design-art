@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { byId, imgUrl, ARTISANS } from "../../catalog";
+import ArtisanFilm from "../../ArtisanFilm";
 
 const PAGES = {
   "chain-stitch-rugs": {
@@ -37,6 +38,7 @@ const PAGES = {
       ["4338424780", 1],
       ["4411348850", 2],
     ],
+    film: "Two of our artisans in Kashmir work on one large floral piece, side by side. Each fills in the design by hand, one small loop at a time.",
     cta: ["Shop chain-stitch rugs", "/shop?cat=Rugs&tech=Chain%20stitch"],
   },
   pashmina: {
@@ -120,6 +122,13 @@ export default function Craft({ params }) {
           {photos.map((ph, i) => (
             <img key={i} src={ph.src} alt={ph.alt} loading="lazy" />
           ))}
+        </section>
+      )}
+
+      {p.film && (
+        <section className="wrap section">
+          <h2 className="center">Watch it being made</h2>
+          <ArtisanFilm caption={p.film} />
         </section>
       )}
 

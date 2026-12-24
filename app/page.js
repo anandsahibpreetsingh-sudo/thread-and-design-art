@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Card from "./Card";
+import ArtisanFilm from "./ArtisanFilm";
 import { LISTINGS, byId, imgUrl, pick, SHOP_URL, CONTACT } from "./catalog";
 
 const FEATURED = [
@@ -94,6 +95,11 @@ export default function Home() {
           </p>
           <Link href="/craft/chain-stitch-rugs" className="btn-line big">How chain-stitch rugs are made</Link>
         </div>
+      </section>
+
+      <section className="wrap section">
+        <h2 className="center">See it made by hand</h2>
+        <ArtisanFilm caption="Two of our artisans in Kashmir embroider one large floral piece, loop by loop." />
       </section>
 
       <section className="split rev">

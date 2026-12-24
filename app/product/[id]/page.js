@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Card from "../../Card";
-import { LISTINGS, byId, imgUrl, listingUrl, CONTACT, SHOP_URL, ETSY_RATING } from "../../catalog";
+import ArtisanFilm from "../../ArtisanFilm";
+import { LISTINGS, byId, imgUrl, listingUrl, CONTACT, SHOP_URL, ETSY_RATING, ARTISANS } from "../../catalog";
 import { PRICES, PRICES_CURRENCY } from "../../../data/prices";
 import { Price, InrPrice } from "../../currency";
 import { PAY, PAY_ON, RAZORPAY_INTL } from "../../../lib/pay";
@@ -171,6 +172,19 @@ export default function Product({ params }) {
           </div>
         </div>
       </section>
+
+      {item.technique === "Chain stitch" && !item.era && (
+        <section className="wrap section">
+          <h2 className="center">Made by hand in Kashmir</h2>
+          <ArtisanFilm caption="Our artisans at work on another piece. Every chain stitch design is embroidered this way, one small loop at a time." />
+          <div className="tiles two artisans film-photos">
+            {ARTISANS.map((a) => (
+              <img key={a.src} src={a.src} alt={a.alt} width="760" height="508" loading="lazy" />
+            ))}
+          </div>
+          <p className="center"><Link href="/craft/chain-stitch-rugs" className="btn-line big">How chain stitch is made</Link></p>
+        </section>
+      )}
 
       {more.length > 0 && (
         <section className="wrap section">

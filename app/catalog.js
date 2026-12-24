@@ -15,6 +15,13 @@ export const ARTISANS = [
   { src: "https://i.etsystatic.com/isa/457e85/1392559458141/isa_760xN.1392559458141_qxvn.jpg", alt: "Women artisans in Kashmir embroidering one large floral piece together" },
 ];
 
+// Film of two of our artisans at work (public/videos).
+export const ARTISAN_FILM = {
+  src: "/videos/artisans-chain-stitch.mp4",
+  poster: "/images/artisans-film.jpg",
+  label: "Film: two artisans in Kashmir embroidering one large floral piece by hand",
+};
+
 // Business details shown in the footer, About page and policies.
 export const BUSINESS = {
   legalName: "JAGS",
