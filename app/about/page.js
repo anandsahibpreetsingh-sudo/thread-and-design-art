@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageBand } from "../Stitched";
 import { SHOP_URL, CONTACT } from "../catalog";
 
 export const metadata = {
@@ -11,15 +12,11 @@ export const metadata = {
 export default function About() {
   return (
     <>
-      <section className="page-head">
-        <p className="eyebrow">About us</p>
-        <h1>Handmade Kashmiri textiles, with a legacy since 1998</h1>
-        <p className="lede">
+      <PageBand tone="marigold" stitch="our-story" eyebrow="About us" title="Handmade Kashmiri textiles, with a legacy since 1998">
           Thread and Design Art is the retail side of Anand Creations, a family business that has
           exported handmade carpets, cushion covers and chain stitch from India for more than two
           decades.
-        </p>
-      </section>
+      </PageBand>
 
       <section className="wrap prose two">
         <div>

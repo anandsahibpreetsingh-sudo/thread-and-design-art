@@ -1,18 +1,17 @@
 import Link from "next/link";
 import { SHOP_URL, CONTACT, BUSINESS } from "./catalog";
 import RugMark from "./RugMark";
+import Stitched from "./Stitched";
 
 const PINTEREST = "https://in.pinterest.com/Threadandesignart/";
 
 export default function Footer() {
   return (
     <footer className="ftr">
+      <div className="wrap ftr-brand"><Stitched name="brand-line" alt="Thread & Design Art" /></div>
       <div className="wrap ftr-grid">
         <div>
           <RugMark width={88} ink="#f3eee5" brass="#c9a876" bg="transparent" className="ftr-mark" />
-          <p className="logo sm">
-            THREAD <i>&amp;</i> DESIGN ART
-          </p>
           <p className="muted">
             Handmade Kashmiri chain-stitch rugs, cushion covers and pashmina, made by artisans and
             shipped to your door.

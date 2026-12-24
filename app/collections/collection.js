@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Card from "../Card";
+import { PageBand } from "../Stitched";
 import { LISTINGS, CONTACT, byId, imgUrl, ARTISANS } from "../catalog";
 import { PRICES, PRICES_CURRENCY } from "../../data/prices";
 import { SITE_URL } from "../seo";
@@ -10,6 +11,8 @@ export const PER_PAGE = 48;
 
 export const PAGES = {
   "kashmiri-rugs": {
+    stitch: "rugs",
+    tone: "coral",
     h1: "Handmade Kashmiri Rugs",
     metaTitle: "Handmade Kashmiri Rugs | Handmade Rugs: Chain Stitch, Hand-Tufted & Vintage",
     lede: "Handmade rugs: Kashmiri hand-embroidered, hand-tufted and vintage rugs made by artisans, shipped to homes around the world.",
@@ -26,6 +29,8 @@ export const PAGES = {
     ],
   },
   "chain-stitch-rugs": {
+    stitch: "chain-stitch-rugs",
+    tone: "plum",
     h1: "Chain Stitch Rugs",
     metaTitle: "Handmade Chain Stitch Rugs from Kashmir",
     lede: "Embroidered, not woven: chain-stitch rugs worked stitch by stitch in wool and silk.",
@@ -60,6 +65,8 @@ export const PAGES = {
     ],
   },
   "namda-rugs": {
+    stitch: "namda-rugs",
+    tone: "green",
     h1: "Kashmiri Namda Rugs",
     metaTitle: "Handmade Kashmiri Namda Rugs | Hand-Felted Wool, Chain Stitch Embroidered",
     lede: "Hand-felted wool namda rugs from Kashmir, embroidered by hand in bold chain-stitch florals and fern leaves.",
@@ -76,6 +83,8 @@ export const PAGES = {
     ],
   },
   "chain-stitch-cushion-covers": {
+    stitch: "cushion-covers",
+    tone: "cobalt",
     h1: "Handmade Cushions & Chain Stitch Cushion Covers",
     metaTitle: "Handmade Kashmiri Chain Stitch Cushion Covers | Handmade Cushions",
     lede: "Handmade cushions and cushion covers: hand-embroidered Kashmiri cushion and pillow covers in silk and wool.",
@@ -92,6 +101,8 @@ export const PAGES = {
     ],
   },
   "pashmina-shawls": {
+    stitch: "pashmina",
+    tone: "fuchsia",
     h1: "Handcrafted Pashmina Shawls",
     metaTitle: "Handcrafted Kashmiri Pashmina Shawls & Scarves",
     lede: "Soft, light pashmina shawls and scarves from Kashmir, some with delicate embroidery.",
@@ -108,6 +119,8 @@ export const PAGES = {
     craft: "pashmina",
   },
   "silk-wall-hangings": {
+    stitch: "wall-hangings",
+    tone: "teal",
     h1: "Silk Wall Hangings from Kashmir",
     metaTitle: "Hand Embroidered Silk Wall Hangings from Kashmir | Tree of Life & Peacock",
     lede: "Trees of life, birds, peacocks and chinar leaves, embroidered in silk by hand in Kashmir and ready to hang.",
@@ -123,6 +136,8 @@ export const PAGES = {
     ],
   },
   "velvet-suzani-jackets": {
+    stitch: "suzani-jackets",
+    tone: "marigold",
     h1: "Velvet Suzani Jackets",
     metaTitle: "Handmade Velvet Suzani Jackets | Hand Embroidered Boho Jackets for Women",
     lede: "Open-front velvet jackets covered in hand Suzani embroidery, completely handmade in India. One free size that fits most.",
@@ -272,11 +287,14 @@ export default function CollectionView({ slug, n = 1 }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <section className="page-head">
-        <p className="eyebrow">Collection{first ? "" : ` · Page ${n} of ${total}`}</p>
-        <h1>{first ? p.h1 : `${p.h1}, page ${n}`}</h1>
-        <p className="lede">{p.lede}</p>
-      </section>
+      <PageBand
+        tone={p.tone}
+        stitch={p.stitch}
+        eyebrow={`Collection${first ? "" : ` · Page ${n} of ${total}`}`}
+        title={first ? p.h1 : `${p.h1}, page ${n}`}
+      >
+        {p.lede}
+      </PageBand>
       {first && (
         <section className="wrap prose">
           {p.body.map((t, i) => (

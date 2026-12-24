@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageBand } from "../Stitched";
 import { GUIDES } from "../../data/guides";
 
 export const metadata = {
@@ -10,11 +11,9 @@ export const metadata = {
 export default function Guides() {
   return (
     <>
-      <section className="page-head">
-        <p className="eyebrow">Guides</p>
-        <h1>Rug buying and care guides</h1>
-        <p className="lede">{metadata.description}</p>
-      </section>
+      <PageBand tone="green" stitch="rug-guides" eyebrow="Guides" title="Rug buying and care guides">
+        {metadata.description}
+      </PageBand>
       <section className="wrap section">
         <div className="tiles two">
           {Object.entries(GUIDES).map(([slug, g]) => (

@@ -3,7 +3,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useSaved } from "./saved";
-import RugMark from "./RugMark";
+import Stitched from "./Stitched";
 import { CurrencyPicker } from "./currency";
 import { PAY_ON } from "../lib/pay";
 
@@ -51,8 +51,7 @@ export default function Header() {
           </svg>
         </button>
         <Link href="/" className="logo" onClick={() => setOpen(false)}>
-          <RugMark width={48} bg="transparent" className="logo-mark" />
-          THREAD <i>&amp;</i> DESIGN ART
+          <Stitched name="logo" alt="Thread & Design Art, home" eager />
         </Link>
         <nav className="nav" aria-label="Main">
           {NAV.slice(0, 5).map((n) => (

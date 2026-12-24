@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { byId, imgUrl, ARTISANS } from "../../catalog";
+import { PageBand } from "../../Stitched";
 import ArtisanFilm from "../../ArtisanFilm";
 
 const PAGES = {
@@ -111,11 +112,14 @@ export default function Craft({ params }) {
 
   return (
     <>
-      <section className="page-head">
-        <p className="eyebrow">{p.eyebrow}</p>
-        <h1>{p.title}</h1>
-        <p className="lede">{p.lede}</p>
-      </section>
+      <PageBand
+        tone={params.slug === "pashmina" ? "fuchsia" : "coral"}
+        stitch={params.slug === "pashmina" ? "pashmina" : "how-its-made"}
+        eyebrow={p.eyebrow}
+        title={p.title}
+      >
+        {p.lede}
+      </PageBand>
 
       {photos.length > 0 && (
         <section className="wrap photo-strip">
