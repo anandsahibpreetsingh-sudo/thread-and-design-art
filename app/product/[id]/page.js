@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Card from "../../Card";
 import { LISTINGS, byId, imgUrl, listingUrl, CONTACT, SHOP_URL, ETSY_RATING } from "../../catalog";
-import { PRICES, FULL_PRICES, PRICES_CURRENCY } from "../../../data/prices";
+import { PRICES, PRICES_CURRENCY } from "../../../data/prices";
 import { Price } from "../../currency";
 import { PAY_ON } from "../../../lib/pay";
 import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, itemKeywords } from "../../seo";
@@ -48,7 +48,7 @@ export default function Product({ params }) {
   const price = PRICES[item.id];
   const money = (v) => new Intl.NumberFormat("en-IN", { style: "currency", currency: PRICES_CURRENCY, maximumFractionDigits: 0 }).format(v);
   const priceText = price ? money(price) : null;
-  const fullPrice = price && FULL_PRICES[item.id] > price ? FULL_PRICES[item.id] : null;
+  const fullPrice = null; // Show a crossed-out price only when the piece was really sold at it.
   const percentOff = fullPrice ? Math.round((1 - price / fullPrice) * 100) : 0;
   const jsonLd = {
     "@context": "https://schema.org",
