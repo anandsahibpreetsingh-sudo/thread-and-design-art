@@ -55,10 +55,15 @@ const KEYWORDS = [
   ["Abstract", /abstract|modern art|art deco|organic/i],
 ];
 
+// The newest listings come first in data/listings.js; this many carry the "New" badge.
+const NEW_COUNT = 85;
+
 function classify(id, title, images, index) {
   const t = title;
   const category = /jacket/i.test(t)
     ? "Jackets"
+    : /^silk wall hanging/i.test(t)
+    ? "Wall hangings"
     : /cushion|pillow/i.test(t)
     ? "Cushion covers"
     : /pashmina|shawl|scarf/i.test(t)
@@ -71,7 +76,7 @@ function classify(id, title, images, index) {
     ? "Hand-tufted"
     : /hand[- ]?knotted/i.test(t)
     ? "Hand-knotted"
-    : /chain ?stitch|chainstitch|crewel/i.test(t)
+    : /chain ?stitch|chainstitch|crewel|pillow covers set of 2|^silk wall hanging/i.test(t)
     ? "Chain stitch"
     : "Other handmade";
 
@@ -132,8 +137,10 @@ function classify(id, title, images, index) {
         : "rug"
       : category === "Jackets"
       ? "velvet Suzani jacket"
+      : category === "Wall hangings"
+      ? "wall hanging"
       : category === "Cushion covers"
-      ? /pair/i.test(t)
+      ? /pair|set of 2/i.test(t)
         ? "cushion covers (pair)"
         : "cushion cover"
       : /scarf/i.test(t)
@@ -163,7 +170,7 @@ function classify(id, title, images, index) {
     detail: DETAILS[id]?.[1] || "",
     images,
     sold: SOLD.includes(id),
-    isNew: index < 12 && !SOLD.includes(id),
+    isNew: index < NEW_COUNT && !SOLD.includes(id),
     order: index,
   };
 }
@@ -187,8 +194,9 @@ function titleKeyword(item) {
 // Product type that follows the design name, e.g. "Navy & Rust Daisy" + "Chain Stitch Cushion Covers (Pair)".
 function designNoun(item) {
   if (item.category === "Cushion covers")
-    return `Chain Stitch Cushion Cover${/pair/i.test(item.title) ? "s (Pair)" : ""}`;
+    return `Chain Stitch Cushion Cover${/pair|set of 2/i.test(item.title) ? "s (Pair)" : ""}`;
   if (item.category === "Jackets") return "Velvet Suzani Jacket";
+  if (item.category === "Wall hangings") return "Silk Wall Hanging";
   if (item.category === "Pashmina") return /scarf/i.test(item.title) ? "Kashmiri Pashmina Scarf" : "Kashmiri Pashmina Shawl";
   const how = item.technique === "Other handmade" ? "Handmade" : item.technique.replace(/\b[a-z]/g, (c) => c.toUpperCase());
   const what = /runner/i.test(item.title) ? "Runner Rug" : "Rug";
