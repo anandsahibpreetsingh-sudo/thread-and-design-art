@@ -39,13 +39,13 @@ const SLIDES = [
     href: "/collections/kashmiri-rugs", cta: "See all rugs",
   },
   {
-    stitch: "pashmina", alt: "Pashmina", tone: "fuchsia", id: "4640654698", focus: "50% 45%",
+    stitch: "pashmina", alt: "Pashmina", tone: "fuchsia", id: "4640654698", focus: "50% 6%",
     title: "Soft, light and warm",
     body: "100% pure pashmina shawls and scarves, made in Kashmir and ready to dispatch.",
     href: "/collections/pashmina-shawls", cta: "See pashmina",
   },
   {
-    stitch: "hero-jackets", alt: "Suzani jackets", tone: "marigold", id: "4645570308", focus: "50% 35%",
+    stitch: "hero-jackets", alt: "Suzani jackets", tone: "marigold", id: "4645570308", focus: "50% 0%",
     title: "Wear the embroidery",
     body: "Open-front velvet jackets, with tigers, cats and flowers stitched by hand.",
     href: "/collections/velvet-suzani-jackets", cta: "See jackets",
