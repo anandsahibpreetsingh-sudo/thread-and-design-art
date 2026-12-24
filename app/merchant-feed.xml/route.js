@@ -2,7 +2,7 @@
 // Built from the same data as the product pages, so prices and stock always match the site.
 // Shipping and returns are set in Merchant Center, not here.
 import { LISTINGS, imgUrl } from "../catalog";
-import { PRICES, FULL_PRICES, PRICES_CURRENCY } from "../../data/prices";
+import { PRICES, PRICES_CURRENCY } from "../../data/prices";
 import { SITE_URL, SITE_NAME, describe } from "../seo";
 
 export const dynamic = "force-static";
@@ -23,7 +23,6 @@ const inFeed = (l) => PRICES[l.id] && !l.sold && !l.era;
 
 function entry(l) {
   const price = PRICES[l.id];
-  const full = FULL_PRICES[l.id] > price ? FULL_PRICES[l.id] : null;
   const apparel = l.category === "Pashmina" || l.category === "Jackets";
   const colours = [...new Set((`${l.design} ${l.title}`.match(COLOURS) || []).map((c) => c.toLowerCase()))].slice(0, 3);
   const description = describe(l).replace(" and you check out securely on Etsy", "");
@@ -36,8 +35,7 @@ function entry(l) {
     tag("image_link", imgUrl(l.images[0])),
     ...l.images.slice(1, 11).map((c) => tag("additional_image_link", imgUrl(c))),
     tag("availability", "in_stock"),
-    tag("price", money(full || price)),
-    full ? tag("sale_price", money(price)) : "",
+    tag("price", money(price)),
     tag("condition", "new"),
     tag("brand", SITE_NAME),
     tag("identifier_exists", "no"),
