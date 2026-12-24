@@ -69,6 +69,13 @@ export function Price({ inr, full, className = "" }) {
   );
 }
 
+// Rupee price beside a converted one. Google Shopping lists our prices in rupees and expects to find them on the page.
+export function InrPrice({ inr }) {
+  const { currency, rates, ready } = useCurrency();
+  if (!inr || !ready || currency === "INR" || !rates[currency]) return null;
+  return <span className="inr-ref">{formatMoney(inr, "INR")} INR</span>;
+}
+
 export function CurrencyPicker({ className = "" }) {
   const { currency, rates, setCurrency } = useCurrency();
   const options = DISPLAY_CURRENCIES.filter((c) => rates[c]);

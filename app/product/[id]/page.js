@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Card from "../../Card";
 import { LISTINGS, byId, imgUrl, listingUrl, CONTACT, SHOP_URL, ETSY_RATING } from "../../catalog";
 import { PRICES, PRICES_CURRENCY } from "../../../data/prices";
-import { Price } from "../../currency";
+import { Price, InrPrice } from "../../currency";
 import { PAY, PAY_ON, RAZORPAY_INTL } from "../../../lib/pay";
 import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, itemKeywords, originOf } from "../../seo";
 
@@ -132,6 +132,7 @@ export default function Product({ params }) {
             {priceText && !item.sold && (
               <p className="pd-price">
                 <Price inr={price} full={fullPrice} />
+                <InrPrice inr={price} />
                 <span className="muted"> · Free shipping worldwide</span>
               </p>
             )}

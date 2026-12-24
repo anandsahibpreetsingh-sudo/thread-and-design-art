@@ -244,6 +244,7 @@ tbody th { font-weight: 500; color: var(--ink); }
 .pd-info h1 { font-family: var(--font-serif), serif; font-weight: 500; font-size: clamp(30px, 4vw, 42px); margin: 6px 0 10px; }
 .pd-title { color: var(--muted, #7a746b); font-size: 14px; line-height: 1.6; margin: 0 0 18px; }
 .pd-price { margin: 0 0 16px; font-size: 15px; }
+.inr-ref { font-size: 15px; opacity: .8; }
 .pd-price strong { font-size: 22px; font-weight: 500; margin-right: 6px; }
 .pd-was { color: var(--muted, #7a746b); margin-right: 6px; }
 .pd-off { color: #9a3b1f; font-weight: 500; margin-right: 6px; }

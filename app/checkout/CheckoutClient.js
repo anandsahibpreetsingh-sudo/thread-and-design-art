@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { byId, imgUrl, listingUrl } from "../catalog";
 import { PRICES } from "../../data/prices";
-import { useCurrency, Price } from "../currency";
+import { useCurrency, Price, InrPrice } from "../currency";
 import { formatMoney } from "../../lib/currency";
 import { PAY, RAZORPAY_INTL } from "../../lib/pay";
 
@@ -206,7 +206,7 @@ export default function CheckoutClient() {
         <aside className="co-item">
           <img src={imgUrl(item.images[0])} alt={item.pageTitle} />
           <h2>{item.pageTitle}</h2>
-          <p className="pd-price"><Price inr={PRICES[id]} /></p>
+          <p className="pd-price"><Price inr={PRICES[id]} /><InrPrice inr={PRICES[id]} /></p>
           <p className="muted">Handmade. Free shipping worldwide. Import duties or taxes in your country, if any, are paid on delivery.</p>
           <p className="muted"><Link href={`/product/${id}`}>← Back to the piece</Link></p>
         </aside>
