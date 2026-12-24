@@ -62,6 +62,9 @@ const KEYWORDS = [
   ["Abstract", /abstract|modern art|art deco|organic/i],
 ];
 
+// Older pieces that hang on a wall but have "rug" in their Etsy title.
+const WALL_PIECES = ["4485082590", "4361868862", "4361868167", "4361862280", "4361861472", "4361847825", "4357580359"];
+
 // The newest listings come first in data/listings.js; this many carry the "New" badge.
 const NEW_COUNT = 85;
 
@@ -69,7 +72,7 @@ function classify(id, title, images, index) {
   const t = title;
   const category = /jacket/i.test(t)
     ? "Jackets"
-    : /^silk wall hanging/i.test(t)
+    : /^silk wall hanging/i.test(t) || WALL_PIECES.includes(id)
     ? "Wall hangings"
     : /cushion|pillow/i.test(t)
     ? "Cushion covers"
@@ -203,7 +206,7 @@ function designNoun(item) {
   if (item.category === "Cushion covers")
     return `Chain Stitch Cushion Cover${/pair|set of 2/i.test(item.title) ? "s (Pair)" : ""}`;
   if (item.category === "Jackets") return "Velvet Suzani Jacket";
-  if (item.category === "Wall hangings") return "Silk Wall Hanging";
+  if (item.category === "Wall hangings") return `${item.material || "Handmade"} Wall Hanging`;
   if (item.category === "Pashmina") return /scarf/i.test(item.title) ? "Kashmiri Pashmina Scarf" : "Kashmiri Pashmina Shawl";
   const how = item.technique === "Other handmade" ? "Handmade" : item.technique.replace(/\b[a-z]/g, (c) => c.toUpperCase());
   const what = /runner/i.test(item.title) ? "Runner Rug" : "Rug";

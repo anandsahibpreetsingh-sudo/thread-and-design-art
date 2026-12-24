@@ -36,7 +36,7 @@ export const CATEGORY_KEYWORDS = {
   Rugs: ["Rugs", "Handmade Rugs", "Handmade Kashmiri Rugs", "Kashmiri Rugs", "Chain Stitch Rugs", "Hand-Tufted Rugs", "Vintage Rugs", "Area Rugs", "Custom Rugs", "Luxury Rugs", "Unique Rugs"],
   "Cushion covers": ["Cushions", "Cushion Covers", "Handmade Cushions", "Handmade Cushion Covers", "Chain Stitch Cushion Covers", "Embroidered Cushion Covers", "Kashmiri Cushion Covers", "Pillow Covers", "Throw Pillow Covers", "Decorative Pillow Covers", "Embroidered Pillow Covers"],
   Pashmina: ["Pashmina", "Pashmina Shawls", "Handcrafted Pashmina Shawls", "Kashmiri Pashmina", "Pashmina Scarves"],
-  "Wall hangings": ["Wall Hanging", "Silk Wall Hanging", "Embroidered Wall Hanging", "Kashmiri Wall Hanging", "Embroidered Tapestry", "Tree of Life Wall Hanging", "Textile Wall Art"],
+  "Wall hangings": ["Wall Hanging", "Embroidered Wall Hanging", "Kashmiri Wall Hanging", "Embroidered Tapestry", "Tree of Life Wall Hanging", "Textile Wall Art"],
   Jackets: ["Suzani Jacket", "Velvet Suzani Jacket", "Velvet Jacket Women", "Embroidered Jacket", "Embroidered Coat", "Boho Velvet Coat", "Hand Embroidered Jacket", "Statement Jacket", "Wearable Art"],
 };
 
@@ -82,6 +82,10 @@ export function itemKeywords(item) {
     if (/silk/.test(m)) k.push("Silk Rugs");
     if (/bohemian|boho|suzani|kilim/i.test(item.title)) k.push("Boho Rugs", "Bohemian Rugs");
   }
+  if (item.category === "Wall hangings") {
+    if (/silk/.test(m)) k.push("Silk Wall Hanging");
+    if (/wool/.test(m)) k.push("Wool Wall Hanging");
+  }
   if (item.category === "Cushion covers") {
     if (/silk/.test(m)) k.push("Silk Cushion Covers");
     if (/wool/.test(m)) k.push("Wool Cushion Covers");
@@ -100,7 +104,7 @@ function categoryLine(item) {
   if (item.category === "Cushion covers")
     return "Part of our collection of handmade cushions and cushion covers: decorative pillow covers and throw pillow covers, embroidered by hand.";
   if (item.category === "Pashmina") return "Part of our collection of handmade pashmina shawls from Kashmir.";
-  if (item.category === "Wall hangings") return "Part of our collection of silk wall hangings, embroidered by hand in Kashmir.";
+  if (item.category === "Wall hangings") return "Part of our collection of wall hangings, embroidered by hand in Kashmir.";
   if (item.category === "Jackets") return "Part of our collection of handmade velvet Suzani jackets, hand-embroidered in India.";
   return "";
 }
@@ -119,6 +123,13 @@ function detailLines(item) {
       made,
     ];
   }
+  // The new silk pieces all have loops and tassels; the older ones vary, so their text does not promise them.
+  if (item.category === "Wall hangings" && !/^silk wall hanging/i.test(item.title))
+    return [
+      `Embroidered by hand in Kashmir in ${mat ? mat + " " : ""}chain stitch on a cotton base, one small loop at a time.${size.replace("It measures", "It measures about")}`,
+      "Hang it on a wall as textile art, or lay it as a small accent rug. Small differences in stitch and shade are part of the handwork.",
+      made,
+    ];
   if (item.category === "Wall hangings")
     return [
       `Embroidered by hand in Kashmir in silk chain stitch on a cotton base, one small loop at a time.${size.replace("It measures", "It measures about")}`,

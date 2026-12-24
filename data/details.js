@@ -1,6 +1,7 @@
 // Hand-written name and description per listing, based on looking at each product photo.
 // id: [design name, one-sentence description]. Listings not here fall back to the Etsy title.
 export const DETAILS = {
+  "4485082590": ["ABC Alphabet for the Nursery", "The alphabet in small embroidered pictures, for a nursery or playroom wall."],
   "4647633063": ["Lavender Blue Tree of Life with Birds, Red Border", "A silk wall hanging in lavender blue, red and peach."],
   "4647632411": ["Red Peacock with Blue Flowers", "A silk wall hanging in scarlet, sage green and blue."],
   "4647632133": ["Pink Arch Tree of Life with Birds, Green and Blue", "A silk wall hanging in mint green, pink and indigo."],

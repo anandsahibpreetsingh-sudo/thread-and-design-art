@@ -25,7 +25,7 @@ export default function Footer() {
             <li><Link href="/collections/chain-stitch-rugs">Chain stitch rugs</Link></li>
             <li><Link href="/collections/namda-rugs">Kashmiri namda rugs</Link></li>
             <li><Link href="/collections/chain-stitch-cushion-covers">Chain stitch cushion covers</Link></li>
-            <li><Link href="/collections/silk-wall-hangings">Silk wall hangings</Link></li>
+            <li><Link href="/collections/silk-wall-hangings">Wall hangings</Link></li>
             <li><Link href="/collections/pashmina-shawls">Pashmina shawls</Link></li>
             <li><Link href="/collections/velvet-suzani-jackets">Velvet Suzani jackets</Link></li>
             <li><Link href="/shop">Everything</Link></li>
