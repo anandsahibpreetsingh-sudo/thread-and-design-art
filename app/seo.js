@@ -92,7 +92,7 @@ function categoryLine(item) {
     const runner = /runner/i.test(item.name);
     const kind = runner ? "runner rug for hallways" : "area rug";
     const mat = /wool/.test(m) && /silk/.test(m) ? "wool and silk " : /wool/.test(m) ? "wool " : /silk/.test(m) ? "silk " : "";
-    return `Part of our collection of handmade rugs: a ${mat}${kind} made by hand in Kashmir, and available as a custom rug in your size and colours.`;
+    return `Part of our collection of handmade rugs: a ${mat}${kind} made by hand in ${fromKashmir(item) ? "Kashmir" : "India"}, and available as a custom rug in your size and colours.`;
   }
   if (item.category === "Cushion covers")
     return "Part of our collection of handmade cushions and cushion covers: decorative pillow covers and throw pillow covers, embroidered by hand.";
@@ -123,7 +123,7 @@ function detailLines(item) {
     ];
   if (item.category === "Pashmina")
     return [
-      "Made by hand in Kashmir. It is light, soft and warm, to wear as a wrap through the cooler months or to give as a gift.",
+      "100% pure pashmina, made by hand in Kashmir. It is light, soft and warm, to wear as a wrap through the cooler months or to give as a gift.",
       /scarf/i.test(item.title) ? "We ship worldwide." : "In stock and ready to dispatch in 1–2 days. We ship worldwide.",
     ];
   const kind = /runner/i.test(item.title) ? "runner rug for hallways and kitchens" : /round/i.test(item.title) ? "round rug" : "rug";
@@ -134,11 +134,15 @@ function detailLines(item) {
   ];
 }
 
+// Only chain-stitch, felted and pashmina pieces are described as made in Kashmir.
+const fromKashmir = (item) => item.category !== "Jackets" && !/tufted|knotted/i.test(item.technique);
+export const originOf = (item) => (fromKashmir(item) ? "Kashmir, India" : "Handmade in India");
+
 export function describe(item) {
   if (item.detail) return [item.detail, ...detailLines(item)].join(" ");
   const bits = [];
   bits.push(
-    `${item.title}. A handmade ${item.name.toLowerCase()} from Kashmir${
+    `${item.title}. A handmade ${item.name.toLowerCase()} from ${fromKashmir(item) ? "Kashmir" : "India"}${
       item.material ? `, in ${item.material.toLowerCase()}` : ""
     }${item.size ? `, size ${item.size}` : ""}.`
   );
@@ -151,7 +155,7 @@ export function describe(item) {
   if (item.era) bits.push("A vintage or antique-style piece with established character.");
   bits.push(CATEGORY_USE[item.category] || "");
   bits.push(
-    "Custom sizes and colours are available on request. We ship worldwide and you check out securely on Etsy."
+    "Custom sizes and colours are available on request. We ship worldwide."
   );
   return bits.filter(Boolean).join(" ");
 }

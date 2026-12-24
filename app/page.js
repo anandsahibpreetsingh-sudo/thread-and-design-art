@@ -16,6 +16,7 @@ export default function Home() {
   const namdaImg = byId["4630286838"]?.images[0];
   const cushionImg = byId["4508913109"]?.images[0];
   const pashImg = byId["4486232059"]?.images[0];
+  const craftImg = byId["4331608121"]?.images[1];
   const jackets = LISTINGS.filter((l) => l.category === "Jackets").length;
   const jacketImg = byId["4645555248"]?.images[0];
 
@@ -24,11 +25,11 @@ export default function Home() {
       <section className="hero">
         <img src="/images/navy-hallway.jpg" alt="Navy medallion chain-stitch runner in a sunlit hallway" />
         <div className="hero-text">
-          <p className="eyebrow">Handmade in Kashmir</p>
+          <p className="eyebrow">Family craft since 1998</p>
           <h1>Handmade Kashmiri chain-stitch rugs, cushions, cushion covers &amp; pashmina</h1>
           <p>
-            Every piece is worked by hand in chain stitch by artisans in Kashmir. Browse the
-            collection, then check out safely on Etsy.
+            Chain-stitch rugs and cushion covers embroidered loop by loop, and pashmina shawls made in
+            Kashmir. From a family that has worked with these crafts since 1998.
           </p>
           <div className="row">
             <Link href="/shop" className="btn">Shop the collection</Link>
@@ -76,7 +77,7 @@ export default function Home() {
       </section>
 
       <section className="split">
-        <img src="/images/navy-real.jpg" alt="Close view of a chain-stitch rug" loading="lazy" />
+        {craftImg && <img src={imgUrl(craftImg, "1588xN")} alt="Mustard yellow chain-stitch rug embroidered with flowers, leaves and vines" loading="lazy" />}
         <div>
           <p className="eyebrow">Our craft</p>
           <h2>One continuous chain, thousands of stitches</h2>

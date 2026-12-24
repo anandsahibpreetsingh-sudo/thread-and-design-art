@@ -1,10 +1,14 @@
 "use client";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useSaved } from "./saved";
 import RugMark from "./RugMark";
 import { CurrencyPicker } from "./currency";
 import { PAY_ON } from "../lib/pay";
+
+// Loaded only when someone opens the search, so other pages stay light.
+const SearchBox = dynamic(() => import("./SearchBox"), { ssr: false });
 
 const NAV = [
   { href: "/shop", label: "Shop all" },
@@ -21,6 +25,7 @@ const NAV = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [finding, setFinding] = useState(false);
   const { ids } = useSaved();
 
   useEffect(() => {
@@ -32,7 +37,7 @@ export default function Header() {
   return (
     <>
       <div className="announce">
-        <span>Handmade in Kashmir</span>
+        <span>Handmade by artisans</span>
         <span className="dot">·</span>
         <span>Shipping worldwide</span>
         <span className="dot hide-sm">·</span>
@@ -58,6 +63,11 @@ export default function Header() {
           <Link href="/about#contact">Contact</Link>
         </nav>
         <div className="hdr-right">
+          <button className="icon-btn" aria-label="Search" onClick={() => setFinding(true)}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.300 15.300L21 21" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            </svg>
+          </button>
           <CurrencyPicker className="hide-mobile" />
           <Link href="/shop?saved=1" className="icon-btn" aria-label={`Saved items (${ids.length})`}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -72,6 +82,8 @@ export default function Header() {
           </Link>
         </div>
       </header>
+
+      {finding && <SearchBox onClose={() => setFinding(false)} />}
 
       {open && <div className="scrim" onClick={() => setOpen(false)} />}
       <aside className={"drawer" + (open ? " open" : "")} aria-hidden={!open}>

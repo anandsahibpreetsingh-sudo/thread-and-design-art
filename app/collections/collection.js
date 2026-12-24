@@ -12,17 +12,17 @@ export const PAGES = {
   "kashmiri-rugs": {
     h1: "Handmade Kashmiri Rugs",
     metaTitle: "Handmade Kashmiri Rugs | Handmade Rugs: Chain Stitch, Hand-Tufted & Vintage",
-    lede: "Handmade rugs from Kashmir: hand-embroidered, hand-tufted and vintage rugs made by artisans, shipped to homes around the world.",
+    lede: "Handmade rugs: Kashmiri hand-embroidered, hand-tufted and vintage rugs made by artisans, shipped to homes around the world.",
     filter: (l) => l.category === "Rugs",
     body: [
-      "Every rug in this collection is made by hand in Kashmir. Many are chain-stitch rugs, embroidered loop by loop with a hooked needle in wool or silk; others are hand-tufted or hand-knotted, and a few are vintage pieces. You will find runners, small accent rugs and large room-size rugs in florals, medallions, Suzani, Aubusson, Kilim and modern abstract designs.",
+      "Every rug in this collection is made by hand. Many are chain-stitch rugs from Kashmir, embroidered loop by loop with a hooked needle in wool or silk; others are hand-tufted or hand-knotted, and a few are vintage pieces. You will find runners, small accent rugs and large room-size rugs in florals, medallions, Suzani, Aubusson, Kilim and modern abstract designs.",
       "Shop handmade area rugs for the living room and bedroom, runner rugs and hallway runners, wool rugs, silk rugs, vintage rugs and luxury rugs, each one unique and made by hand.",
       "Not sure which size or colour suits your room? Message us. We make custom rugs: almost any design to order, in the size and colours you need, and we ship worldwide.",
     ],
     faq: [
-      ["Are these rugs really handmade?", "Yes. Each rug is made by hand by artisans in Kashmir, whether it is chain-stitched, hand-tufted or hand-knotted."],
+      ["Are these rugs really handmade?", "Yes. Each rug is made by hand by artisans, whether it is chain-stitched, hand-tufted or hand-knotted."],
       ["Can I order a custom size or design?", "Yes. We can make almost any design on request, in custom sizes and colours. Message us on WhatsApp with your idea."],
-      ["Do you ship internationally?", "Yes. We ship worldwide, and you check out securely on Etsy."],
+      ["Do you ship internationally?", "Yes. We ship worldwide, with free shipping."],
     ],
   },
   "chain-stitch-rugs": {
@@ -72,7 +72,7 @@ export const PAGES = {
     faq: [
       ["What is a namda rug?", "A namda is a traditional Kashmiri rug made by hand-felting wool into a thick mat instead of weaving it, then embroidering the design in chain stitch."],
       ["What size are these namda rugs?", "These namda rugs are 6 × 10 ft (about 180 × 300 cm). Other sizes can be made to order."],
-      ["Do you ship namda rugs worldwide?", "Yes. We ship worldwide, and you check out securely on Etsy."],
+      ["Do you ship namda rugs worldwide?", "Yes. We ship worldwide, with free shipping."],
     ],
   },
   "chain-stitch-cushion-covers": {
@@ -88,7 +88,7 @@ export const PAGES = {
     faq: [
       ["Are the covers hand-embroidered?", "Yes. Each cover is embroidered by hand in chain stitch by artisans in Kashmir."],
       ["Can you make a set or custom colours?", "Yes. Send us a message with the colours and sizes you need."],
-      ["Do you ship worldwide?", "Yes. We ship to customers all over the world, with secure checkout on Etsy."],
+      ["Do you ship worldwide?", "Yes. We ship to customers all over the world, with free shipping."],
     ],
   },
   "pashmina-shawls": {
@@ -97,13 +97,13 @@ export const PAGES = {
     lede: "Soft, light pashmina shawls and scarves from Kashmir, some with delicate embroidery.",
     filter: (l) => l.category === "Pashmina",
     body: [
-      "Pashmina is the fine undercoat of mountain goats, spun and woven by hand in Kashmir. The result is a shawl that is very soft, light and warm. Some of our pieces are finished with embroidery.",
+      "Our shawls and scarves are 100% pure pashmina, made in Kashmir. Pashmina is the fine undercoat of mountain goats, traditionally spun and woven by hand. The result is a shawl that is very soft, light and warm. Some of our pieces are finished with embroidery.",
       "Learn how a pashmina shawl is made and how to care for it, or browse the pieces below.",
     ],
     faq: [
       ["What is pashmina?", "Pashmina is the fine, soft undercoat wool of mountain goats, traditionally spun and woven by hand in Kashmir."],
       ["How should I care for a pashmina shawl?", "Dry clean or hand wash gently in cool water, and store it folded in a breathable bag."],
-      ["Do you ship pashmina worldwide?", "Yes, we ship worldwide, with secure checkout on Etsy."],
+      ["Do you ship pashmina worldwide?", "Yes, we ship worldwide, with free shipping."],
     ],
     craft: "pashmina",
   },

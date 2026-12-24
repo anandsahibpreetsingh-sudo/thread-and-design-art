@@ -3,7 +3,7 @@ import Link from "next/link";
 import { imgUrl } from "./catalog";
 import { useSaved } from "./saved";
 import { Price } from "./currency";
-import { PRICES, FULL_PRICES } from "../data/prices";
+import { PRICES } from "../data/prices";
 
 export default function Card({ item }) {
   const { ids, toggle } = useSaved();
@@ -35,7 +35,7 @@ export default function Card({ item }) {
         <p className="sub">{item.sub}</p>
         {item.size && <p className="size">{item.size}</p>}
         {!item.sold && PRICES[item.id] && (
-          <p className="card-price"><Price inr={PRICES[item.id]} full={FULL_PRICES[item.id]} /></p>
+          <p className="card-price"><Price inr={PRICES[item.id]} /></p>
         )}
         <Link className="btn-line" href={`/product/${item.id}`}>
           View details
