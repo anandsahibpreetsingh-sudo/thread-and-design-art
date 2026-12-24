@@ -10,7 +10,7 @@ import { search } from "../lib/search";
 const ITEM_COLOURS = Object.fromEntries(LISTINGS.map((l) => [l.id, coloursOf(l)]));
 
 const GROUPS = [
-  { key: "category", label: "Category", opts: ["Rugs", "Cushion covers", "Pashmina", "Jackets"] },
+  { key: "category", label: "Category", opts: ["Rugs", "Cushion covers", "Wall hangings", "Pashmina", "Jackets"] },
   { key: "technique", label: "Technique", opts: ["Chain stitch", "Hand-tufted", "Hand-knotted", "Hand-embroidered", "Other handmade"] },
   { key: "sizeBucket", label: "Rug size", opts: ["Small · up to 3×5 ft", "Medium · 4×6 to 5×8 ft", "Large · 6×9 ft and up"] },
   { key: "material", label: "Material", opts: ["Wool", "Silk", "Wool & silk", "Wool & bamboo silk", "Bamboo silk", "Viscose", "100% pashmina", "Cotton velvet"] },

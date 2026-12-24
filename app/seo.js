@@ -23,6 +23,8 @@ const CATEGORY_USE = {
     "A hand-embroidered cover that adds colour and texture to a sofa, bed or reading chair.",
   Pashmina:
     "Light, soft and warm, to wear as a wrap, scarf or shawl through the cooler months.",
+  "Wall hangings":
+    "Textile art for a living room, bedroom, hallway or nursery wall.",
   Jackets:
     "An open-front statement jacket to layer over a sweater, shirt or dress through autumn and winter.",
 };
@@ -34,6 +36,7 @@ export const CATEGORY_KEYWORDS = {
   Rugs: ["Rugs", "Handmade Rugs", "Handmade Kashmiri Rugs", "Kashmiri Rugs", "Chain Stitch Rugs", "Hand-Tufted Rugs", "Vintage Rugs", "Area Rugs", "Custom Rugs", "Luxury Rugs", "Unique Rugs"],
   "Cushion covers": ["Cushions", "Cushion Covers", "Handmade Cushions", "Handmade Cushion Covers", "Chain Stitch Cushion Covers", "Embroidered Cushion Covers", "Kashmiri Cushion Covers", "Pillow Covers", "Throw Pillow Covers", "Decorative Pillow Covers", "Embroidered Pillow Covers"],
   Pashmina: ["Pashmina", "Pashmina Shawls", "Handcrafted Pashmina Shawls", "Kashmiri Pashmina", "Pashmina Scarves"],
+  "Wall hangings": ["Wall Hanging", "Silk Wall Hanging", "Embroidered Wall Hanging", "Kashmiri Wall Hanging", "Embroidered Tapestry", "Tree of Life Wall Hanging", "Textile Wall Art"],
   Jackets: ["Suzani Jacket", "Velvet Suzani Jacket", "Velvet Jacket Women", "Embroidered Jacket", "Embroidered Coat", "Boho Velvet Coat", "Hand Embroidered Jacket", "Statement Jacket", "Wearable Art"],
 };
 
@@ -68,7 +71,7 @@ export const SITE_KEYWORDS = [
 export function itemKeywords(item) {
   const generic = ["Chain Stitch Rugs", "Hand-Tufted Rugs", "Vintage Rugs", "Chain Stitch Cushion Covers"];
   const k = (CATEGORY_KEYWORDS[item.category] || []).filter((w) => !generic.includes(w));
-  if (item.technique === "Chain stitch") k.push(item.category === "Rugs" ? "Chain Stitch Rugs" : "Chain Stitch Cushion Covers");
+  if (item.technique === "Chain stitch" && item.category !== "Wall hangings") k.push(item.category === "Rugs" ? "Chain Stitch Rugs" : "Chain Stitch Cushion Covers");
   if (item.technique === "Hand-tufted" && item.category === "Rugs") k.push("Hand-Tufted Rugs");
   if (item.technique === "Hand-knotted" && item.category === "Rugs") k.push("Hand-Knotted Rugs");
   if (item.era && item.category === "Rugs") k.push("Vintage Rugs");
@@ -97,6 +100,7 @@ function categoryLine(item) {
   if (item.category === "Cushion covers")
     return "Part of our collection of handmade cushions and cushion covers: decorative pillow covers and throw pillow covers, embroidered by hand.";
   if (item.category === "Pashmina") return "Part of our collection of handmade pashmina shawls from Kashmir.";
+  if (item.category === "Wall hangings") return "Part of our collection of silk wall hangings, embroidered by hand in Kashmir.";
   if (item.category === "Jackets") return "Part of our collection of handmade velvet Suzani jackets, hand-embroidered in India.";
   return "";
 }
@@ -107,7 +111,7 @@ function detailLines(item) {
   const size = item.size ? ` It measures ${item.size.replace(" ft", " feet").replace(" in", " inches")}.` : "";
   const made = "Other sizes and colours can be made to order, and we ship worldwide.";
   if (item.category === "Cushion covers") {
-    const pair = /pair/i.test(item.title);
+    const pair = /pair|set of 2/i.test(item.title);
     const each = item.size ? `${pair ? " Each cover" : " The cover"} measures ${item.size.replace(" in", " inches")}.` : "";
     return [
       `${pair ? "Sold as a pair of handmade cushion covers" : "A single handmade cushion cover"}, embroidered in ${mat ? mat + " " : ""}chain stitch by artisans in Kashmir.${each}`,
@@ -115,6 +119,12 @@ function detailLines(item) {
       made,
     ];
   }
+  if (item.category === "Wall hangings")
+    return [
+      `Embroidered by hand in Kashmir in silk chain stitch on a cotton base, one small loop at a time.${size.replace("It measures", "It measures about")}`,
+      "It arrives ready to hang, with loops at the top and knotted cotton tassels along the bottom. Small differences in stitch and shade are part of the handwork.",
+      "We ship worldwide.",
+    ];
   if (item.category === "Jackets")
     return [
       "Completely handmade in India, with hand Suzani embroidery on heavyweight 450 GSM cotton velvet, an embroidered stand collar, full-length sleeves and a striped lining.",
@@ -165,6 +175,7 @@ export const COLLECTION_FOR = {
   Rugs: "/collections/kashmiri-rugs",
   "Cushion covers": "/collections/chain-stitch-cushion-covers",
   Pashmina: "/collections/pashmina-shawls",
+  "Wall hangings": "/collections/silk-wall-hangings",
   Jackets: "/collections/velvet-suzani-jackets",
 };
 

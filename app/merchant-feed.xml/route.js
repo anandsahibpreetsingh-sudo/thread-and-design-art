@@ -10,6 +10,7 @@ export const dynamic = "force-static";
 const GOOGLE_CATEGORY = {
   Rugs: "Home & Garden > Decor > Rugs",
   Pashmina: "Apparel & Accessories > Clothing Accessories > Scarves & Shawls",
+  "Wall hangings": "Home & Garden > Decor > Artwork > Decorative Tapestries",
   Jackets: "Apparel & Accessories > Clothing > Outerwear > Coats & Jackets",
 };
 const COLOURS = /\b(black|white|ivory|cream|beige|grey|gray|charcoal|navy|blue|teal|turquoise|green|olive|yellow|mustard|gold|orange|rust|red|maroon|burgundy|pink|purple|brown|multicolou?r)\b/gi;

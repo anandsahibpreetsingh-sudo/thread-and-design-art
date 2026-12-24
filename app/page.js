@@ -18,6 +18,8 @@ export default function Home() {
   const pashImg = byId["4486232059"]?.images[0];
   const craftImg = byId["4331608121"]?.images[1];
   const jackets = LISTINGS.filter((l) => l.category === "Jackets").length;
+  const walls = LISTINGS.filter((l) => l.category === "Wall hangings").length;
+  const wallImg = byId["4647621566"]?.images[0];
   const jacketImg = byId["4645555248"]?.images[0];
 
   return (
@@ -40,7 +42,7 @@ export default function Home() {
 
       <section className="wrap section">
         <h2 className="center">Shop by category</h2>
-        <div className="tiles four five">
+        <div className="tiles">
           <Link href="/collections/kashmiri-rugs" className="tile">
             <img src="/images/orange-hallway.jpg" alt="Orange handmade chain-stitch rug runner in a hallway" loading="lazy" />
             <span>Rugs <small>{rugs} designs</small></span>
@@ -52,6 +54,10 @@ export default function Home() {
           <Link href="/collections/chain-stitch-cushion-covers" className="tile">
             {cushionImg && <img src={imgUrl(cushionImg)} alt="Hand-embroidered chain-stitch cushion cover" loading="lazy" />}
             <span>Cushion covers <small>{cushions} designs</small></span>
+          </Link>
+          <Link href="/collections/silk-wall-hangings" className="tile">
+            {wallImg && <img src={imgUrl(wallImg)} alt="Silk wall hanging with a hand-embroidered tree of life" loading="lazy" />}
+            <span>Wall hangings <small>{walls} designs</small></span>
           </Link>
           <Link href="/collections/pashmina-shawls" className="tile">
             {pashImg && <img src={imgUrl(pashImg)} alt="Handcrafted Kashmiri pashmina shawl" loading="lazy" />}

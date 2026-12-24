@@ -107,6 +107,21 @@ export const PAGES = {
     ],
     craft: "pashmina",
   },
+  "silk-wall-hangings": {
+    h1: "Silk Wall Hangings from Kashmir",
+    metaTitle: "Hand Embroidered Silk Wall Hangings from Kashmir | Tree of Life & Peacock",
+    lede: "Trees of life, birds, peacocks and chinar leaves, embroidered in silk by hand in Kashmir and ready to hang.",
+    filter: (l) => l.category === "Wall hangings",
+    body: [
+      "Each wall hanging is embroidered by hand in Kashmir in silk chain stitch on a cotton base, one small loop at a time. They measure about 2 × 3 ft, a good size above a console, a bed or a reading chair.",
+      "Every piece arrives with loops at the top and knotted cotton tassels along the bottom. Hang it from two small hooks or nails, or slide a slim rod through the loops.",
+    ],
+    faq: [
+      ["Are the wall hangings handmade?", "Yes. Each one is embroidered by hand in Kashmir, so small differences in stitch and shade are part of the work."],
+      ["How do I hang one?", "Use two small hooks or nails, or slide a slim rod through the loops at the top. The rod is not included."],
+      ["Do you ship worldwide?", "Yes. We ship worldwide, with free shipping."],
+    ],
+  },
   "velvet-suzani-jackets": {
     h1: "Velvet Suzani Jackets",
     metaTitle: "Handmade Velvet Suzani Jackets | Hand Embroidered Boho Jackets for Women",
