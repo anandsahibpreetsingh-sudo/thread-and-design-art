@@ -4,7 +4,7 @@ import Card from "../../Card";
 import { LISTINGS, byId, imgUrl, listingUrl, CONTACT, SHOP_URL, ETSY_RATING } from "../../catalog";
 import { PRICES, PRICES_CURRENCY } from "../../../data/prices";
 import { Price } from "../../currency";
-import { PAY, PAY_ON } from "../../../lib/pay";
+import { PAY, PAY_ON, RAZORPAY_INTL } from "../../../lib/pay";
 import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, itemKeywords, originOf } from "../../seo";
 
 export function generateStaticParams() {
@@ -164,7 +164,7 @@ export default function Product({ params }) {
               <a href={`${SHOP_URL}#reviews`} target="_blank" rel="noopener noreferrer">Read them on Etsy</a>
             </p>
             <p className="muted">
-              {PAY_ON ? (PAY.paypal ? "Secure checkout with PayPal or Razorpay, or on Etsy." : "Secure checkout by Razorpay for buyers in India, or on Etsy worldwide.") : "Secure checkout on Etsy."} Free shipping worldwide. Custom sizes and designs on request.{" "}
+              {PAY_ON ? (PAY.paypal ? "Secure checkout with PayPal or Razorpay, or on Etsy." : (RAZORPAY_INTL ? "Secure card checkout by Razorpay, or on Etsy." : "Secure checkout by Razorpay for buyers in India, or on Etsy worldwide.")) : "Secure checkout on Etsy."} Free shipping worldwide. Custom sizes and designs on request.{" "}
               <Link href="/policies/shipping">Shipping</Link> · <Link href="/policies/returns">Returns</Link>
             </p>
           </div>
