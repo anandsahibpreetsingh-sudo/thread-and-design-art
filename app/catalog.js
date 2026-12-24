@@ -66,7 +66,7 @@ const KEYWORDS = [
 const WALL_PIECES = ["4485082590", "4361868862", "4361868167", "4361862280", "4361861472", "4361847825", "4357580359"];
 
 // The newest listings come first in data/listings.js; this many carry the "New" badge.
-const NEW_COUNT = 85;
+const NEW_COUNT = 108;
 
 function classify(id, title, images, index) {
   const t = title;
