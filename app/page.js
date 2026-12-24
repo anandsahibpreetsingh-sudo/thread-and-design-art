@@ -16,6 +16,7 @@ export default function Home() {
   const namdaImg = byId["4630286838"]?.images[0];
   const cushionImg = byId["4508913109"]?.images[0];
   const pashImg = byId["4486232059"]?.images[0];
+  const craftImg = byId["4331608121"]?.images[1];
   const jackets = LISTINGS.filter((l) => l.category === "Jackets").length;
   const jacketImg = byId["4645555248"]?.images[0];
 
@@ -76,7 +77,7 @@ export default function Home() {
       </section>
 
       <section className="split">
-        <img src="/images/navy-real.jpg" alt="Close view of a chain-stitch rug" loading="lazy" />
+        {craftImg && <img src={imgUrl(craftImg, "1588xN")} alt="Mustard yellow chain-stitch rug embroidered with flowers, leaves and vines" loading="lazy" />}
         <div>
           <p className="eyebrow">Our craft</p>
           <h2>One continuous chain, thousands of stitches</h2>
