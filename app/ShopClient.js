@@ -9,7 +9,7 @@ const GROUPS = [
   { key: "category", label: "Category", opts: ["Rugs", "Cushion covers", "Pashmina", "Jackets"] },
   { key: "technique", label: "Technique", opts: ["Chain stitch", "Hand-tufted", "Hand-knotted", "Hand-embroidered", "Other handmade"] },
   { key: "sizeBucket", label: "Rug size", opts: ["Small · up to 3×5 ft", "Medium · 4×6 to 5×8 ft", "Large · 6×9 ft and up"] },
-  { key: "material", label: "Material", opts: ["Wool", "Silk", "Wool & silk", "Wool & bamboo silk", "Bamboo silk", "Viscose", "Cotton velvet"] },
+  { key: "material", label: "Material", opts: ["Wool", "Silk", "Wool & silk", "Wool & bamboo silk", "Bamboo silk", "Viscose", "100% pashmina", "Cotton velvet"] },
   { key: "era", label: "Style", opts: ["Vintage & antique"] },
 ];
 
@@ -86,8 +86,8 @@ export default function ShopClient() {
       </nav>
       <h1 className="page-title">{title}</h1>
       <p className="lede center">
-        {LISTINGS.length} handmade designs from Kashmir. Tap any piece to see full details, sizes and
-        availability, and to check out securely on Etsy.
+        {LISTINGS.length} handmade designs. Tap any piece to see full details, sizes and
+        availability.
       </p>
 
       <div className="shop">

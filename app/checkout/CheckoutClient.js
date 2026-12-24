@@ -207,7 +207,7 @@ export default function CheckoutClient() {
           <img src={imgUrl(item.images[0])} alt={item.pageTitle} />
           <h2>{item.pageTitle}</h2>
           <p className="pd-price"><Price inr={PRICES[id]} /></p>
-          <p className="muted">One of a kind. Free shipping worldwide. Import duties or taxes in your country, if any, are paid on delivery.</p>
+          <p className="muted">Handmade. Free shipping worldwide. Import duties or taxes in your country, if any, are paid on delivery.</p>
           <p className="muted"><Link href={`/product/${id}`}>← Back to the piece</Link></p>
         </aside>
 
