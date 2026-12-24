@@ -8,6 +8,14 @@
   --brass: #9a7b4f;
   --brass-dark: #7d6238;
   --max: 1280px;
+  /* yarn colours used for the bright sections */
+  --plum: #4a1d4f;
+  --teal: #0b6266;
+  --cobalt: #1f4fa3;
+  --coral: #c7412c;
+  --fuchsia: #b81864;
+  --green: #2c6539;
+  --marigold: #f2ab2e;
   --serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
 }
 * { box-sizing: border-box; }
@@ -82,19 +90,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn-line:hover { color: var(--brass-dark); }
 .btn-line.big { margin-right: 28px; margin-top: 6px; }
 .row { display: flex; gap: 14px; flex-wrap: wrap; }
-
-/* hero */
-.hero { position: relative; min-height: 640px; display: flex; align-items: center; color: #f6f2ea; overflow: hidden; background: var(--ink); }
-.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,17,13,.72), rgba(20,17,13,.18) 65%, rgba(20,17,13,.05)); }
-.hero-text { position: relative; z-index: 1; max-width: 620px; padding: 80px 28px 80px max(28px, calc((100vw - var(--max)) / 2 + 28px)); }
-.hero h1 { font-size: clamp(38px, 5.4vw, 66px); font-weight: 400; color: #fbf8f2; margin-bottom: 22px; line-height: 1.08; }
-.hero p { font-size: 16px; color: #e4ddd0; max-width: 460px; margin-bottom: 30px; }
-.hero .eyebrow { color: #d8bf92; }
-.hero .btn { background: #f6f2ea; color: var(--ink); border-color: #f6f2ea; }
-.hero .btn:hover { background: var(--brass); border-color: var(--brass); color: #fff; }
-.hero .btn.ghost { background: transparent; color: #f6f2ea; border-color: rgba(246,242,234,.55); }
-.hero .btn.ghost:hover { background: #f6f2ea; color: var(--ink); }
 
 /* tiles */
 .tiles { display: grid; gap: 22px; grid-template-columns: 1fr; }
@@ -324,3 +319,117 @@ tbody th { font-weight: 500; color: var(--ink); }
 .sb-items span { display: grid; gap: 2px; font-size: 15px; }
 .sb-items b { font-weight: 500; }
 @media (max-width: 600px) { .sb-panel { min-height: 100dvh; padding: 14px 16px 24px; } .sb-form .btn { display: none; } }
+
+/* Bright sections with stitched titles */
+.plum { --bg: var(--plum); }
+.teal { --bg: var(--teal); }
+.cobalt { --bg: var(--cobalt); }
+.coral { --bg: var(--coral); }
+.fuchsia { --bg: var(--fuchsia); }
+.green { --bg: var(--green); }
+.plum, .teal, .cobalt, .coral, .fuchsia, .green { --on: #fffaf0; --soft: #fff1dc; }
+.marigold { --bg: var(--marigold); --on: #2e1033; --soft: #3b1a3f; }
+.ivory { --bg: var(--ivory); --on: #2e1033; --soft: var(--text); }
+.stitched { height: auto; max-width: 100%; }
+
+.band { position: relative; background: var(--bg); color: var(--soft); padding: 104px 0 96px; }
+.band::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: -9px; height: 18px; background: url(/images/stitch/seam.webp) repeat-x center / 270px 18px; }
+.band.ivory::before { display: none; }
+.band h2 { margin: 0 0 44px; }
+.band h2 .stitched { width: auto; height: clamp(44px, 6.4vw, 84px); margin: 0 auto; object-fit: contain; }
+.band h3 { color: var(--on); }
+.band .band-lede { text-align: center; font-size: 17px; margin: -22px auto 40px; }
+.band .btn { background: var(--on); border-color: var(--on); color: var(--bg); }
+.band .btn:hover { background: transparent; color: var(--on); }
+.band .btn-line { color: var(--on); border-color: currentColor; }
+.band .btn-line:hover { color: var(--on); opacity: .75; }
+.band .meta h3, .band .meta h3 a { color: var(--on); }
+.band .sub, .band .size, .band .card-price, .band .card-price * { color: var(--soft); }
+.band .film { margin-top: 0; }
+.band.about-strip { padding-bottom: 96px; }
+.band.about-strip p { max-width: 600px; margin-left: auto; margin-right: auto; font-size: 17px; }
+main:has(> .band:last-child) + .ftr { margin-top: 0; }
+
+.band.split { margin-top: 0; padding: 0; }
+.band.split > img { min-height: 420px; max-height: 700px; }
+.band.split h2 { margin-bottom: 22px; }
+.band.split h2 .stitched { margin: 0; }
+.band.split h3 { font-size: clamp(26px, 3vw, 36px); font-weight: 500; margin-bottom: 16px; }
+.band.split p { font-size: 17px; max-width: 520px; }
+.band.split .btn-line { align-self: flex-start; }
+
+.page-band { text-align: center; padding: 60px 28px 56px; margin-bottom: 8px; }
+.page-band::before { top: auto; bottom: -9px; }
+.page-band .eyebrow { color: var(--soft); }
+.page-band .stitched { height: clamp(52px, 8.5vw, 118px); width: auto; object-fit: contain; margin: 0 auto 22px; }
+.page-band h1 { color: var(--on); font-size: clamp(25px, 3vw, 36px); font-weight: 500; margin-bottom: 12px; }
+.page-band .lede { margin: 0 auto; max-width: 660px; font-size: 17px; color: var(--soft); }
+.page-band.slim { padding: 34px 28px 38px; }
+.page-band.slim .stitched { margin-bottom: 0; height: clamp(48px, 6vw, 84px); }
+
+.tile[class*=" "] span { background: var(--bg); color: var(--on); padding: 16px 22px 18px; }
+.tile[class*=" "] small { opacity: 1; }
+.tile.text span { background: none; color: var(--ink); padding: 0; }
+
+.yarns { display: grid; gap: 22px 14px; grid-template-columns: repeat(3, 1fr); }
+.yarn { text-align: center; font-size: 14px; color: var(--ink); }
+.yarn img { width: 100%; aspect-ratio: 300 / 383; object-fit: cover; border-radius: 3px; margin-bottom: 10px; transition: transform .35s cubic-bezier(.2,.6,.2,1); }
+.yarn:hover img { transform: translateY(-8px); }
+@media (min-width: 720px) { .yarns { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 1100px) { .yarns { grid-template-columns: repeat(13, 1fr); gap: 10px; } .yarn { font-size: 13px; line-height: 1.35; } }
+
+/* Homepage slideshow */
+.show { position: relative; display: grid; overflow: hidden; background: var(--plum); }
+.slide { grid-area: 1 / 1; display: grid; grid-template-rows: 38vh auto; background: var(--bg); opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s .8s; }
+.slide.on { opacity: 1; visibility: visible; transition: opacity .8s ease; z-index: 1; }
+.slide-text { order: 2; padding: 34px 24px 104px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.slide-text .stitched { width: min(100%, 420px); max-height: 210px; object-fit: contain; object-position: left center; margin-bottom: 22px; }
+.slide-title { font-family: var(--serif); font-size: clamp(25px, 2.5vw, 38px); font-weight: 500; line-height: 1.16; color: var(--on); margin: 0 0 12px; max-width: 560px; }
+.slide-body { font-size: 17px; color: var(--soft); max-width: 460px; margin-bottom: 26px; }
+.slide .btn { background: var(--on); border-color: var(--on); color: var(--bg); }
+.slide .btn:hover { background: transparent; color: var(--on); }
+.slide .btn.ghost { background: transparent; color: var(--on); border-color: var(--on); }
+.slide .btn.ghost:hover { background: var(--on); color: var(--bg); }
+.slide-photo { position: relative; display: block; min-height: 0; overflow: hidden; }
+.slide-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slide-photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: url(/images/stitch/seam.webp) repeat-x center / 270px 18px; }
+.show-nav { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 26px; display: flex; align-items: center; gap: 4px; color: var(--on); }
+.show-nav > button { background: none; border: 0; width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
+.show-nav ol { display: flex; gap: 8px; flex: 1; max-width: 420px; }
+.show-nav li { flex: 1; }
+.show-nav li button { position: relative; display: block; width: 100%; height: 44px; padding: 0; border: 0; background: none; }
+/* progress is a row of chain stitch that grows while the slide is up */
+.show-nav li button::before { content: ""; position: absolute; left: 0; right: 0; top: 21px; border-top: 2px dashed currentColor; opacity: .55; }
+.show-nav li i { position: absolute; left: 0; top: 16px; height: 12px; width: 0; background: url(/images/stitch/seam.webp) repeat-x left center / 180px 12px; }
+.show-nav li .done i { width: 100%; }
+.show-nav li .now i { animation: sew linear both; }
+.show-nav :focus-visible { outline-color: currentColor; }
+@keyframes sew { from { width: 0; } to { width: 100%; } }
+@keyframes stitch-in { from { clip-path: inset(-5% 100% -5% 0); } to { clip-path: inset(-5% -2% -5% 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .slide.on .slide-text .stitched { animation: stitch-in 1.5s cubic-bezier(.4,.1,.3,1) both; }
+}
+@media (prefers-reduced-motion: reduce) { .show-nav li .now i { animation: none; width: 100%; } }
+@media (min-width: 900px) {
+  .slide { grid-template-columns: 48fr 52fr; grid-template-rows: clamp(560px, calc(100vh - 116px), 820px); }
+  .slide-text { order: 0; padding: 40px 48px 96px max(40px, calc((100vw - var(--max)) / 2 + 28px)); }
+  .slide-text .stitched { width: auto; max-width: 100%; height: auto; max-height: min(38vh, 320px); margin-bottom: 28px; }
+  .slide-photo::after { top: 0; bottom: 0; right: auto; width: 18px; height: auto; background: url(/images/stitch/seam-v.webp) repeat-y center / 18px 270px; }
+  .show-nav { left: max(30px, calc((100vw - var(--max)) / 2 + 18px)); right: 54%; bottom: 28px; }
+}
+
+/* Plum header and footer with the stitched name */
+.announce { background: var(--marigold); color: #2e1033; font-weight: 400; }
+.announce .dot { color: inherit; }
+.hdr { background: var(--plum); border-bottom: 0; backdrop-filter: none; color: #fffaf0; }
+.hdr .icon-btn { color: #fffaf0; }
+.hdr .logo .stitched { width: clamp(184px, 26vw, 360px); }
+.hdr .cur-pick select { border-color: rgba(255,250,240,.5); }
+.hdr .cur-pick option { color: var(--ink); }
+.hdr .count { background: var(--marigold); color: #2e1033; }
+@media (min-width: 1320px) { .nav { color: #fffaf0; gap: 24px; } .nav a:hover { color: #ffd483; border-color: #ffd483; } }
+.ftr { background: #33123a; color: #dccbdc; }
+.ftr .muted { color: #cdbacd; }
+.ftr .fine { border-color: #573560; color: #bfa9c0; }
+.ftr-brand { padding-bottom: 56px; }
+.ftr-brand .stitched { width: 100%; }

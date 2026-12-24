@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Card from "./Card";
 import { LISTINGS } from "./catalog";
 import { useSaved } from "./saved";
+import Stitched from "./Stitched";
 import { COLOURS, coloursOf } from "../lib/colours";
 import { search } from "../lib/search";
 
@@ -90,6 +91,8 @@ export default function ShopClient() {
       : "All handmade pieces";
 
   return (
+    <>
+    <section className="band page-band cobalt slim"><Stitched name="shop-all" eager /></section>
     <div className="wrap">
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link> <span>/</span> <Link href="/shop">Shop</Link>
@@ -204,5 +207,6 @@ export default function ShopClient() {
         </section>
       </div>
     </div>
+    </>
   );
 }
