@@ -25,11 +25,11 @@ export default function Home() {
       <section className="hero">
         <img src="/images/navy-hallway.jpg" alt="Navy medallion chain-stitch runner in a sunlit hallway" />
         <div className="hero-text">
-          <p className="eyebrow">Handmade in Kashmir</p>
+          <p className="eyebrow">Family craft since 1998</p>
           <h1>Handmade Kashmiri chain-stitch rugs, cushions, cushion covers &amp; pashmina</h1>
           <p>
-            Every piece is worked by hand in chain stitch by artisans in Kashmir. Browse the
-            collection, then check out safely on Etsy.
+            Chain-stitch rugs and cushion covers embroidered loop by loop, and pashmina shawls made in
+            Kashmir. From a family that has worked with these crafts since 1998.
           </p>
           <div className="row">
             <Link href="/shop" className="btn">Shop the collection</Link>

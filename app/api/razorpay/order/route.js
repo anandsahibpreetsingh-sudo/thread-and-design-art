@@ -41,7 +41,7 @@ export async function POST(request) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     console.error("razorpay order", res.status, JSON.stringify(data));
-    return Response.json({ error: "Card payment could not start. Please try PayPal, or try again." }, { status: 502 });
+    return Response.json({ error: "Payment could not start. Please try again, or buy on Etsy." }, { status: 502 });
   }
   return Response.json({ orderId: data.id, amount: data.amount, currency: data.currency, key: id });
 }

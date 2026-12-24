@@ -40,19 +40,37 @@ const PAGES = {
     cta: ["Shop chain-stitch rugs", "/shop?cat=Rugs&tech=Chain%20stitch"],
   },
   pashmina: {
-    metaTitle: "Handcrafted pashmina shawls",
+    metaTitle: "How Kashmiri pashmina shawls are made",
     eyebrow: "Our craft",
-    title: "Handcrafted pashmina shawls",
+    title: "From mountain goat to pashmina shawl",
     lede:
-      "Pashmina is the fine, warm undercoat of mountain goats from the high Himalayas. Traditionally it is combed, spun and woven by hand, then finished with embroidery.",
+      "Pashmina begins on the high, cold plateau of Ladakh and is finished in the workshops of the Kashmir valley. Our pashmina shawls are made in Kashmir. This is how the traditional craft works.",
+    story: {
+      title: "Where pashmina comes from",
+      paras: [
+        "The Changthang plateau in Ladakh is one of the coldest places people live. To survive the winter, the Changthangi goats raised there grow a very fine, downy layer beneath their rough outer coat. That soft underlayer is called pashm, and it gives pashmina its name.",
+        "In spring the goats begin to shed it naturally. The Changpa, the nomadic herders of the plateau, gather the loose down with combs instead of shearing the animal. Each goat gives only a small amount a year, which is a large part of why real pashmina is costly.",
+        "The raw pashm is then carried to the Kashmir valley, where families have cleaned, spun, woven and embroidered it for centuries.",
+      ],
+    },
     steps: [
-      ["The fibre", "Pashmina comes from the soft undercoat of goats that live at high altitude. The fibre is gathered by combing when the goats shed in spring."],
-      ["Cleaning and sorting", "The fibre is cleaned by hand and sorted so only the finest, softest strands go forward."],
-      ["Hand-spinning", "Spinners draw the fibre into very fine thread on a traditional spinning wheel. The thread has to be strong enough to weave yet stay light."],
-      ["Hand-weaving", "The thread is woven on a handloom into a soft, light cloth. A single shawl takes patience, and slight variations are the mark of handwork."],
-      ["Dyeing and washing", "The cloth is dyed and washed in soft water to give it a smooth hand and even colour."],
-      ["Embroidery and finishing", "Many shawls are decorated with fine needlework, such as paisley motifs in golden zari thread, then fringed and checked by hand."],
+      ["Combing the goats", "Herders comb out the winter down in spring, when it comes loose by itself. At this point it is still mixed with coarse hair and dust."],
+      ["Cleaning and dehairing", "The coarse outer hairs are separated from the down by hand. Only the softest fibre is kept, because a few stray hairs can make a shawl feel rough."],
+      ["Spinning on the yinder", "The clean fibre is drawn into thread on a yinder, the wooden spinning wheel of Kashmir. This work is traditionally done by women at home. The fibre is so fine that the thread breaks easily, so it needs a light, practised hand."],
+      ["Setting up the loom", "The thread is wound, strengthened and laid out lengthwise as the warp, then tied to the handloom one end at a time."],
+      ["Weaving", "The weaver passes the shuttle back and forth by hand to build a light, warm cloth. Small irregularities in the weave are a normal sign of handwork."],
+      ["Washing and dyeing", "The woven cloth is washed to bring out its softness. Colour is added either to the yarn before weaving or to the finished cloth."],
+      ["Hand embroidery", "On embroidered shawls, the pattern is first marked on the cloth, then filled in with needle and thread. Designs range from a paisley border to jaal, an all-over trellis of flowers. The more of the shawl it covers, the longer it takes."],
+      ["Finishing", "Loose threads are trimmed, the edges or fringe are finished, and the shawl is washed, pressed and checked before it is folded."],
     ],
+    facts: {
+      title: "Good to know when buying pashmina",
+      items: [
+        ["Pashmina and cashmere", "Pashmina is a type of cashmere: the especially fine kind traditionally spun and woven by hand in Kashmir."],
+        ["What the GI mark means", "“Kashmir Pashmina” is a protected name in India. Shawls carrying its official GI label have been tested as hand-spun and hand-woven from fibre no thicker than 16 microns. If you would like to know whether a particular shawl carries the label, ask us before you order."],
+        ["What to look for", "Real pashmina feels soft and warm very quickly, drapes lightly and has a matt look. A very shiny, perfectly even and very cheap “pashmina” is usually a synthetic or a blend."],
+      ],
+    },
     care: [
       "Keep it dry-clean only or hand wash gently in cool water with a mild wool wash.",
       "Do not wring or twist. Press out water in a towel and dry flat in the shade.",
@@ -105,6 +123,15 @@ export default function Craft({ params }) {
         </section>
       )}
 
+      {p.story && (
+        <section className="wrap section narrow">
+          <h2>{p.story.title}</h2>
+          {p.story.paras.map((t) => (
+            <p key={t.slice(0, 30)}>{t}</p>
+          ))}
+        </section>
+      )}
+
       <section className="wrap section">
         <div className="tiles two artisans">
           {ARTISANS.map((a) => (
@@ -142,6 +169,18 @@ export default function Craft({ params }) {
               </tbody>
             </table>
           </div>
+        </section>
+      )}
+
+      {p.facts && (
+        <section className="wrap section narrow">
+          <h2>{p.facts.title}</h2>
+          {p.facts.items.map(([h, t]) => (
+            <div key={h}>
+              <h3>{h}</h3>
+              <p>{t}</p>
+            </div>
+          ))}
         </section>
       )}
 

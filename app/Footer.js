@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SHOP_URL, CONTACT } from "./catalog";
+import { SHOP_URL, CONTACT, BUSINESS } from "./catalog";
 import RugMark from "./RugMark";
 
 const PINTEREST = "https://in.pinterest.com/Threadandesignart/";
@@ -61,6 +61,8 @@ export default function Footer() {
         </div>
       </div>
       <div className="wrap fine">
+        Thread and Design Art is a trading name of {BUSINESS.legalName} (proprietor: {BUSINESS.proprietor}), {BUSINESS.address}.
+        <br />
         © {new Date().getFullYear()} Thread and Design Art. All rights reserved. ·{" "}
         <Link href="/policies/shipping">Shipping</Link> · <Link href="/policies/returns">Returns &amp; refunds</Link> ·{" "}
         <Link href="/policies/terms">Terms</Link> · <Link href="/policies/privacy">Privacy</Link>

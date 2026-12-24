@@ -86,8 +86,8 @@ export default function ShopClient() {
       </nav>
       <h1 className="page-title">{title}</h1>
       <p className="lede center">
-        {LISTINGS.length} handmade designs from Kashmir. Tap any piece to see full details, sizes and
-        availability, and to check out securely on Etsy.
+        {LISTINGS.length} handmade designs. Tap any piece to see full details, sizes and
+        availability.
       </p>
 
       <div className="shop">

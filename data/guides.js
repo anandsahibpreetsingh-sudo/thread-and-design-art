@@ -4,7 +4,7 @@ export const GUIDES = {
   "chain-stitch-vs-hand-knotted-rugs": {
     title: "Chain stitch vs hand-knotted rugs: which should you choose?",
     metaTitle: "Chain Stitch vs Hand-Knotted Rugs: Which to Choose",
-    lede: "Both are made by hand in Kashmir, but they are made in very different ways. Here is how they compare on look, feel, wear and budget.",
+    lede: "Both are made by hand, but they are made in very different ways. Here is how they compare on look, feel, wear and budget.",
     sections: [
       ["The short answer", [
         { p: "Choose a chain stitch rug for detailed, colourful designs, a flatter surface and a lower price for the size. Choose a hand-knotted rug if you want a deep pile and the hardest-wearing option for a busy room." },
