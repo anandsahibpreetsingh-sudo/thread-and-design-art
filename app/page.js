@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Card from "./Card";
 import ArtisanFilm from "./ArtisanFilm";
+import Hero from "./Hero";
 import { LISTINGS, byId, imgUrl, pick, SHOP_URL, CONTACT } from "./catalog";
 
 const FEATURED = [
@@ -8,7 +9,27 @@ const FEATURED = [
   "4508913109", "4495914846", "4486232059", "4361892195",
 ];
 
+// Banner slideshow. Each entry is a listing; `src` overrides its first photo, `focus` keeps the piece in frame.
+const BANNER = [
+  { id: "4342135795", name: "Navy medallion runner", src: "/images/navy-hallway.jpg", focus: "50% 45%" },
+  { id: "4332018119", name: "Multicolour floral chain-stitch rug", focus: "50% 70%" },
+  { id: "4647624840", name: "Peacock silk wall hanging", focus: "50% 35%" },
+  { id: "4647015883", name: "Coral lotus cushion covers, sold as a pair", focus: "50% 45%" },
+  { id: "4640675331", name: "Turquoise floral pashmina shawl", focus: "50% 6%" },
+];
+
 export default function Home() {
+  const slides = BANNER.filter((b) => byId[b.id] && !byId[b.id].sold).map((b) => {
+    const code = byId[b.id].images[0];
+    return {
+      name: b.name,
+      focus: b.focus,
+      href: `/product/${b.id}`,
+      alt: byId[b.id].pageTitle,
+      src: b.src || imgUrl(code, "1588xN"),
+      srcSet: b.src ? undefined : `${imgUrl(code)} 794w, ${imgUrl(code, "1588xN")} 1588w`,
+    };
+  });
   const featured = pick(FEATURED);
   const rugs = LISTINGS.filter((l) => l.category === "Rugs").length;
   const cushions = LISTINGS.filter((l) => l.category === "Cushion covers").length;
@@ -25,21 +46,18 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <img src="/images/navy-hallway.jpg" alt="Navy medallion chain-stitch runner in a sunlit hallway" />
-        <div className="hero-text">
-          <p className="eyebrow">Family craft since 1998</p>
-          <h1>Handmade Kashmiri chain-stitch rugs, cushions, cushion covers &amp; pashmina</h1>
-          <p>
-            Chain-stitch rugs and cushion covers embroidered loop by loop, and pashmina shawls made in
-            Kashmir. From a family that has worked with these crafts since 1998.
-          </p>
-          <div className="row">
-            <Link href="/shop" className="btn">Shop the collection</Link>
-            <Link href="/craft/chain-stitch-rugs" className="btn ghost">How it&apos;s made</Link>
-          </div>
+      <Hero slides={slides}>
+        <p className="eyebrow">Family craft since 1998</p>
+        <h1>Handmade Kashmiri rugs, cushion covers &amp; pashmina</h1>
+        <p>
+          Chain-stitch rugs and cushion covers embroidered loop by loop, and pashmina shawls made in
+          Kashmir. From a family that has worked with these crafts since 1998.
+        </p>
+        <div className="row">
+          <Link href="/shop" className="btn">Shop the collection</Link>
+          <Link href="/craft/chain-stitch-rugs" className="btn ghost">How it&apos;s made</Link>
         </div>
-      </section>
+      </Hero>
 
       <section className="wrap section">
         <h2 className="center">Shop by category</h2>
