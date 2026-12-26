@@ -5,6 +5,7 @@
 export const PRICES_CURRENCY = "INR";
 export const PRICES_CHECKED = "2026-12-21";
 export const PRICES = {
+  "4649095632": 23995,
   "4648952265": 23995,
   "4648951889": 23995,
   "4648951329": 23995,
