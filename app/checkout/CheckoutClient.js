@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { byId, imgUrl, listingUrl, SHOP_URL } from "../catalog";
 import { PRICES } from "../../data/prices";
-import { parseCart, cartText, cartInr, cartTitle } from "../../lib/cart";
+import { parseCart, cartText, cartInr, cartTotal, cartTitle } from "../../lib/cart";
 import { useCurrency, Price, InrPrice } from "../currency";
 import { formatMoney } from "../../lib/currency";
 import { PAY, RAZORPAY_INTL } from "../../lib/pay";
@@ -50,7 +50,8 @@ export default function CheckoutClient() {
   const single = lines.length === 1 && lines[0].qty === 1;
   const total = cartInr(lines);
   const etsyUrl = lines.length === 1 ? listingUrl(lines[0].id) : SHOP_URL;
-  const { currency, country, ready } = useCurrency();
+  const { currency, country, ready, rates } = useCurrency();
+  const shown = rates[currency] ? currency : "INR";
   const [buyer, setBuyer] = useState(EMPTY);
   const [step, setStep] = useState("address");
   const [quotes, setQuotes] = useState(null);
@@ -223,14 +224,14 @@ export default function CheckoutClient() {
                   <img src={imgUrl(l.item.images[0])} alt="" />
                   <div>
                     <Link href={`/product/${l.id}`}>{l.item.pageTitle}</Link>
-                    <p className="muted small">Quantity {l.qty} · <Price inr={PRICES[l.id] * l.qty} /></p>
+                    <p className="muted small">Quantity {l.qty} · <Price inr={PRICES[l.id]} qty={l.qty} /></p>
                   </div>
                 </li>
               ))}
             </ul>
           )}
           {!single && <h2>Total</h2>}
-          <p className="pd-price"><Price inr={total} /><InrPrice inr={total} /></p>
+          <p className="pd-price"><span className="price" style={ready ? undefined : { visibility: "hidden" }}><strong>{formatMoney(cartTotal(lines, shown, rates), shown)}</strong></span><InrPrice inr={total} /></p>
           {left > 0 && <p className="co-error" role="status">{left === 1 ? "One piece" : `${left} pieces`} from your basket could not be added. It may have just sold.</p>}
           {params.get("coupon") && <p className="co-error" role="status">The code “{params.get("coupon").slice(0, 40)}” isn&apos;t valid on this website, so no discount has been applied.</p>}
           <p className="muted">Handmade. Free shipping worldwide. Import duties or taxes in your country, if any, are paid on delivery.</p>
