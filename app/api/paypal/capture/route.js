@@ -1,6 +1,6 @@
 import { paypal } from "../../../../lib/paypal";
 import { cleanBuyer, notifyShop } from "../../../../lib/order";
-import { byId } from "../../../catalog";
+import { parseCart } from "../../../../lib/cart";
 
 export const dynamic = "force-dynamic";
 
@@ -24,13 +24,13 @@ export async function POST(request) {
   }
 
   const unit = r.data.purchase_units[0];
-  const item = byId[unit.reference_id || cap.custom_id];
+  const { lines } = parseCart(unit.reference_id || cap.custom_id);
   const b = cleanBuyer(body.buyer);
-  if (item && b.buyer) {
+  if (lines.length && b.buyer) {
     await notifyShop({
       gateway: "PayPal",
       paymentId: cap.id,
-      item,
+      lines,
       amount: cap.amount.value,
       currency: cap.amount.currency_code,
       buyer: b.buyer,
