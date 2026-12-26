@@ -113,7 +113,7 @@ export const PAGES = {
     lede: "Trees of life, birds, peacocks and chinar leaves, embroidered by hand in Kashmir in silk and wool.",
     filter: (l) => l.category === "Wall hangings",
     body: [
-      "Each wall hanging is embroidered by hand in Kashmir in chain stitch on a cotton base, one small loop at a time. Most are silk and a few are wool. They measure about 2 × 3 ft, a good size above a console, a bed or a reading chair.",
+      "Each wall hanging is embroidered by hand in Kashmir in chain stitch on a cotton base, one small loop at a time. Most are silk and a few are wool. They come in about 2 × 3 ft and a larger 2.5 × 4 ft, good sizes above a console, a bed or a reading chair.",
       "The silk pieces arrive with loops at the top and knotted cotton tassels along the bottom. Hang them from two small hooks or nails, or slide a slim rod through the loops.",
     ],
     faq: [
