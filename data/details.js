@@ -1,6 +1,7 @@
 // Hand-written name and description per listing, based on looking at each product photo.
 // id: [design name, one-sentence description]. Listings not here fall back to the Etsy title.
 export const DETAILS = {
+  "4649095632": ["Tree of Life with Purple Flowers, Crimson Red Border","A silk wall hanging in crimson, purple and ivory."],
   "4648952265": ["Coral Leaf Tree of Life with Violet Birds, Soft Gold","A silk wall hanging in soft gold, coral and violet."],
   "4648951889": ["Tree of Life with Brown Birds, Cream, Sage Green Border","A silk wall hanging in cream, sage green and blue."],
   "4648951329": ["Tree of Life with Coral Flowers, Red Birds, Yellow Border","A silk wall hanging in ice blue, coral and yellow."],
