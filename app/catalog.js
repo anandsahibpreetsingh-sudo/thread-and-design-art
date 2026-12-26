@@ -7,7 +7,7 @@ export const SHOP_URL = "https://www.etsy.com/shop/ThreadAndDesignArt";
 export const listingUrl = (id) => `https://www.etsy.com/listing/${id}`;
 
 // Shop rating shown on Etsy. Update these when the number of reviews changes.
-export const ETSY_RATING = { score: "5.0", count: 9 };
+export const ETSY_RATING = { score: "5.0", count: 11 };
 
 // Photos of our artisans at work, from the Etsy shop page.
 export const ARTISANS = [
