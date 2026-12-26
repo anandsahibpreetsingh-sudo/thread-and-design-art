@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { byId, imgUrl, listingUrl } from "../catalog";
+import { byId, imgUrl, listingUrl, SHOP_URL } from "../catalog";
 import { PRICES } from "../../data/prices";
+import { parseCart, cartText, cartInr, cartTitle } from "../../lib/cart";
 import { useCurrency, Price, InrPrice } from "../currency";
 import { formatMoney } from "../../lib/currency";
 import { PAY, RAZORPAY_INTL } from "../../lib/pay";
@@ -42,8 +43,13 @@ const EMPTY = { name: "", email: "", phone: "", line1: "", line2: "", city: "", 
 export default function CheckoutClient() {
   const params = useSearchParams();
   const router = useRouter();
-  const id = params.get("id") || "";
-  const item = byId[id];
+  // Our "Buy now" buttons send ?id=. Facebook and Instagram shops send the whole basket as ?products=id:quantity,id:quantity.
+  // The basket lives only in the link, so nothing from an earlier visit can appear in it.
+  const { lines, left } = parseCart(params.get("products") || params.get("id"));
+  const id = cartText(lines);
+  const single = lines.length === 1 && lines[0].qty === 1;
+  const total = cartInr(lines);
+  const etsyUrl = lines.length === 1 ? listingUrl(lines[0].id) : SHOP_URL;
   const { currency, country, ready } = useCurrency();
   const [buyer, setBuyer] = useState(EMPTY);
   const [step, setStep] = useState("address");
@@ -67,13 +73,13 @@ export default function CheckoutClient() {
 
   // Fetch the exact amounts once the address is filled in.
   useEffect(() => {
-    if (step !== "pay" || !item) return;
+    if (step !== "pay" || !id) return;
     setQuotes(null);
-    fetch(`/api/quote?id=${id}&currency=${viewing}`)
+    fetch(`/api/quote?id=${encodeURIComponent(id)}&currency=${viewing}`)
       .then((r) => r.json())
       .then((q) => (q.error ? setError(q.error) : setQuotes(q)))
       .catch(() => setError("Could not load the price. Please refresh the page."));
-  }, [step, id, viewing, item]);
+  }, [step, id, viewing]);
 
   // PayPal buttons.
   useEffect(() => {
@@ -118,7 +124,7 @@ export default function CheckoutClient() {
                 setBusy(false);
                 return setError(d.error || "The payment did not go through. You have not been charged.");
               }
-              router.push(`/checkout/thanks?id=${id}&ref=${encodeURIComponent(d.ref)}`);
+              router.push(`/checkout/thanks?id=${encodeURIComponent(id)}&ref=${encodeURIComponent(d.ref)}`);
             },
             onError: () => setError("PayPal had a problem. Please try again, or pay by card."),
           })
@@ -148,7 +154,7 @@ export default function CheckoutClient() {
         amount: o.amount,
         currency: o.currency,
         name: "Thread and Design Art",
-        description: item.pageTitle.slice(0, 250),
+        description: cartTitle(lines).slice(0, 250),
         image: "/icon.png",
         prefill: { name: buyer.name, email: buyer.email, contact: buyer.phone },
         theme: { color: "#7a2f1d" },
@@ -163,7 +169,7 @@ export default function CheckoutClient() {
             setBusy(false);
             return setError("We could not confirm the payment. If money left your account, message us on WhatsApp with this ID: " + resp.razorpay_payment_id);
           }
-          router.push(`/checkout/thanks?id=${id}&ref=${encodeURIComponent(d.ref)}`);
+          router.push(`/checkout/thanks?id=${encodeURIComponent(id)}&ref=${encodeURIComponent(d.ref)}`);
         },
         modal: { ondismiss: () => setBusy(false) },
       });
@@ -178,14 +184,15 @@ export default function CheckoutClient() {
     }
   }
 
-  if (!item || !PRICES[id] || item.sold) {
+  if (!lines.length) {
+    const item = byId[params.get("id") || ""];
     return (
       <section className="wrap section narrow">
         <h1>This piece can&apos;t be bought here</h1>
         <p>It may have sold, or it isn&apos;t priced on the website yet.</p>
         <p className="row">
           <Link className="btn" href="/shop">Browse the shop</Link>
-          {item && <a className="btn ghost dark" href={listingUrl(id)} target="_blank" rel="noopener noreferrer">See it on Etsy</a>}
+          {item && <a className="btn ghost dark" href={listingUrl(item.id)} target="_blank" rel="noopener noreferrer">See it on Etsy</a>}
         </p>
       </section>
     );
@@ -204,11 +211,30 @@ export default function CheckoutClient() {
       <h1>Checkout</h1>
       <div className="co-grid">
         <aside className="co-item">
-          <img src={imgUrl(item.images[0])} alt={item.pageTitle} />
-          <h2>{item.pageTitle}</h2>
-          <p className="pd-price"><Price inr={PRICES[id]} /><InrPrice inr={PRICES[id]} /></p>
+          {single ? (
+            <>
+              <img src={imgUrl(lines[0].item.images[0])} alt={lines[0].item.pageTitle} />
+              <h2>{lines[0].item.pageTitle}</h2>
+            </>
+          ) : (
+            <ul className="co-lines">
+              {lines.map((l) => (
+                <li key={l.id}>
+                  <img src={imgUrl(l.item.images[0])} alt="" />
+                  <div>
+                    <Link href={`/product/${l.id}`}>{l.item.pageTitle}</Link>
+                    <p className="muted small">Quantity {l.qty} · <Price inr={PRICES[l.id] * l.qty} /></p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          {!single && <h2>Total</h2>}
+          <p className="pd-price"><Price inr={total} /><InrPrice inr={total} /></p>
+          {left > 0 && <p className="co-error" role="status">{left === 1 ? "One piece" : `${left} pieces`} from your basket could not be added. It may have just sold.</p>}
+          {params.get("coupon") && <p className="co-error" role="status">The code “{params.get("coupon").slice(0, 40)}” isn&apos;t valid on this website, so no discount has been applied.</p>}
           <p className="muted">Handmade. Free shipping worldwide. Import duties or taxes in your country, if any, are paid on delivery.</p>
-          <p className="muted"><Link href={`/product/${id}`}>← Back to the piece</Link></p>
+          <p className="muted">{single ? <Link href={`/product/${id}`}>← Back to the piece</Link> : <Link href="/shop">← Back to the shop</Link>}</p>
         </aside>
 
         <div className="co-main">
@@ -232,11 +258,11 @@ export default function CheckoutClient() {
                 <label>Postcode<input required value={buyer.postal} onChange={set("postal")} autoComplete="postal-code" /></label>
               </div>
               <label>Note (optional)<textarea rows={2} value={buyer.note} onChange={set("note")} placeholder="Gift message, delivery instructions…" /></label>
-              <p className="muted small">My country isn&apos;t listed? <a href={listingUrl(id)} target="_blank" rel="noopener noreferrer">Buy on Etsy</a> instead.</p>
+              <p className="muted small">My country isn&apos;t listed? <a href={etsyUrl} target="_blank" rel="noopener noreferrer">Buy on Etsy</a> instead.</p>
               {cannotPay ? (
                 <>
-                  <p role="alert">Payment on this website isn&apos;t available for {regionName(buyer.country)} yet. You can buy this piece on Etsy, with free shipping.</p>
-                  <a className="btn" href={listingUrl(id)} target="_blank" rel="noopener noreferrer">Buy on Etsy</a>
+                  <p role="alert">Payment on this website isn&apos;t available for {regionName(buyer.country)} yet. You can buy from our Etsy shop, with free shipping.</p>
+                  <a className="btn" href={etsyUrl} target="_blank" rel="noopener noreferrer">Buy on Etsy</a>
                 </>
               ) : (
                 <button className="btn" type="submit">Continue to payment</button>
@@ -264,7 +290,7 @@ export default function CheckoutClient() {
                   <div ref={ppRef} />
                 </div>
               )}
-              {quotes && !usePaypal && !useRazorpay && <p>Online payment isn&apos;t available for this country yet. Please <a href={listingUrl(id)}>buy on Etsy</a>.</p>}
+              {quotes && !usePaypal && !useRazorpay && <p>Online payment isn&apos;t available for this country yet. Please <a href={etsyUrl}>buy on Etsy</a>.</p>}
               {error && <p className="co-error" role="alert">{error}</p>}
               <p className="muted small">
                 By paying you agree to our <Link href="/policies/terms">terms</Link>, <Link href="/policies/shipping">shipping</Link> and{" "}

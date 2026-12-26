@@ -16,7 +16,7 @@ export async function POST(request) {
   const secret = process.env.RAZORPAY_KEY_SECRET;
   if (!id || !secret) return Response.json({ error: "Card payment is not set up yet." }, { status: 503 });
 
-  const { item, amount, currency } = q;
+  const { lines, cart, title, amount, currency } = q;
   const buyer = b.buyer;
   const res = await fetch("https://api.razorpay.com/v1/orders", {
     method: "POST",
@@ -27,11 +27,11 @@ export async function POST(request) {
     body: JSON.stringify({
       amount: razorpayUnits(amount),
       currency,
-      receipt: `tda-${item.id}-${Date.now().toString(36)}`.slice(0, 40),
+      receipt: `tda-${lines[0].id}-${Date.now().toString(36)}`.slice(0, 40),
       // Notes show in the Razorpay dashboard next to the payment (each value max 256 characters).
       notes: {
-        listing: item.id,
-        item: item.pageTitle.slice(0, 250),
+        listing: cart,
+        item: title.slice(0, 250),
         ship_to: addressText(buyer).slice(0, 250),
         buyer_note: buyer.note.slice(0, 250),
       },

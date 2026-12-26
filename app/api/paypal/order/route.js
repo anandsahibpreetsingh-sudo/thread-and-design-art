@@ -11,7 +11,8 @@ export async function POST(request) {
   if (q.error) return Response.json({ error: q.error }, { status: 400 });
   const b = cleanBuyer(body.buyer);
   if (b.error) return Response.json({ error: b.error }, { status: 400 });
-  const { item, amount, currency } = q;
+  const { lines, cart, title, amount, currency } = q;
+  const single = lines.length === 1 && lines[0].qty === 1 ? lines[0].item : null;
   const buyer = b.buyer;
   const value = paypalValue(amount, currency);
 
@@ -21,24 +22,25 @@ export async function POST(request) {
     intent: "CAPTURE",
     purchase_units: [
       {
-        reference_id: item.id,
-        custom_id: item.id,
-        description: item.pageTitle.slice(0, 127),
+        reference_id: cart,
+        custom_id: cart.slice(0, 127),
+        description: title.slice(0, 127),
         amount: {
           currency_code: currency,
           value,
           breakdown: { item_total: { currency_code: currency, value } },
         },
-        items: [
+        // PayPal rejects item prices that don't add up to the total, and converted prices are rounded on the total.
+        items: single ? [
           {
-            name: item.pageTitle.slice(0, 127),
-            sku: item.id,
-            url: `${SITE_URL}/product/${item.id}`,
+            name: single.pageTitle.slice(0, 127),
+            sku: single.id,
+            url: `${SITE_URL}/product/${single.id}`,
             quantity: "1",
             category: "PHYSICAL_GOODS",
             unit_amount: { currency_code: currency, value },
           },
-        ],
+        ] : undefined,
         shipping: {
           name: { full_name: buyer.name },
           address: {

@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { cleanBuyer, notifyShop } from "../../../../lib/order";
-import { byId } from "../../../catalog";
+import { parseCart } from "../../../../lib/cart";
 
 export const dynamic = "force-dynamic";
 
@@ -28,13 +28,13 @@ export async function POST(request) {
   } catch {}
   if (pay.order_id && pay.order_id !== order) return Response.json({ error: "Payment could not be verified." }, { status: 400 });
 
-  const item = byId[pay.notes?.listing || body.id];
+  const { lines } = parseCart(pay.notes?.listing || body.id);
   const c = cleanBuyer(body.buyer);
-  if (item && c.buyer) {
+  if (lines.length && c.buyer) {
     await notifyShop({
       gateway: "Razorpay",
       paymentId: payment,
-      item,
+      lines,
       amount: pay.amount ? pay.amount / 100 : "",
       currency: pay.currency || "",
       buyer: c.buyer,
