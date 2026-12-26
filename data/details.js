@@ -1,6 +1,13 @@
 // Hand-written name and description per listing, based on looking at each product photo.
 // id: [design name, one-sentence description]. Listings not here fall back to the Etsy title.
 export const DETAILS = {
+  "4649128821": ["Golden Spirals and Mosaic Shapes, Modern Abstract Art","A silk wall hanging in golden yellow, green and rust."],
+  "4649128397": ["Tree of Life with Orange and Blue Birds, Deep Red Border","A silk wall hanging in ivory, orange and blue."],
+  "4649128001": ["Smiling Garden Fairy in a Red Dress, Kids Room Decor","A silk wall hanging in orange, red and green."],
+  "4649127591": ["Tree of Life with Blue Birds, Red and Lime Double Border","A silk wall hanging in ivory, red and lime green."],
+  "4649127215": ["Chinar Tree of Life with Copper and Blue Leaves, Silver","A silk wall hanging in silver, copper and blue."],
+  "4649126645": ["Flowering Tree of Life in Blue and Gold, Crimson Border","A silk wall hanging in ivory, blue and gold."],
+  "4649117546": ["Birds over a Flowering Lake, Green Sky and Red Valley","A silk wall hanging in green, red and lake blue."],
   "4649095632": ["Tree of Life with Purple Flowers, Crimson Red Border","A silk wall hanging in crimson, purple and ivory."],
   "4648952265": ["Coral Leaf Tree of Life with Violet Birds, Soft Gold","A silk wall hanging in soft gold, coral and violet."],
   "4648951889": ["Tree of Life with Brown Birds, Cream, Sage Green Border","A silk wall hanging in cream, sage green and blue."],
