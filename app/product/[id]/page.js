@@ -47,6 +47,8 @@ export default function Product({ params }) {
   ].filter(([, v]) => v);
 
   const price = PRICES[item.id];
+  // Single cushion covers point to pairs in the same material: shipping costs about the same for one or two.
+  const singleCover = item.category === "Cushion covers" && !item.sold && price && !/pair|set of/i.test(item.title);
   const money = (v) => new Intl.NumberFormat("en-IN", { style: "currency", currency: PRICES_CURRENCY, maximumFractionDigits: 0 }).format(v);
   const priceText = price ? money(price) : null;
   const fullPrice = null; // Show a crossed-out price only when the piece was really sold at it.
@@ -135,6 +137,12 @@ export default function Product({ params }) {
                 <Price inr={price} full={fullPrice} />
                 <InrPrice inr={price} />
                 <span className="muted"> · Free shipping worldwide</span>
+              </p>
+            )}
+            {singleCover && (
+              <p className="pair-tip">
+                <strong>Better value as a pair.</strong> Shipping is already included, so two covers cost less each.{" "}
+                <Link href={`/shop?cat=Cushion%20covers&q=pair%20${item.material.toLowerCase()}`}>See {item.material.toLowerCase()} pairs</Link>
               </p>
             )}
             <p className="row">
