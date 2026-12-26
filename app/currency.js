@@ -49,11 +49,12 @@ export function CurrencyProvider({ children }) {
 export const useCurrency = () => useContext(Ctx);
 
 // Price in the visitor's currency. inr = what a buyer pays now; full = price before a sale.
-export function Price({ inr, full, className = "" }) {
+// qty: how many of the piece; the price is rounded before multiplying, as in lib/cart.js.
+export function Price({ inr, full, qty = 1, className = "" }) {
   const { currency, rates, ready } = useCurrency();
   if (!inr) return null;
   const cur = rates[currency] ? currency : "INR";
-  const now = convert(inr, cur, rates);
+  const now = convert(inr, cur, rates) * qty;
   const was = full && full > inr ? convert(full, cur, rates) : null;
   const off = was ? Math.round((1 - inr / full) * 100) : 0;
   return (
