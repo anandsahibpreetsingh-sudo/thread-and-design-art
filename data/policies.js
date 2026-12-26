@@ -1,6 +1,6 @@
-// Shop policies for orders placed on this website. Kept in line with the Etsy shop's policies.
+// Shop policies for orders placed on this website. The returns policy differs from the Etsy shop's, which is set on Etsy.
 // Each section: [heading, paragraph or list of paragraphs].
-export const POLICIES_UPDATED = "24 December 2026";
+export const POLICIES_UPDATED = "26 December 2026";
 
 export const POLICIES = {
   shipping: {
@@ -22,15 +22,17 @@ export const POLICIES = {
   },
   returns: {
     title: "Returns & refunds policy",
-    intro: "We want you to love your piece. If it is not right for you, you can return it.",
+    intro: "We accept returns only for items that arrive damaged or do not match their product page.",
     sections: [
-      ["Returns", "Returns are accepted within 14 days of delivery. Contact us within that time to start a return, and we will send you the return address."],
-      ["Condition", "Items must be returned unused and in their original condition. If an item is not returned in its original condition, the buyer is responsible for any loss in value."],
-      ["Return postage", "Buyers are responsible for return postage costs, and for any import charges in India on the returned parcel."],
-      ["Refunds", "Once we receive and check the returned item, we refund the full price you paid to your original payment method. Refunds are made within 7 business days of the item reaching us; your bank may take a few more days to show it."],
-      ["Damaged or wrong item", "If your piece arrives damaged, or is not the item you ordered, message us within 7 days of delivery with photos and we will put it right, at our cost."],
+      ["When we accept returns", "We accept a return only if your item arrives damaged, or does not match the photos and description on its product page. We do not accept returns for any other reason, including a change of mind."],
+      ["How to tell us", "Message us within 14 days of delivery with clear photos of the problem. We will check them and send you the return address."],
+      ["Condition", "Items must be unused and sent back as you received them."],
+      ["Return postage", "The buyer pays the return postage."],
+      ["Refunds", "Once we receive and check the item, we refund the full price you paid to your original payment method within 7 business days."],
+      ["Handmade variations", "Small differences in stitching, shade and size are part of handmade work and are not a reason for return."],
       ["Cancellations", "You can cancel your order for a full refund at any time before it ships. Once it has shipped, please use the return process above."],
       ["Custom orders", "Pieces made to your own size, colours or design can't be returned unless they arrive damaged or differ from what we agreed."],
+      ["Your legal rights", "If the law in your country gives you further rights, those still apply."],
     ],
   },
   terms: {
