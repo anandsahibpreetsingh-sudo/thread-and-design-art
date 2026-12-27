@@ -1,6 +1,7 @@
 // Hand-written name and description per listing, based on looking at each product photo.
 // id: [design name, one-sentence description]. Listings not here fall back to the Etsy title.
 export const DETAILS = {
+  "4331608121": ["Mustard Flower Garden","Vines and flowers in navy, rust, cream and green spread over a mustard yellow ground."],
   "4649242507": ["Royal Peacock on Crimson, Ivory Floral Border","A silk wall hanging in crimson, forest green and ivory."],
   "4649242215": ["Peacock on a Garden Balcony, Coral and Blue, Red Border","A silk wall hanging in ivory, teal and coral."],
   "4649235056": ["Coral and Blue Chinar Tree of Life, Autumn Leaves","A silk wall hanging in silver white, coral and blue."],
