@@ -5,6 +5,7 @@ import ArtisanFilm from "../../ArtisanFilm";
 import { LISTINGS, byId, imgUrl, listingUrl, CONTACT, SHOP_URL, ETSY_RATING, ARTISANS } from "../../catalog";
 import { PRICES, PRICES_CURRENCY } from "../../../data/prices";
 import { Price, InrPrice } from "../../currency";
+import { MIN_PIECES, MIN_COVERS } from "../../../lib/trade";
 import { PAY, PAY_ON, RAZORPAY_INTL } from "../../../lib/pay";
 import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, itemKeywords, originOf } from "../../seo";
 
@@ -168,6 +169,10 @@ export default function Product({ params }) {
               >
                 Save to Pinterest
               </a>
+            </p>
+            <p className="trade-tip">
+              Ordering {item.category === "Cushion covers" ? MIN_COVERS : MIN_PIECES} or more?{" "}
+              <Link href={`/trade?piece=${item.id}#quote`} rel="nofollow">Ask for a quote</Link>
             </p>
             <p className="muted">
               Our Etsy shop is rated {ETSY_RATING.score} out of 5 from {ETSY_RATING.count} reviews.{" "}

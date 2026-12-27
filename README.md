@@ -29,7 +29,8 @@ In Vercel: Project > Settings > Environment Variables, add these, then Deploymen
 | `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Razorpay Dashboard > Account & Settings > API Keys (starts `rzp_live_`) |
 | `RAZORPAY_KEY_SECRET` | shown once when you generate the key |
 | `NEXT_PUBLIC_RAZORPAY_INTERNATIONAL` (optional) | set to `1` only after Razorpay approves international cards; until then only buyers in India see Razorpay |
-| `RESEND_API_KEY` (optional) | resend.com, to get an order email with the shipping address |
+| `RESEND_API_KEY` (optional) | resend.com, to get an order email with the shipping address. The Trade & bulk orders form (/trade) also needs it |
+| `ORDER_EMAIL_FROM` (optional) | a sender on a domain verified in Resend, e.g. `Thread and Design Art <orders@threadanddesignart.com>`; also turns on the automatic reply to quote requests |
 
 Add only one gateway's keys and only that one shows. Buyers in India see Razorpay only (PayPal can't take domestic payments).
 Prices are converted from rupees (data/prices.js) at live rates from open.er-api.com, refreshed every 6 hours.
