@@ -77,7 +77,7 @@ export default function QuoteForm({ piece: first }) {
       const res = await fetch("/api/trade-quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const out = await res.json().catch(() => ({}));
       if (res.ok && out.ok) return setState("sent");
-      if (res.status === 400 && out.error) setError(out.error);
+      if ((res.status === 400 || res.status === 429) && out.error) setError(out.error);
       else setFallback(asText(checked.request, piece));
     } catch {
       setFallback(asText(checked.request, piece));

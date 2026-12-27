@@ -245,5 +245,6 @@ function baseTitle(item) {
   });
 }
 
-export const byId = Object.fromEntries(LISTINGS.map((l) => [l.id, l]));
+// No built-in names inside, so an address like /product/constructor finds nothing instead of crashing.
+export const byId = Object.assign(Object.create(null), Object.fromEntries(LISTINGS.map((l) => [l.id, l])));
 export const pick = (ids) => ids.map((id) => byId[id]).filter(Boolean);

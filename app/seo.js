@@ -223,3 +223,6 @@ export function related(item, n = 4) {
 }
 
 export const productImage = (item) => imgUrl(item.images[0], "794xN");
+
+// Structured data for a <script> tag. "<" is escaped so no listing text can close the tag and add a script.
+export const ldHtml = (data) => ({ __html: JSON.stringify(data).replace(/</g, "\\u003c") });

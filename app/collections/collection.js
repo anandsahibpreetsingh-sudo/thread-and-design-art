@@ -2,7 +2,7 @@ import Link from "next/link";
 import Card from "../Card";
 import { LISTINGS, CONTACT, byId, imgUrl, ARTISANS } from "../catalog";
 import { PRICES, PRICES_CURRENCY } from "../../data/prices";
-import { SITE_URL } from "../seo";
+import { ldHtml, SITE_URL } from "../seo";
 
 // Shared by /collections/[slug] and its numbered pages /collections/[slug]/page/[n].
 // Every product is linked from one of these static pages, so search engines can reach all of them.
@@ -289,7 +289,7 @@ export default function CollectionView({ slug, n = 1 }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldHtml(ld)} />
       <section className="page-head">
         <p className="eyebrow">Collection{first ? "" : ` · Page ${n} of ${total}`}</p>
         <h1>{first ? p.h1 : `${p.h1}, page ${n}`}</h1>

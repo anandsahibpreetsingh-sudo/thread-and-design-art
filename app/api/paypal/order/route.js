@@ -1,13 +1,16 @@
 import { quote, cleanBuyer } from "../../../../lib/order";
-import { paypal } from "../../../../lib/paypal";
+import { paypal, paypalProblem } from "../../../../lib/paypal";
 import { paypalValue } from "../../../../lib/currency";
+import { guard, readJson, currencyCode } from "../../../../lib/guard";
 import { SITE_URL } from "../../../seo";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request) {
-  const body = await request.json().catch(() => ({}));
-  const q = await quote(body.id, "paypal", (body.currency || "USD").toUpperCase(), String(body.buyer?.country || "").trim().slice(0, 2));
+  const refused = guard(request, "paypal-order", 15, 10);
+  if (refused) return refused;
+  const body = (await readJson(request)) || {};
+  const q = await quote(body.id, "paypal", currencyCode(body.currency), String(body.buyer?.country || "").trim().slice(0, 2));
   if (q.error) return Response.json({ error: q.error }, { status: 400 });
   const b = cleanBuyer(body.buyer);
   if (b.error) return Response.json({ error: b.error }, { status: 400 });
@@ -66,7 +69,7 @@ export async function POST(request) {
     return Response.json({ error: "PayPal is not available right now. Please pay by card or try again." }, { status: 503 });
   }
   if (!r.ok) {
-    console.error("paypal create", r.status, JSON.stringify(r.data));
+    console.error("paypal create", paypalProblem(r));
     return Response.json({ error: "PayPal could not start the payment. Please check your address, or try card payment." }, { status: 502 });
   }
   return Response.json({ id: r.data.id });

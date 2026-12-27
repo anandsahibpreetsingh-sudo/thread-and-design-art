@@ -89,16 +89,19 @@ const PAGES = {
   },
 };
 
+export const dynamicParams = false;
 export function generateStaticParams() {
   return Object.keys(PAGES).map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const p = PAGES[params.slug];
   return p ? { title: p.metaTitle, description: p.lede, alternates: { canonical: `/craft/${params.slug}` } } : {};
 }
 
-export default function Craft({ params }) {
+export default async function Craft(props) {
+  const params = await props.params;
   const p = PAGES[params.slug];
   if (!p) notFound();
   const photos = p.gallery

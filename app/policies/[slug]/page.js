@@ -3,17 +3,20 @@ import { notFound } from "next/navigation";
 import { POLICIES, POLICIES_UPDATED } from "../../../data/policies";
 import { CONTACT } from "../../catalog";
 
+export const dynamicParams = false;
 export function generateStaticParams() {
   return Object.keys(POLICIES).map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const p = POLICIES[params.slug];
   if (!p) return {};
   return { title: p.title, description: p.intro, alternates: { canonical: `/policies/${params.slug}` } };
 }
 
-export default function Policy({ params }) {
+export default async function Policy(props) {
+  const params = await props.params;
   const p = POLICIES[params.slug];
   if (!p) notFound();
   return (

@@ -1,12 +1,15 @@
 import { quote, cleanBuyer, addressText } from "../../../../lib/order";
 import { RAZORPAY_INTL } from "../../../../lib/pay";
 import { razorpayUnits } from "../../../../lib/currency";
+import { guard, readJson, currencyCode } from "../../../../lib/guard";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request) {
-  const body = await request.json().catch(() => ({}));
-  const q = await quote(body.id, "razorpay", (body.currency || "USD").toUpperCase(), String(body.buyer?.country || "").trim().slice(0, 2));
+  const refused = guard(request, "razorpay-order", 15, 10);
+  if (refused) return refused;
+  const body = (await readJson(request)) || {};
+  const q = await quote(body.id, "razorpay", currencyCode(body.currency), String(body.buyer?.country || "").trim().slice(0, 2));
   if (q.error) return Response.json({ error: q.error }, { status: 400 });
   const b = cleanBuyer(body.buyer);
   if (b.error) return Response.json({ error: b.error }, { status: 400 });
@@ -18,7 +21,9 @@ export async function POST(request) {
 
   const { lines, cart, title, amount, currency } = q;
   const buyer = b.buyer;
-  const res = await fetch("https://api.razorpay.com/v1/orders", {
+  let res;
+  try {
+  res = await fetch("https://api.razorpay.com/v1/orders", {
     method: "POST",
     headers: {
       Authorization: "Basic " + Buffer.from(`${id}:${secret}`).toString("base64"),
@@ -38,9 +43,13 @@ export async function POST(request) {
     }),
     cache: "no-store",
   });
+  } catch (e) {
+    console.error("razorpay order", e);
+    return Response.json({ error: "Payment could not start. Please try again, or buy on Etsy." }, { status: 502 });
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    console.error("razorpay order", res.status, JSON.stringify(data));
+    console.error("razorpay order", res.status, data?.error?.code, data?.error?.description);
     return Response.json({ error: "Payment could not start. Please try again, or buy on Etsy." }, { status: 502 });
   }
   return Response.json({ orderId: data.id, amount: data.amount, currency: data.currency, key: id });

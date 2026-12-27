@@ -3,7 +3,7 @@ import { Jost, Cormorant_Garamond } from "next/font/google";
 import Header from "./Header";
 import Footer from "./Footer";
 import { CurrencyProvider } from "./currency";
-import { SITE_URL, SITE_NAME, SITE_KEYWORDS } from "./seo";
+import { ldHtml, SITE_URL, SITE_NAME, SITE_KEYWORDS } from "./seo";
 import { CONTACT, SHOP_URL } from "./catalog";
 
 const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-jost" });
@@ -62,7 +62,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${jost.variable} ${serif.variable}`}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={ldHtml(jsonLd)} />
         <CurrencyProvider>
           <Header />
           <main>{children}</main>
