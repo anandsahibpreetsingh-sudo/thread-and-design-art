@@ -122,6 +122,24 @@ export const PAGES = {
       ["Do you ship worldwide?", "Yes. We ship worldwide, with free shipping."],
     ],
   },
+  "block-print-quilts": {
+    h1: "Hand Block Print Quilts",
+    metaTitle: "Hand Block Print Cotton Quilts & Throws | Reversible Jaipuri Razai",
+    lede: "Reversible cotton quilts printed by hand with carved wooden blocks in Jaipur, with a different print on each side.",
+    filter: (l) => l.category === "Quilts",
+    body: [
+      "These are Gadh prints. Gadh is the background block in Indian block printing: a carved wooden block that lays down the ground colour while leaving the flowers clear. An outline block (rekh) then draws the fine lines, and a filler block (datta) adds colour inside them. Each block is lined up by eye and pressed by hand, again and again across the cloth.",
+      "Both sides are pure 60 x 60 cotton, layered over natural kapas cotton and quilted together with running stitches. The filling breathes, so a quilt feels light and comfortable through the seasons. Use it on the bed, or as a throw over a sofa or reading chair.",
+      "Every quilt is made to order in two sizes: 70 × 90 in for a twin or single bed or a generous throw, and 90 × 108 in for a queen bed, or a king bed with a shorter drop at the sides. Prices here are for 70 × 90 in. Order the larger size on Etsy, or send us a message.",
+    ],
+    faq: [
+      ["Are the quilts really printed by hand?", "Yes. Both sides are printed by hand with carved wooden blocks. Small shifts in colour, tiny gaps and slight overlaps are the marks of the hand."],
+      ["What is inside?", "Kapas, which is natural pure cotton. The fabric is also 100% cotton."],
+      ["Which size fits my bed?", "70 × 90 in suits a twin or single bed, or a sofa. 90 × 108 in suits a queen bed, with about 15 in hanging on each side, or a king bed with about 7 in on each side."],
+      ["How do I care for a block print quilt?", "Dry cleaning is recommended to protect the printed colours and the cotton filling. Air it in the shade now and then."],
+      ["Do you ship worldwide?", "Yes, shipping is free worldwide. Quilts are made to order and dispatched within 1 to 2 weeks."],
+    ],
+  },
   "velvet-suzani-jackets": {
     h1: "Velvet Suzani Jackets",
     metaTitle: "Handmade Velvet Suzani Jackets | Hand Embroidered Boho Jackets for Women",

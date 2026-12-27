@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request) {
   const body = await request.json().catch(() => ({}));
-  const q = await quote(body.id, "razorpay", (body.currency || "USD").toUpperCase());
+  const q = await quote(body.id, "razorpay", (body.currency || "USD").toUpperCase(), String(body.buyer?.country || "").trim().slice(0, 2));
   if (q.error) return Response.json({ error: q.error }, { status: 400 });
   const b = cleanBuyer(body.buyer);
   if (b.error) return Response.json({ error: b.error }, { status: 400 });

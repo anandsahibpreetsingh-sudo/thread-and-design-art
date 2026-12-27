@@ -4,7 +4,27 @@
 // Refreshed by the weekly visibility task. Listings missing here show no price.
 export const PRICES_CURRENCY = "INR";
 export const PRICES_CHECKED = "2026-12-21";
+// Lower prices for buyers outside the United States, for listings with a separate US price on Etsy.
+// PRICES holds the US price. Use priceFor() in lib/region.js instead of reading this directly.
+export const OUTSIDE_US = {
+  "4649852731": 11671,
+  "4649852457": 11671,
+  "4649845776": 11671,
+  "4649851355": 11671,
+  "4649850893": 11671,
+  "4649843892": 11671,
+  "4649843128": 11671,
+  "4649840996": 11671,
+};
 export const PRICES = {
+  "4649852731": 14589,
+  "4649852457": 14589,
+  "4649845776": 14589,
+  "4649851355": 14589,
+  "4649850893": 14589,
+  "4649843892": 14589,
+  "4649843128": 14589,
+  "4649840996": 14589,
   "4649242507": 35995,
   "4649242215": 35995,
   "4649235056": 32155,

@@ -2,6 +2,7 @@
 // Visitor currency: detected from their country, changeable with the currency picker.
 import { createContext, useContext, useEffect, useState } from "react";
 import { convert, formatMoney, DISPLAY_CURRENCIES } from "../lib/currency";
+import { priceFor } from "../lib/region";
 
 const Ctx = createContext({ currency: "INR", rates: { INR: 1 }, country: "", ready: false, setCurrency: () => {} });
 
@@ -48,10 +49,12 @@ export function CurrencyProvider({ children }) {
 
 export const useCurrency = () => useContext(Ctx);
 
-// Price in the visitor's currency. inr = what a buyer pays now; full = price before a sale.
+// Price in the visitor's currency. id = the listing; full = price before a sale.
+// shipTo: the country in the checkout address; without it the visitor's own country is used.
 // qty: how many of the piece; the price is rounded before multiplying, as in lib/cart.js.
-export function Price({ inr, full, qty = 1, className = "" }) {
-  const { currency, rates, ready } = useCurrency();
+export function Price({ id, full, qty = 1, shipTo, className = "" }) {
+  const { currency, rates, ready, country } = useCurrency();
+  const inr = priceFor(id, shipTo || country);
   if (!inr) return null;
   const cur = rates[currency] ? currency : "INR";
   const now = convert(inr, cur, rates) * qty;
@@ -71,8 +74,9 @@ export function Price({ inr, full, qty = 1, className = "" }) {
 }
 
 // Rupee price beside a converted one. Google Shopping lists our prices in rupees and expects to find them on the page.
-export function InrPrice({ inr }) {
-  const { currency, rates, ready } = useCurrency();
+export function InrPrice({ id, inr: total }) {
+  const { currency, rates, ready, country } = useCurrency();
+  const inr = total || priceFor(id, country);
   if (!inr || !ready || currency === "INR" || !rates[currency]) return null;
   return <span className="inr-ref">{formatMoney(inr, "INR")} INR</span>;
 }

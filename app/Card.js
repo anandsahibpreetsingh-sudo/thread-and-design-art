@@ -35,7 +35,7 @@ export default function Card({ item }) {
         <p className="sub">{item.sub}</p>
         {item.size && <p className="size">{item.size}</p>}
         {!item.sold && PRICES[item.id] && (
-          <p className="card-price"><Price inr={PRICES[item.id]} /></p>
+          <p className="card-price"><Price id={item.id} /></p>
         )}
         <Link className="btn-line" href={`/product/${item.id}`}>
           View details

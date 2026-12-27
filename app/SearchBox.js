@@ -101,7 +101,7 @@ export default function SearchBox({ onClose }) {
                     <li key={l.id}>
                       <a {...link(`/product/${l.id}`, tips.length + i)}>
                         <img src={imgUrl(l.images[0], "170x135")} alt="" width="68" height="54" />
-                        <span><b>{l.pageTitle}</b>{!l.sold && PRICES[l.id] ? <small><Price inr={PRICES[l.id]} /></small> : <small>Sold, similar made to order</small>}</span>
+                        <span><b>{l.pageTitle}</b>{!l.sold && PRICES[l.id] ? <small><Price id={l.id} /></small> : <small>Sold, similar made to order</small>}</span>
                       </a>
                     </li>
                   ))}

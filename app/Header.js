@@ -17,6 +17,7 @@ const NAV = [
   { href: "/collections/chain-stitch-cushion-covers", label: "Cushion covers" },
   { href: "/collections/silk-wall-hangings", label: "Wall hangings" },
   { href: "/collections/pashmina-shawls", label: "Pashmina" },
+  { href: "/collections/block-print-quilts", label: "Block print quilts" },
   { href: "/collections/velvet-suzani-jackets", label: "Suzani jackets" },
   { href: "/craft/chain-stitch-rugs", label: "Chain-stitch rugs" },
   { href: "/craft/pashmina", label: "Pashmina shawls" },

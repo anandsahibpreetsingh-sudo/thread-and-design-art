@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { byId, imgUrl, listingUrl, SHOP_URL } from "../catalog";
-import { PRICES } from "../../data/prices";
 import { parseCart, cartText, cartInr, cartTotal, cartTitle } from "../../lib/cart";
 import { useCurrency, Price, InrPrice } from "../currency";
 import { formatMoney } from "../../lib/currency";
@@ -48,7 +47,6 @@ export default function CheckoutClient() {
   const { lines, left } = parseCart(params.get("products") || params.get("id"));
   const id = cartText(lines);
   const single = lines.length === 1 && lines[0].qty === 1;
-  const total = cartInr(lines);
   const etsyUrl = lines.length === 1 ? listingUrl(lines[0].id) : SHOP_URL;
   const { currency, country, ready, rates } = useCurrency();
   const shown = rates[currency] ? currency : "INR";
@@ -58,6 +56,9 @@ export default function CheckoutClient() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const ppRef = useRef(null);
+  // Some pieces cost less outside the US, so the price follows the shipping address.
+  const shipTo = buyer.country || country;
+  const total = cartInr(lines, shipTo);
   const buyerRef = useRef(buyer);
   buyerRef.current = buyer;
 
@@ -76,11 +77,11 @@ export default function CheckoutClient() {
   useEffect(() => {
     if (step !== "pay" || !id) return;
     setQuotes(null);
-    fetch(`/api/quote?id=${encodeURIComponent(id)}&currency=${viewing}`)
+    fetch(`/api/quote?id=${encodeURIComponent(id)}&currency=${viewing}&country=${buyer.country}`)
       .then((r) => r.json())
       .then((q) => (q.error ? setError(q.error) : setQuotes(q)))
       .catch(() => setError("Could not load the price. Please refresh the page."));
-  }, [step, id, viewing]);
+  }, [step, id, viewing, buyer.country]);
 
   // PayPal buttons.
   useEffect(() => {
@@ -224,14 +225,14 @@ export default function CheckoutClient() {
                   <img src={imgUrl(l.item.images[0])} alt="" />
                   <div>
                     <Link href={`/product/${l.id}`}>{l.item.pageTitle}</Link>
-                    <p className="muted small">Quantity {l.qty} · <Price inr={PRICES[l.id]} qty={l.qty} /></p>
+                    <p className="muted small">Quantity {l.qty} · <Price id={l.id} qty={l.qty} shipTo={shipTo} /></p>
                   </div>
                 </li>
               ))}
             </ul>
           )}
           {!single && <h2>Total</h2>}
-          <p className="pd-price"><span className="price" style={ready ? undefined : { visibility: "hidden" }}><strong>{formatMoney(cartTotal(lines, shown, rates), shown)}</strong></span><InrPrice inr={total} /></p>
+          <p className="pd-price"><span className="price" style={ready ? undefined : { visibility: "hidden" }}><strong>{formatMoney(cartTotal(lines, shown, rates, shipTo), shown)}</strong></span><InrPrice inr={total} /></p>
           {left > 0 && <p className="co-error" role="status">{left === 1 ? "One piece" : `${left} pieces`} from your basket could not be added. It may have just sold.</p>}
           {params.get("coupon") && <p className="co-error" role="status">The code “{params.get("coupon").slice(0, 40)}” isn&apos;t valid on this website, so no discount has been applied.</p>}
           <p className="muted">Handmade. Free shipping worldwide. Import duties or taxes in your country, if any, are paid on delivery.</p>

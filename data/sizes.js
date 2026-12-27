@@ -1,6 +1,14 @@
 // Sizes read from the Etsy listing descriptions, for listings whose title has no size.
 // Cushion covers are in inches, rugs in feet. "4 ft" is the diameter of a round rug.
 export const SIZES = {
+  "4649852731": "70x90",
+  "4649852457": "70x90",
+  "4649845776": "70x90",
+  "4649851355": "70x90",
+  "4649850893": "70x90",
+  "4649843892": "70x90",
+  "4649843128": "70x90",
+  "4649840996": "70x90",
   "4646003156": "2x5",
   "4646003800": "3x5",
   "4646008246": "4x6",
