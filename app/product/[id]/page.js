@@ -6,6 +6,7 @@ import { LISTINGS, byId, imgUrl, listingUrl, CONTACT, SHOP_URL, ETSY_RATING, ART
 import { PRICES, PRICES_CURRENCY } from "../../../data/prices";
 import { Price, InrPrice } from "../../currency";
 import { PAY, PAY_ON, RAZORPAY_INTL } from "../../../lib/pay";
+import { storyOf } from "../../story";
 import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, itemKeywords, originOf } from "../../seo";
 
 export function generateStaticParams() {
@@ -32,10 +33,25 @@ export function generateMetadata({ params }) {
   };
 }
 
+// Lines starting with "- " become a list; the rest are paragraphs.
+function Lines({ lines }) {
+  const blocks = [];
+  for (const l of lines) {
+    const li = l.startsWith("- ");
+    const last = blocks[blocks.length - 1];
+    if (li && last?.list) last.list.push(l.slice(2));
+    else blocks.push(li ? { list: [l.slice(2)] } : { p: l });
+  }
+  return blocks.map((b, i) => (b.list ? <ul key={i}>{b.list.map((t) => <li key={t}>{t}</li>)}</ul> : <p key={i}>{b.p}</p>));
+}
+
 export default function Product({ params }) {
   const item = byId[params.id];
   if (!item) notFound();
   const desc = describe(item);
+  const { intro, story, sections } = storyOf(item);
+  // Rugs sold here in one size while Etsy offers several: keep the line that says which size the price is for.
+  const sizeNote = (item.detail.match(/The price shown is for .*/) || [])[0];
   const more = related(item, 4);
   const facts = [
     ["Type", item.name],
@@ -59,7 +75,7 @@ export default function Product({ params }) {
       {
         "@type": "Product",
         name: item.detail ? item.pageTitle : item.title,
-        description: desc,
+        description: [...(intro.length ? intro : [desc]), ...(story ? story[1] : [])].join(" "),
         image: item.images.map((c) => imgUrl(c)),
         brand: { "@type": "Brand", name: SITE_NAME },
         category: item.category,
@@ -122,7 +138,14 @@ export default function Product({ params }) {
             <p className="eyebrow">{item.category} · {item.name}</p>
             <h1>{item.pageTitle}</h1>
             {!item.detail && <p className="pd-title">{item.title}</p>}
-            <p>{desc}</p>
+            {intro.length ? intro.map((t) => <p key={t}>{t}</p>) : <p>{desc}</p>}
+            {intro.length > 0 && sizeNote && <p>{sizeNote}</p>}
+            {story && (
+              <div className="pd-story">
+                <h2>{story[0]}</h2>
+                <Lines lines={story[1]} />
+              </div>
+            )}
             <dl className="pd-facts">
               {facts.map(([k, v]) => (
                 <div key={k}>
@@ -180,6 +203,17 @@ export default function Product({ params }) {
           </div>
         </div>
       </section>
+
+      {sections.length > 0 && (
+        <section className="wrap pd-more" aria-label="About this piece">
+          {sections.map(([h, lines]) => (
+            <div key={h}>
+              <h2>{h}</h2>
+              <Lines lines={lines} />
+            </div>
+          ))}
+        </section>
+      )}
 
       {item.technique === "Chain stitch" && !item.era && (
         <section className="wrap section">
