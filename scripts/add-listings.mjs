@@ -1,13 +1,14 @@
 // Adds new Etsy listings to the site. Usage: node scripts/add-listings.mjs new.json
 // new.json: [{ "id": "4647633063", "title": "<Etsy title>", "design": "<short design name>",
-//   "detail": "<one plain sentence about the piece>", "price": 14395,
+//   "detail": "<one plain sentence about the piece>", "description": "<full Etsy description>", "price": 14395,
 //   "images": ["hash/imageid_suffix", ...], "size": "2x3" (only if the title has no size) }]
 // Newest first. Listings already on the site are skipped. Stops without writing if anything is wrong.
 import fs from "node:fs";
+import { parseDescription } from "./parse-description.mjs";
 
 const rows = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const read = (f) => fs.readFileSync(f, "utf8");
-const files = Object.fromEntries(["data/listings.js", "data/details.js", "data/prices.js", "data/sizes.js", "app/sitemap.js"].map((f) => [f, read(f)]));
+const files = Object.fromEntries(["data/listings.js", "data/details.js", "data/prices.js", "data/sizes.js", "data/stories.js", "app/sitemap.js"].map((f) => [f, read(f)]));
 const listings = files["data/listings.js"];
 const have = new Set([...listings.matchAll(/(?:^|`)(\d{9,12})\|\d+\|/gm)].map((m) => m[1]));
 
@@ -38,6 +39,8 @@ put("data/listings.js", "export const RAW=`", fresh.map((r, i) => `${r.id}|${bas
 put("data/details.js", "export const DETAILS = {\n", fresh.map((r) => `  "${r.id}": ${JSON.stringify([r.design, r.detail])},\n`).join(""));
 put("data/prices.js", "export const PRICES = {\n", fresh.map((r) => `  "${r.id}": ${r.price},\n`).join(""));
 put("data/sizes.js", "export const SIZES = {\n", fresh.filter((r) => r.size).map((r) => `  "${r.id}": "${r.size}",\n`).join(""));
+const told = fresh.map((r) => [r.id, parseDescription(r.description)]).filter(([, lines]) => lines.length);
+put("data/stories.js", "export const STORIES = {\n", told.map(([id, lines]) => `  "${id}": ${JSON.stringify(lines)},\n`).join(""));
 // Sitemap: at the end of the list, so earlier positions never move (the daily indexing task relies on this).
 const end = files["app/sitemap.js"].match(/const added = \[[\s\S]*?\n  \];/);
 if (!end) { console.error("app/sitemap.js: could not find the added list"); process.exit(1); }

@@ -249,6 +249,16 @@ tbody th { font-weight: 500; color: var(--ink); }
 @media (min-width: 600px) { .pd-gallery { grid-template-columns: 1fr 1fr; } .pd-gallery img:first-child { grid-column: 1 / -1; } }
 .pd-info h1 { font-family: var(--font-serif), serif; font-weight: 500; font-size: clamp(30px, 4vw, 42px); margin: 6px 0 10px; }
 .pd-title { color: var(--muted, #7a746b); font-size: 14px; line-height: 1.6; margin: 0 0 18px; }
+.pd-story { margin: 22px 0 0; padding: 2px 0 2px 20px; border-left: 2px solid var(--brass); }
+.pd-story h2 { font-size: 25px; margin-bottom: 8px; }
+.pd-story p { font-family: var(--serif); font-size: 19px; line-height: 1.55; margin: 0; }
+.pd-more { margin-top: 48px; columns: 2; column-gap: 56px; }
+.pd-more > div { break-inside: avoid; padding: 22px 0 6px; border-top: 1px solid var(--line); }
+.pd-more h2 { font-size: 23px; margin-bottom: 10px; }
+.pd-more ul { margin: 0 0 1.1em; }
+.pd-more li { position: relative; padding: 0 0 5px 18px; }
+.pd-more li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: var(--brass); }
+@media (max-width: 760px) { .pd-more { columns: 1; margin-top: 28px; } }
 .pd-price { margin: 0 0 16px; font-size: 15px; }
 .pair-tip { margin: 0 0 16px; padding: 10px 14px; border-left: 3px solid currentColor; font-size: 15px; }
 .pair-tip a { text-decoration: underline; }

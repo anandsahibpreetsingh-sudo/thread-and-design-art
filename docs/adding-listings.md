@@ -6,6 +6,7 @@
 - **images**: from the listing's image URLs. `.../r/il/3ca647/9141760215/il_794xN.9141760215_hwfn.jpg` becomes `3ca647/9141760215_hwfn`. Keep Etsy's order.
 - **design**: the design name without the product type, e.g. `Red & Gold Medallion`. The site adds "Chain Stitch Cushion Covers (Pair) | 16 × 16 in".
 - **detail**: one plain sentence taken from the Etsy description. Add no facts that are not there.
+- **description**: the whole Etsy description, copied as it is, with line breaks as `\n`. The story, details and care on the product page come from it (`data/stories.js`). Without it the page shows standard details for that type of piece.
 - **Several sizes on Etsy**: the site sells one size per listing. Use the lowest price and the size it belongs to, and end `detail` with "The price shown is for the 2 × 5 ft size. Larger sizes, up to 8 × 10 ft, can be ordered on Etsy or by message."
 - **Category** comes from the title (`classify` in `app/catalog.js`): jacket, "Silk Wall Hanging ...", cushion/pillow, pashmina/shawl/scarf, otherwise rug.
 - **4 weeks or more to dispatch**: also add the id to `SLOW` in `app/merchant-feed.xml/route.js`, so it stays out of Google Shopping.
