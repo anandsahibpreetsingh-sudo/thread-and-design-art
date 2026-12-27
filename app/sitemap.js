@@ -46,5 +46,5 @@ export default function sitemap() {
     lastModified: now,
     priority: 0.6,
   }));
-  return [...pages, ...listPages, ...products, { url: `${SITE_URL}/collections/silk-wall-hangings`, lastModified: now, priority: 0.9 }];
+  return [...pages, ...listPages, ...products, { url: `${SITE_URL}/collections/silk-wall-hangings`, lastModified: now, priority: 0.9 }, { url: `${SITE_URL}/trade`, lastModified: now, priority: 0.8 }];
 }

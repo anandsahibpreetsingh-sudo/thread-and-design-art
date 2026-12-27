@@ -20,6 +20,7 @@ const NAV = [
   { href: "/collections/velvet-suzani-jackets", label: "Suzani jackets" },
   { href: "/craft/chain-stitch-rugs", label: "Chain-stitch rugs" },
   { href: "/craft/pashmina", label: "Pashmina shawls" },
+  { href: "/trade", label: "Trade & bulk orders" },
   { href: "/about", label: "About us" },
   { href: "/about#contact", label: "Contact us" },
 ];
@@ -60,6 +61,7 @@ export default function Header() {
               {n.label === "Namda rugs" ? "Namdas" : n.label}
             </Link>
           ))}
+          <Link href="/trade">Trade</Link>
           <Link href="/about">About</Link>
           <Link href="/about#contact">Contact</Link>
         </nav>
