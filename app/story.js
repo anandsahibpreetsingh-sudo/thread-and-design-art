@@ -2,6 +2,7 @@
 // Listings without their own text get the same kind of details, built from the listing facts.
 // Import this on the server only: the data file is large.
 import { SHARED, STORIES } from "../data/stories";
+import { WRITTEN } from "../data/stories-written";
 
 const DELIVERY = [
   "Free shipping worldwide by tracked courier. Delivery usually takes 1–3 weeks after dispatch, depending on your country.",
@@ -72,6 +73,6 @@ export function storyOf(item) {
     else intro.push(l);
   }
   const at = sections.findIndex(([h]) => /^The story(:|$)/.test(h));
-  const story = at >= 0 ? sections.splice(at, 1)[0] : null;
+  const story = at >= 0 ? sections.splice(at, 1)[0] : WRITTEN[item.id] ? ["The story", [WRITTEN[item.id]]] : null;
   return { intro, story, sections };
 }
