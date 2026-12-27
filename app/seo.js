@@ -13,6 +13,8 @@ const TECH = {
     "It is hand-knotted, one knot at a time, which gives a dense pile, crisp pattern detail and years of wear.",
   "Hand-embroidered":
     "The Suzani embroidery is worked entirely by hand in chain stitch and couching, thread laid along a hand-drawn outline and held with tiny stitches, so every jacket is one of a kind.",
+  "Block print":
+    "The cotton is printed by hand with carved wooden blocks: a background block (gadh), an outline block (rekh) and a filler block (datta).",
   "Other handmade":
     "It is made by hand by skilled Kashmiri artisans using traditional methods.",
 };
@@ -25,6 +27,8 @@ const CATEGORY_USE = {
     "Light, soft and warm, to wear as a wrap, scarf or shawl through the cooler months.",
   "Wall hangings":
     "Textile art for a living room, bedroom, hallway or nursery wall.",
+  Quilts:
+    "Use it as a quilt, a bedspread or a throw over a sofa or reading chair.",
   Jackets:
     "An open-front statement jacket to layer over a sweater, shirt or dress through autumn and winter.",
 };
@@ -37,6 +41,7 @@ export const CATEGORY_KEYWORDS = {
   "Cushion covers": ["Cushions", "Cushion Covers", "Handmade Cushions", "Handmade Cushion Covers", "Chain Stitch Cushion Covers", "Embroidered Cushion Covers", "Kashmiri Cushion Covers", "Pillow Covers", "Throw Pillow Covers", "Decorative Pillow Covers", "Embroidered Pillow Covers"],
   Pashmina: ["Pashmina", "Pashmina Shawls", "Handcrafted Pashmina Shawls", "Kashmiri Pashmina", "Pashmina Scarves"],
   "Wall hangings": ["Wall Hanging", "Embroidered Wall Hanging", "Kashmiri Wall Hanging", "Embroidered Tapestry", "Tree of Life Wall Hanging", "Textile Wall Art"],
+  Quilts: ["Block Print Quilt", "Hand Block Print Quilt", "Cotton Quilt", "Reversible Quilt", "Jaipuri Razai", "Handmade Quilt", "Indian Quilt", "Cotton Throw Blanket", "Quilted Throw", "Block Print Bedspread"],
   Jackets: ["Suzani Jacket", "Velvet Suzani Jacket", "Velvet Jacket Women", "Embroidered Jacket", "Embroidered Coat", "Boho Velvet Coat", "Hand Embroidered Jacket", "Statement Jacket", "Wearable Art"],
 };
 
@@ -63,6 +68,8 @@ export const SITE_KEYWORDS = [
   "Decorative Pillow Covers",
   "Pashmina Shawls",
   "Velvet Suzani Jackets",
+  "Block Print Quilts",
+  "Cotton Quilts",
   "Embroidered Velvet Jackets",
   "Kashmir Handicraft",
 ];
@@ -71,7 +78,7 @@ export const SITE_KEYWORDS = [
 export function itemKeywords(item) {
   const generic = ["Chain Stitch Rugs", "Hand-Tufted Rugs", "Vintage Rugs", "Chain Stitch Cushion Covers"];
   const k = (CATEGORY_KEYWORDS[item.category] || []).filter((w) => !generic.includes(w));
-  if (item.technique === "Chain stitch" && item.category !== "Wall hangings") k.push(item.category === "Rugs" ? "Chain Stitch Rugs" : "Chain Stitch Cushion Covers");
+  if (item.technique === "Chain stitch" && !["Wall hangings", "Quilts"].includes(item.category)) k.push(item.category === "Rugs" ? "Chain Stitch Rugs" : "Chain Stitch Cushion Covers");
   if (item.technique === "Hand-tufted" && item.category === "Rugs") k.push("Hand-Tufted Rugs");
   if (item.technique === "Hand-knotted" && item.category === "Rugs") k.push("Hand-Knotted Rugs");
   if (item.era && item.category === "Rugs") k.push("Vintage Rugs");
@@ -105,6 +112,7 @@ function categoryLine(item) {
     return "Part of our collection of handmade cushions and cushion covers: decorative pillow covers and throw pillow covers, embroidered by hand.";
   if (item.category === "Pashmina") return "Part of our collection of handmade pashmina shawls from Kashmir.";
   if (item.category === "Wall hangings") return "Part of our collection of wall hangings, embroidered by hand in Kashmir.";
+  if (item.category === "Quilts") return "Part of our collection of hand block printed cotton quilts, made by hand in Jaipur, India.";
   if (item.category === "Jackets") return "Part of our collection of handmade velvet Suzani jackets, hand-embroidered in India.";
   return "";
 }
@@ -136,6 +144,12 @@ function detailLines(item) {
       "It arrives ready to hang, with loops at the top and knotted cotton tassels along the bottom. Small differences in stitch and shade are part of the handwork.",
       "We ship worldwide.",
     ];
+  if (item.category === "Quilts")
+    return [
+      "A reversible cotton quilt, printed by hand with carved wooden blocks and quilted by artisans in Jaipur, India, with a different print on each side.",
+      "Pure 60 x 60 cotton with natural kapas cotton filling. Small shifts in colour and tiny gaps are the marks of hand printing.",
+      "Made to order and dispatched within 1 to 2 weeks, with free shipping worldwide.",
+    ];
   if (item.category === "Jackets")
     return [
       "Completely handmade in India, with hand Suzani embroidery on heavyweight 450 GSM cotton velvet, an embroidered stand collar, full-length sleeves and a striped lining.",
@@ -156,8 +170,8 @@ function detailLines(item) {
 }
 
 // Only chain-stitch, felted and pashmina pieces are described as made in Kashmir.
-const fromKashmir = (item) => item.category !== "Jackets" && !/tufted|knotted/i.test(item.technique);
-export const originOf = (item) => (fromKashmir(item) ? "Kashmir, India" : "Handmade in India");
+const fromKashmir = (item) => !["Jackets", "Quilts"].includes(item.category) && !/tufted|knotted/i.test(item.technique);
+export const originOf = (item) => item.category === "Quilts" ? "Jaipur, India" : (fromKashmir(item) ? "Kashmir, India" : "Handmade in India");
 
 export function describe(item) {
   if (item.detail) return [item.detail, ...detailLines(item)].join(" ");
@@ -188,6 +202,7 @@ export const COLLECTION_FOR = {
   Pashmina: "/collections/pashmina-shawls",
   "Wall hangings": "/collections/silk-wall-hangings",
   Jackets: "/collections/velvet-suzani-jackets",
+  Quilts: "/collections/block-print-quilts",
 };
 
 export function shortTitle(item) {
@@ -201,8 +216,9 @@ export function related(item, n = 4) {
   const pool = same.length >= n ? same : LISTINGS.filter((l) => l.id !== item.id && l.category === item.category);
   // deterministic spread so each page links to different neighbours
   const start = item.order % Math.max(pool.length, 1);
+  const step = pool.length % 7 ? 7 : 1; // a step of 7 would pick the same piece again when the pool divides by 7
   const out = [];
-  for (let i = 0; i < Math.min(n, pool.length); i++) out.push(pool[(start + i * 7) % pool.length]);
+  for (let i = 0; i < Math.min(n, pool.length); i++) out.push(pool[(start + i * step) % pool.length]);
   return [...new Map(out.map((o) => [o.id, o])).values()];
 }
 

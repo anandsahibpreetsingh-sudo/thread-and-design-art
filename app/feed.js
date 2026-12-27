@@ -9,6 +9,7 @@ const GOOGLE_CATEGORY = {
   Rugs: "Home & Garden > Decor > Rugs",
   Pashmina: "Apparel & Accessories > Clothing Accessories > Scarves & Shawls",
   "Wall hangings": "Home & Garden > Decor > Artwork > Decorative Tapestries",
+  Quilts: "Home & Garden > Linens & Bedding > Bedding > Quilts & Comforters",
   Jackets: "Apparel & Accessories > Clothing > Outerwear > Coats & Jackets",
 };
 const COLOURS = /\b(black|white|ivory|cream|beige|grey|gray|charcoal|navy|blue|teal|turquoise|green|olive|yellow|mustard|gold|orange|rust|red|maroon|burgundy|pink|purple|brown|multicolou?r)\b/gi;
@@ -52,7 +53,7 @@ function entry(l, money) {
 // money: turns a rupee price into the text the feed shows, e.g. "23995.00 INR".
 export function productFeed(money) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>${esc(SITE_NAME)}</title><link>${SITE_URL}</link><description>Handmade Kashmiri rugs, cushion covers, pashmina and jackets</description>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>${esc(SITE_NAME)}</title><link>${SITE_URL}</link><description>Handmade Kashmiri rugs, cushion covers, quilts, pashmina and jackets</description>
 ${LISTINGS.filter(inFeed).map((l) => entry(l, money)).join("\n")}
 </channel></rss>`;
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });

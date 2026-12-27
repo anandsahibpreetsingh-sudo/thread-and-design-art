@@ -161,8 +161,8 @@ export default async function Product(props) {
             {item.sold && <p><strong>This piece has sold.</strong> Message us on WhatsApp and we can make a similar one for you.</p>}
             {priceText && !item.sold && (
               <p className="pd-price">
-                <Price inr={price} full={fullPrice} />
-                <InrPrice inr={price} />
+                <Price id={item.id} full={fullPrice} />
+                <InrPrice id={item.id} />
                 <span className="muted"> · Free shipping worldwide</span>
               </p>
             )}

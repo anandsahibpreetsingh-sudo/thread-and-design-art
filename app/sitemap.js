@@ -39,6 +39,7 @@ export default function sitemap() {
     "4649095632",
     "4649128821", "4649128397", "4649128001", "4649127591", "4649127215", "4649126645", "4649117546",
     "4649242507", "4649242215", "4649235056", "4649234740", "4649234402", "4649233344",
+    "4649852731", "4649852457", "4649845776", "4649851355", "4649850893", "4649843892", "4649843128", "4649840996",
   ];
   const ordered = [...LISTINGS.filter((l) => !added.includes(l.id)), ...LISTINGS.filter((l) => added.includes(l.id))];
   const products = ordered.map((l) => ({
@@ -46,5 +47,5 @@ export default function sitemap() {
     lastModified: now,
     priority: 0.6,
   }));
-  return [...pages, ...listPages, ...products, { url: `${SITE_URL}/collections/silk-wall-hangings`, lastModified: now, priority: 0.9 }, { url: `${SITE_URL}/trade`, lastModified: now, priority: 0.8 }];
+  return [...pages, ...listPages, ...products, { url: `${SITE_URL}/collections/silk-wall-hangings`, lastModified: now, priority: 0.9 }, { url: `${SITE_URL}/trade`, lastModified: now, priority: 0.8 }, { url: `${SITE_URL}/collections/block-print-quilts`, lastModified: now, priority: 0.9 }];
 }

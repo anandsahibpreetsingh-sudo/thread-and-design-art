@@ -11,13 +11,14 @@ export async function GET(request) {
   const u = new URL(request.url);
   const id = u.searchParams.get("id") || "";
   const viewing = currencyCode(u.searchParams.get("currency"));
+  const country = (u.searchParams.get("country") || "").trim().slice(0, 2);
   const out = {};
   let error = "";
   for (const g of ["paypal", "razorpay"]) {
     if (!PAY[g]) continue;
     // Buyers in India pay in rupees by Razorpay; PayPal is not offered to them.
     if (g === "paypal" && viewing === "INR") continue;
-    const q = await quote(id, g, viewing);
+    const q = await quote(id, g, viewing, country);
     if (q.error) error = q.error;
     else out[g] = { amount: q.amount, currency: q.currency };
   }

@@ -20,12 +20,13 @@ export async function POST(request) {
   try {
     // PayPal's browser script can also create orders, with any amount in them. So before taking the money,
     // check that the order holds our own basket at our own price (5% leeway, as exchange rates move).
+    // Some pieces cost less outside the US, so the price follows the shipping address on the order.
     const found = await paypal(`/v2/checkout/orders/${orderID}`, undefined, "GET");
     const unit = found.data?.purchase_units?.[0];
     const cart = parseCart(unit?.reference_id);
     lines = cart.lines;
     const { rates } = await getRates();
-    const due = lines.length ? cartTotal(lines, unit.amount?.currency_code, rates) : null;
+    const due = lines.length ? cartTotal(lines, unit.amount?.currency_code, rates, unit.shipping?.address?.country_code) : null;
     if (!found.ok || found.data.purchase_units.length !== 1 || cart.left || !due || !(Number(unit.amount.value) >= due * 0.95)) {
       console.error("paypal capture refused", paypalProblem(found));
       return Response.json({ error: "This payment could not be checked. You have not been charged. Please start again." }, { status: 400 });

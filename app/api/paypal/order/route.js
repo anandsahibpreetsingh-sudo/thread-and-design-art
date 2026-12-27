@@ -10,7 +10,7 @@ export async function POST(request) {
   const refused = guard(request, "paypal-order", 15, 10);
   if (refused) return refused;
   const body = (await readJson(request)) || {};
-  const q = await quote(body.id, "paypal", currencyCode(body.currency));
+  const q = await quote(body.id, "paypal", currencyCode(body.currency), String(body.buyer?.country || "").trim().slice(0, 2));
   if (q.error) return Response.json({ error: q.error }, { status: 400 });
   const b = cleanBuyer(body.buyer);
   if (b.error) return Response.json({ error: b.error }, { status: 400 });

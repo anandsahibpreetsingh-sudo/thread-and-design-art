@@ -70,7 +70,9 @@ const NEW_COUNT = 160;
 
 function classify(id, title, images, index) {
   const t = title;
-  const category = /jacket/i.test(t)
+  const category = /^hand block print quilt/i.test(t)
+    ? "Quilts"
+    : /jacket/i.test(t)
     ? "Jackets"
     : /^silk wall hanging/i.test(t) || WALL_PIECES.includes(id)
     ? "Wall hangings"
@@ -80,7 +82,9 @@ function classify(id, title, images, index) {
     ? "Pashmina"
     : "Rugs";
   const vintage = /vintage|antique/i.test(t);
-  const technique = category === "Jackets"
+  const technique = category === "Quilts"
+    ? "Block print"
+    : category === "Jackets"
     ? "Hand-embroidered"
     : /hand[- ]?tufted/i.test(t)
     ? "Hand-tufted"
@@ -93,7 +97,9 @@ function classify(id, title, images, index) {
   const silk = /silk/i.test(t);
   const wool = /wool|pashmina|crewel/i.test(t);
   const bamboo = /bamboo/i.test(t);
-  const material = category === "Jackets"
+  const material = category === "Quilts"
+    ? "Cotton"
+    : category === "Jackets"
     ? "Cotton velvet"
     : category === "Pashmina"
     ? "100% pashmina"
@@ -118,7 +124,7 @@ function classify(id, title, images, index) {
   if (m) {
     const a = +m[1];
     const b = +m[2];
-    if (category === "Cushion covers") size = `${a} × ${b} in`;
+    if (category === "Cushion covers" || category === "Quilts") size = `${a} × ${b} in`;
     else {
       size = `${a} × ${b} ft`;
       area = a * b;
@@ -145,6 +151,8 @@ function classify(id, title, images, index) {
       ? /runner/i.test(t) || /hall runner/i.test(t)
         ? "runner"
         : "rug"
+      : category === "Quilts"
+      ? "cotton quilt"
       : category === "Jackets"
       ? "velvet Suzani jacket"
       : category === "Wall hangings"
@@ -156,7 +164,7 @@ function classify(id, title, images, index) {
       : /scarf/i.test(t)
       ? "scarf"
       : "shawl";
-  const lead = category === "Jackets" ? "Hand-embroidered" : kw || (technique === "Other handmade" ? "Handmade" : technique);
+  const lead = category === "Quilts" ? "Block print" : category === "Jackets" ? "Hand-embroidered" : kw || (technique === "Other handmade" ? "Handmade" : technique);
   const name = `${lead} ${noun}`;
   const sub = [
     vintage ? "Vintage" : technique === "Other handmade" ? "Handmade" : technique,
@@ -205,6 +213,7 @@ function titleKeyword(item) {
 function designNoun(item) {
   if (item.category === "Cushion covers")
     return `Chain Stitch Cushion Cover${/pair|set of 2/i.test(item.title) ? "s (Pair)" : ""}`;
+  if (item.category === "Quilts") return "Block Print Cotton Quilt";
   if (item.category === "Jackets") return "Velvet Suzani Jacket";
   if (item.category === "Wall hangings") return `${item.material || "Handmade"} Wall Hanging`;
   if (item.category === "Pashmina") return /scarf/i.test(item.title) ? "Kashmiri Pashmina Scarf" : "Kashmiri Pashmina Shawl";

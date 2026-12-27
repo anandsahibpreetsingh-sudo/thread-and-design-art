@@ -72,7 +72,7 @@ export function storyOf(item) {
     else if (sections.length) sections[sections.length - 1][1].push(l);
     else intro.push(l);
   }
-  const at = sections.findIndex(([h]) => /^The story(:|$)/.test(h));
+  const at = sections.findIndex(([h]) => /^The story(:| of this design|$)/.test(h));
   const story = at >= 0 ? sections.splice(at, 1)[0] : WRITTEN[item.id] ? ["The story", [WRITTEN[item.id]]] : null;
   return { intro, story, sections };
 }
