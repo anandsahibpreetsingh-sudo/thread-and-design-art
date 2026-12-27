@@ -7,11 +7,13 @@ export function generateStaticParams() {
   return collectionParams();
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   return collectionMetadata(params.slug, Number(params.n));
 }
 
-export default function CollectionPage({ params }) {
+export default async function CollectionPage(props) {
+  const params = await props.params;
   const n = Number(params.n);
   if (!PAGES[params.slug] || !Number.isInteger(n) || n > pageCount(params.slug)) notFound();
   if (n === 1) permanentRedirect(pagePath(params.slug, 1));

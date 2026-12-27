@@ -8,13 +8,15 @@ import { Price, InrPrice } from "../../currency";
 import { MIN_PIECES, MIN_COVERS } from "../../../lib/trade";
 import { PAY, PAY_ON, RAZORPAY_INTL } from "../../../lib/pay";
 import { storyOf } from "../../story";
-import { SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, itemKeywords, originOf } from "../../seo";
+import { ldHtml, SITE_URL, SITE_NAME, describe, shortTitle, related, productImage, COLLECTION_FOR, itemKeywords, originOf } from "../../seo";
 
+export const dynamicParams = false;
 export function generateStaticParams() {
   return LISTINGS.map((l) => ({ id: l.id }));
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const item = byId[params.id];
   if (!item) return {};
   const title = shortTitle(item);
@@ -46,7 +48,8 @@ function Lines({ lines }) {
   return blocks.map((b, i) => (b.list ? <ul key={i}>{b.list.map((t) => <li key={t}>{t}</li>)}</ul> : <p key={i}>{b.p}</p>));
 }
 
-export default function Product({ params }) {
+export default async function Product(props) {
+  const params = await props.params;
   const item = byId[params.id];
   if (!item) notFound();
   const desc = describe(item);
@@ -124,7 +127,7 @@ export default function Product({ params }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldHtml(jsonLd)} />
       <section className="wrap pd">
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> / <Link href={COLLECTION_FOR[item.category]}>{item.category}</Link>

@@ -16,7 +16,8 @@ const STEPS = [
   ["We make your order", "Once you have agreed the design, price and delivery date with us, work on your order begins."],
 ];
 
-export default function Trade({ searchParams }) {
+export default async function Trade(props) {
+  const searchParams = await props.searchParams;
   const item = byId[String(searchParams?.piece ?? "")];
   const piece = item && { id: item.id, title: item.pageTitle, image: imgUrl(item.images[0], "300x300"), product: productFor(item) };
   return (

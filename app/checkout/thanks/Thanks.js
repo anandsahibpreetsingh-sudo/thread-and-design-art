@@ -7,7 +7,8 @@ export default function Thanks() {
   const p = useSearchParams();
   // Not parseCart: a piece marked sold after this order should still be named here.
   const items = (p.get("id") || "").split(",").map((e) => byId[e.split(":")[0]]).filter(Boolean);
-  const ref = p.get("ref") || "";
+  // Only a payment ID, so a made-up link can't show other words on this page.
+  const ref = /^[A-Za-z0-9_]{8,40}$/.test(p.get("ref") || "") ? p.get("ref") : "";
   return (
     <section className="wrap section narrow center-text">
       <p className="eyebrow">Order confirmed</p>
