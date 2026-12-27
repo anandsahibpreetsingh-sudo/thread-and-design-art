@@ -1,5 +1,6 @@
 // Emails a trade / bulk quote request to the shop (uses the same Resend settings as order emails).
 import { cleanRequest } from "../../../lib/trade";
+import { guard, readJson, overLimit, PHOTO_BODY } from "../../../lib/guard";
 import { byId } from "../../catalog";
 import { SITE_URL } from "../../seo";
 
@@ -18,13 +19,10 @@ async function send(key, mail) {
 }
 
 export async function POST(req) {
-  let body;
-  try {
-    body = await req.json();
-  } catch {
-    return fail("Please try again.", 400);
-  }
-  if (!body || typeof body !== "object") return fail("Please try again.", 400);
+  const refused = guard(req, "trade-quote", 6, 30);
+  if (refused) return refused;
+  const body = await readJson(req, PHOTO_BODY);
+  if (!body) return fail("Please try again.", 400);
   // Hidden field that only bots fill in.
   if (body.website) return Response.json({ ok: true });
 
@@ -83,7 +81,8 @@ export async function POST(req) {
 
   // The acknowledgement needs a verified sender (ORDER_EMAIL_FROM). It repeats nothing typed into the
   // form, so the form can't be used to send someone else a message.
-  if (process.env.ORDER_EMAIL_FROM) {
+  // Twice a day at most to one address, so it can't be used to fill a stranger's inbox.
+  if (process.env.ORDER_EMAIL_FROM && !overLimit("trade-ack", r.email.toLowerCase(), 2, 1440)) {
     try {
       await send(key, {
         from,

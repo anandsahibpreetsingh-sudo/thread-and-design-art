@@ -1,39 +1,62 @@
-import { paypal } from "../../../../lib/paypal";
+import { paypal, paypalProblem } from "../../../../lib/paypal";
 import { cleanBuyer, notifyShop } from "../../../../lib/order";
-import { parseCart } from "../../../../lib/cart";
+import { parseCart, cartTotal } from "../../../../lib/cart";
+import { getRates } from "../../../../lib/rates";
+import { guard, readJson } from "../../../../lib/guard";
 
 export const dynamic = "force-dynamic";
 
+const squash = (s) => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
 export async function POST(request) {
-  const body = await request.json().catch(() => ({}));
-  const orderID = String(body.orderID || "").replace(/[^A-Z0-9]/gi, "");
+  const refused = guard(request, "paypal-capture", 20, 10);
+  if (refused) return refused;
+  const body = (await readJson(request)) || {};
+  const orderID = String(body.orderID || "").replace(/[^A-Z0-9]/gi, "").slice(0, 40);
   if (!orderID) return Response.json({ error: "Missing order" }, { status: 400 });
 
   let r;
+  let lines;
   try {
+    // PayPal's browser script can also create orders, with any amount in them. So before taking the money,
+    // check that the order holds our own basket at our own price (5% leeway, as exchange rates move).
+    const found = await paypal(`/v2/checkout/orders/${orderID}`, undefined, "GET");
+    const unit = found.data?.purchase_units?.[0];
+    const cart = parseCart(unit?.reference_id);
+    lines = cart.lines;
+    const { rates } = await getRates();
+    const due = lines.length ? cartTotal(lines, unit.amount?.currency_code, rates) : null;
+    if (!found.ok || found.data.purchase_units.length !== 1 || cart.left || !due || !(Number(unit.amount.value) >= due * 0.95)) {
+      console.error("paypal capture refused", paypalProblem(found));
+      return Response.json({ error: "This payment could not be checked. You have not been charged. Please start again." }, { status: 400 });
+    }
     r = await paypal(`/v2/checkout/orders/${orderID}/capture`);
   } catch (e) {
     console.error("paypal capture", e);
-    return Response.json({ error: "PayPal is not available right now. You have not been charged." }, { status: 503 });
+    return Response.json({ error: "PayPal is not available right now. Please check your PayPal account before you try again." }, { status: 503 });
   }
   const cap = r.data?.purchase_units?.[0]?.payments?.captures?.[0];
   if (!r.ok || r.data.status !== "COMPLETED" || !cap) {
-    console.error("paypal capture", r.status, JSON.stringify(r.data));
+    console.error("paypal capture", paypalProblem(r));
     const declined = r.data?.details?.some?.((d) => d.issue === "INSTRUMENT_DECLINED");
     return Response.json({ error: declined ? "declined" : "PayPal could not complete the payment." }, { status: 402 });
   }
 
-  const unit = r.data.purchase_units[0];
-  const { lines } = parseCart(unit.reference_id || cap.custom_id);
-  const b = cleanBuyer(body.buyer);
-  if (lines.length && b.buyer) {
+  const { buyer } = cleanBuyer(body.buyer);
+  if (buyer) {
+    const warnings = [];
+    if (cap.status !== "COMPLETED") warnings.push(`PayPal shows this payment as ${cap.status}. Wait until it is completed before sending anything.`);
+    const to = r.data.purchase_units[0].shipping;
+    if (to?.address && (squash(to.address.address_line_1) !== squash(buyer.line1) || squash(to.address.postal_code) !== squash(buyer.postal)))
+      warnings.push("The address below is different from the one on the PayPal payment. Send only to the address PayPal shows.");
     await notifyShop({
       gateway: "PayPal",
       paymentId: cap.id,
       lines,
       amount: cap.amount.value,
       currency: cap.amount.currency_code,
-      buyer: b.buyer,
+      buyer,
+      warnings,
     });
   }
   return Response.json({ ok: true, ref: cap.id });

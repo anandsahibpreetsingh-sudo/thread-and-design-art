@@ -1,3 +1,8 @@
 node_modules
 .next
-.env*.local
+.env*
+.vercel
+*.pem
+*.key
+*.log
+.DS_Store

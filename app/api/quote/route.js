@@ -1,13 +1,16 @@
 // Price the checkout page shows on each payment button, in the currency that gateway will charge.
 import { quote } from "../../../lib/order";
+import { guard, currencyCode } from "../../../lib/guard";
 import { PAY } from "../../../lib/pay";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request) {
+  const refused = guard(request, "quote", 60, 1);
+  if (refused) return refused;
   const u = new URL(request.url);
   const id = u.searchParams.get("id") || "";
-  const viewing = (u.searchParams.get("currency") || "USD").toUpperCase();
+  const viewing = currencyCode(u.searchParams.get("currency"));
   const out = {};
   let error = "";
   for (const g of ["paypal", "razorpay"]) {

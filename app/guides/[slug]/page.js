@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GUIDES } from "../../../data/guides";
-import { SITE_URL, SITE_NAME } from "../../seo";
+import { ldHtml, SITE_URL, SITE_NAME } from "../../seo";
 import { CONTACT } from "../../catalog";
 
 export const dynamicParams = false;
@@ -9,7 +9,8 @@ export function generateStaticParams() {
   return Object.keys(GUIDES).map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const g = GUIDES[params.slug];
   if (!g) return {};
   const url = `/guides/${params.slug}`;
@@ -38,7 +39,8 @@ function Block({ b }) {
   );
 }
 
-export default function Guide({ params }) {
+export default async function Guide(props) {
+  const params = await props.params;
   const g = GUIDES[params.slug];
   if (!g) notFound();
   const url = `${SITE_URL}/guides/${params.slug}`;
@@ -67,7 +69,7 @@ export default function Guide({ params }) {
   const others = Object.entries(GUIDES).filter(([s]) => s !== params.slug);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldHtml(ld)} />
       <section className="page-head">
         <p className="eyebrow"><Link href="/guides">Guides</Link></p>
         <h1>{g.title}</h1>
