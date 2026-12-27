@@ -53,8 +53,8 @@ export const POLICIES = {
     title: "Privacy policy",
     intro: "This explains what we collect when you use this website and what we do with it.",
     sections: [
-      ["What we collect", "When you place an order we collect your name, email address, phone number and shipping address. Payment details are entered with Razorpay, not on our site."],
-      ["How we use it", "We use your details only to process, ship and support your order, and to reply when you contact us. We share your shipping details with the courier, and your payment details are handled by Razorpay under its own privacy policy."],
+      ["What we collect", "When you place an order we collect your name, email address, phone number and shipping address. Payment details are entered with Razorpay, not on our site. When you ask for a trade or bulk quote we collect the contact details, order details and any photo you send with the form."],
+      ["How we use it", "We use your details only to process, ship and support your order, and to reply when you contact us or ask for a quote. We share your shipping details with the courier, and your payment details are handled by Razorpay under its own privacy policy."],
       ["What we don't do", "We do not sell your personal information, and we do not send marketing emails unless you ask us to."],
       ["Stored in your browser", "The site remembers your saved pieces and your chosen currency in your own browser. Your approximate country is used only to show prices in your currency."],
       ["Your choices", "You can ask us to see, correct or delete the information we hold about you by emailing us."],
