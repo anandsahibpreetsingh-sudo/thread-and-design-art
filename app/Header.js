@@ -42,7 +42,7 @@ export default function Header() {
       <div className="announce">
         <span>Handmade by artisans</span>
         <span className="dot">·</span>
-        <span>Shipping worldwide</span>
+        <span>Free shipping · US duties included</span>
         <span className="dot hide-sm">·</span>
         <span className="hide-sm">{PAY_ON ? "Secure checkout" : "Secure checkout on Etsy"}</span>
       </div>

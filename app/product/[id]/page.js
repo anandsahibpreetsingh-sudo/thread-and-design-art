@@ -163,7 +163,7 @@ export default async function Product(props) {
               <p className="pd-price">
                 <Price id={item.id} full={fullPrice} />
                 <InrPrice id={item.id} />
-                <span className="muted"> · Free shipping worldwide</span>
+                <span className="muted"> · Free shipping worldwide · US duties included</span>
               </p>
             )}
             {singleCover && (

@@ -1,11 +1,11 @@
 // Shop policies for orders placed on this website. The returns policy differs from the Etsy shop's, which is set on Etsy.
 // Each section: [heading, paragraph or list of paragraphs].
-export const POLICIES_UPDATED = "26 December 2026";
+export const POLICIES_UPDATED = "28 December 2026";
 
 export const POLICIES = {
   shipping: {
     title: "Shipping policy",
-    intro: "Every piece is shipped from India with free shipping worldwide.",
+    intro: "Every piece is shipped from India with free shipping worldwide. Import duties are included on orders to the United States.",
     sections: [
       ["Cost", "Shipping is free to every country we ship to. The price you see is the price you pay us; there is nothing added at checkout."],
       [
@@ -16,7 +16,14 @@ export const POLICIES = {
         ],
       ],
       ["Delivery", "We ship by tracked international courier. You will receive the tracking number by email as soon as your order ships. Delivery usually takes 1–3 weeks after dispatch, depending on the destination and customs."],
-      ["Customs, duties and taxes", "Import duties, taxes and customs charges, if your country applies any, are not included in the price and are paid by the buyer to the courier or customs on delivery."],
+      [
+        "Customs, duties and taxes",
+        [
+          "Orders to the United States: we ship Delivered Duty Paid (DDP). US import duties and customs fees are included in the price and we pay them for you, so there is nothing more to pay on delivery. If a courier ever asks you for import duty on a US order, contact us before paying and we will sort it out.",
+          "Orders to all other countries: import duties, taxes and customs charges, if your country applies any, are not included in the price and are paid by the buyer to the courier or customs on delivery.",
+          "Trade and bulk orders: duties are agreed in your quote.",
+        ],
+      ],
       ["Address", "Please check your shipping address at checkout. If you need to change it, contact us before the order ships."],
     ],
   },
