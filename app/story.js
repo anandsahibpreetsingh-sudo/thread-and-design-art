@@ -62,7 +62,7 @@ export function storyOf(item) {
   const extra = [];
   if (chain && item.category !== "Cushion covers" && !has(/^# Care/)) extra.push("# Care", ...RUG_CARE);
   if (!has(/^# (Dispatch|Delivery)/)) {
-    const stocked = item.category === "Pashmina" && !/scarf/i.test(item.title);
+    const stocked = item.category === "Throws" || (item.category === "Pashmina" && !/scarf/i.test(item.title));
     extra.push("# Dispatch and delivery", ...(stocked ? ["In stock and ready to dispatch in 1–2 days."] : []), ...DELIVERY);
   }
 

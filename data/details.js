@@ -1,6 +1,16 @@
 // Hand-written name and description per listing, based on looking at each product photo.
 // id: [design name, one-sentence description]. Listings not here fall back to the Etsy title.
 export const DETAILS = {
+  "4650127374": ["Grey Diamond","White diamonds run across a soft slate grey ground, framed by bands of small diamonds, dots and zigzags."],
+  "4650134571": ["Indigo Fan","Pale petals open like fans between wavy lines on deep indigo blue, finished with a bold diamond border."],
+  "4650130848": ["Taupe Rain","Fine broken lines fall across warm taupe grey like light rain, ending in soft curves and a row of short dashes."],
+  "4650134779": ["Blue Palm","Date palms and tall blue cypress trees stand inside a pale blue trellis on natural cream cloth, with a blue striped border."],
+  "4650128740": ["Blue Garden Vine","Cream flowers, buds and leaves fill a light blue ground from edge to edge, each one outlined in fine dark blue."],
+  "4650136197": ["Rust Bouquet","Rust red bouquets with grey green leaves are set well apart on natural cream cloth, above two rust and gold flower borders and a zigzag edge."],
+  "4650130412": ["Mustard Spray","Mustard yellow flower sprays with grey green leaves are scattered over natural cream cloth, above two green and mustard borders and a zigzag edge."],
+  "4650130466": ["Pink Meadow","Small pink flowers with grey fern leaves dot natural cream cloth, leading down to a wide border of pink blooms and grey vines."],
+  "4650130540": ["Red Poppy","Red poppies with olive green leaves are scattered over natural cream cloth, above two coral red and green flower borders."],
+  "4650130604": ["Golden Cypress","Golden brown cypress trees, pink flowering plants and small blue flowers are widely spaced on natural cream cloth, with a grey blue zigzag border."],
   "4649852731": ["Teal Paisley","Red carnations and curling paisleys fill a dusty teal ground. The back is airy and light, with red and teal bouquets set well apart on soft white. The price shown is for the 60 × 90 in size. The larger 90 × 108 in size can be ordered on Etsy or by message."],
   "4649852457": ["Blue & Olive Meadow","Large olive yellow flowers open along pink and white leafy vines on a clear blue ground. The back is a delicate trellis of small olive and blue blossoms on white. The price shown is for the 60 × 90 in size. The larger 90 × 108 in size can be ordered on Etsy or by message."],
   "4649845776": ["Golden Lily","Golden lilies and slate green leaves wander over warm cream. The back is a soft slate blue with rows of small cream and wine coloured buds. The price shown is for the 60 × 90 in size. The larger 90 × 108 in size can be ordered on Etsy or by message."],
