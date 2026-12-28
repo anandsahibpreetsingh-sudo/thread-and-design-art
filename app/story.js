@@ -6,6 +6,7 @@ import { WRITTEN } from "../data/stories-written";
 
 const DELIVERY = [
   "Free shipping worldwide by tracked courier. Delivery usually takes 1–3 weeks after dispatch, depending on your country.",
+  "Orders to the United States: US import duties are included, with nothing more to pay on delivery.",
 ];
 const RUG_CARE = [
   "- Vacuum on low suction with the beater bar turned off",

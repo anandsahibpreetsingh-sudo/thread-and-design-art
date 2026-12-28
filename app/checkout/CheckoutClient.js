@@ -235,7 +235,7 @@ export default function CheckoutClient() {
           <p className="pd-price"><span className="price" style={ready ? undefined : { visibility: "hidden" }}><strong>{formatMoney(cartTotal(lines, shown, rates, shipTo), shown)}</strong></span><InrPrice inr={total} /></p>
           {left > 0 && <p className="co-error" role="status">{left === 1 ? "One piece" : `${left} pieces`} from your basket could not be added. It may have just sold.</p>}
           {params.get("coupon") && <p className="co-error" role="status">The code “{params.get("coupon").replace(/[^\w-]/g, "").slice(0, 20)}” isn&apos;t valid on this website, so no discount has been applied.</p>}
-          <p className="muted">Handmade. Free shipping worldwide. Import duties or taxes in your country, if any, are paid on delivery.</p>
+          <p className="muted">Handmade. Free shipping worldwide. {buyer.country === "US" ? "US import duties are included, with nothing more to pay on delivery." : "US import duties are included. In other countries, import duties or taxes, if any, are paid on delivery."}</p>
           <p className="muted">{single ? <Link href={`/product/${id}`}>← Back to the piece</Link> : <Link href="/shop">← Back to the shop</Link>}</p>
         </aside>
 

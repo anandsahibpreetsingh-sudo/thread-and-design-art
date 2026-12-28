@@ -22,7 +22,7 @@ export const PAGES = {
     faq: [
       ["Are these rugs really handmade?", "Yes. Each rug is made by hand by artisans, whether it is chain-stitched, hand-tufted or hand-knotted."],
       ["Can I order a custom size or design?", "Yes. We can make almost any design on request, in custom sizes and colours. Message us on WhatsApp with your idea."],
-      ["Do you ship internationally?", "Yes. We ship worldwide, with free shipping."],
+      ["Do you ship internationally?", "Yes. We ship worldwide, with free shipping. For orders to the United States, import duties are included."],
     ],
   },
   "chain-stitch-rugs": {
@@ -72,7 +72,7 @@ export const PAGES = {
     faq: [
       ["What is a namda rug?", "A namda is a traditional Kashmiri rug made by hand-felting wool into a thick mat instead of weaving it, then embroidering the design in chain stitch."],
       ["What size are these namda rugs?", "These namda rugs are 6 × 10 ft (about 180 × 300 cm). Other sizes can be made to order."],
-      ["Do you ship namda rugs worldwide?", "Yes. We ship worldwide, with free shipping."],
+      ["Do you ship namda rugs worldwide?", "Yes. We ship worldwide, with free shipping. For orders to the United States, import duties are included."],
     ],
   },
   "chain-stitch-cushion-covers": {
@@ -88,7 +88,7 @@ export const PAGES = {
     faq: [
       ["Are the covers hand-embroidered?", "Yes. Each cover is embroidered by hand in chain stitch by artisans in Kashmir."],
       ["Can you make a set or custom colours?", "Yes. Send us a message with the colours and sizes you need."],
-      ["Do you ship worldwide?", "Yes. We ship to customers all over the world, with free shipping."],
+      ["Do you ship worldwide?", "Yes. We ship to customers all over the world, with free shipping. For orders to the United States, import duties are included."],
     ],
   },
   "pashmina-shawls": {
@@ -103,7 +103,7 @@ export const PAGES = {
     faq: [
       ["What is pashmina?", "Pashmina is the fine, soft undercoat wool of mountain goats, traditionally spun and woven by hand in Kashmir."],
       ["How should I care for a pashmina shawl?", "Dry clean or hand wash gently in cool water, and store it folded in a breathable bag."],
-      ["Do you ship pashmina worldwide?", "Yes, we ship worldwide, with free shipping."],
+      ["Do you ship pashmina worldwide?", "Yes, we ship worldwide, with free shipping. For orders to the United States, import duties are included."],
     ],
     craft: "pashmina",
   },
@@ -119,7 +119,7 @@ export const PAGES = {
     faq: [
       ["Are the wall hangings handmade?", "Yes. Each one is embroidered by hand in Kashmir, so small differences in stitch and shade are part of the work."],
       ["How do I hang one?", "Use two small hooks or nails, or slide a slim rod through the loops at the top. The rod is not included."],
-      ["Do you ship worldwide?", "Yes. We ship worldwide, with free shipping."],
+      ["Do you ship worldwide?", "Yes. We ship worldwide, with free shipping. For orders to the United States, import duties are included."],
     ],
   },
   "block-print-quilts": {
@@ -137,7 +137,7 @@ export const PAGES = {
       ["What is inside?", "Kapas, which is natural pure cotton. The fabric is also 100% cotton."],
       ["Which size fits my bed?", "60 × 90 in suits a twin or single bed, with about 11 in hanging on each side of a twin, or a sofa. 90 × 108 in suits a full or queen bed, with about 15 in on each side of a queen, or a king bed with about 7 in on each side."],
       ["How do I care for a block print quilt?", "Dry cleaning is recommended to protect the printed colours and the cotton filling. Air it in the shade now and then."],
-      ["Do you ship worldwide?", "Yes, shipping is free worldwide. Quilts are made to order and dispatched within 1 to 2 weeks."],
+      ["Do you ship worldwide?", "Yes, shipping is free worldwide. Quilts are made to order and dispatched within 1 to 2 weeks. For orders to the United States, import duties are included."],
     ],
   },
   "velvet-suzani-jackets": {
@@ -154,7 +154,7 @@ export const PAGES = {
       ["Are the jackets really handmade?", "Yes. Each jacket is completely handmade in India, and all of the Suzani embroidery is done by hand."],
       ["What size are they?", "One free size that fits most people: chest 46 in (117 cm) all round, length 26 in (66 cm), shoulder 17.5 in, sleeve 24 in. The open front and boxy shape leave room to layer."],
       ["How do I care for a velvet Suzani jacket?", "Dry clean only, and store it on a hanger away from damp."],
-      ["Do you ship worldwide?", "Yes, shipping is free worldwide."],
+      ["Do you ship worldwide?", "Yes, shipping is free worldwide. For orders to the United States, import duties are included."],
     ],
   },
 };
