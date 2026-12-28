@@ -29,6 +29,7 @@ export default function Footer() {
             <li><Link href="/collections/pashmina-shawls">Pashmina shawls</Link></li>
             <li><Link href="/collections/velvet-suzani-jackets">Velvet Suzani jackets</Link></li>
             <li><Link href="/collections/block-print-quilts">Block print quilts</Link></li>
+            <li><Link href="/collections/block-print-throws">Block print throws</Link></li>
             <li><Link href="/shop">Everything</Link></li>
             <li><Link href="/trade">Trade &amp; bulk orders</Link></li>
           </ul>

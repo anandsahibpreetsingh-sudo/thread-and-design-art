@@ -29,6 +29,8 @@ const CATEGORY_USE = {
     "Textile art for a living room, bedroom, hallway or nursery wall.",
   Quilts:
     "Use it as a quilt, a bedspread or a throw over a sofa or reading chair.",
+  Throws:
+    "Drape it over a sofa, an armchair or the foot of a bed.",
   Jackets:
     "An open-front statement jacket to layer over a sweater, shirt or dress through autumn and winter.",
 };
@@ -42,6 +44,7 @@ export const CATEGORY_KEYWORDS = {
   Pashmina: ["Pashmina", "Pashmina Shawls", "Handcrafted Pashmina Shawls", "Kashmiri Pashmina", "Pashmina Scarves"],
   "Wall hangings": ["Wall Hanging", "Embroidered Wall Hanging", "Kashmiri Wall Hanging", "Embroidered Tapestry", "Tree of Life Wall Hanging", "Textile Wall Art"],
   Quilts: ["Block Print Quilt", "Hand Block Print Quilt", "Cotton Quilt", "Reversible Quilt", "Jaipuri Razai", "Handmade Quilt", "Indian Quilt", "Cotton Throw Blanket", "Quilted Throw", "Block Print Bedspread"],
+  Throws: ["Cotton Throw", "Cotton Throw Blanket", "Sofa Throw", "Block Print Throw", "Dabu Print Throw", "Handmade Throw", "Throw with Tassels", "Boho Throw Blanket", "Indian Block Print"],
   Jackets: ["Suzani Jacket", "Velvet Suzani Jacket", "Velvet Jacket Women", "Embroidered Jacket", "Embroidered Coat", "Boho Velvet Coat", "Hand Embroidered Jacket", "Statement Jacket", "Wearable Art"],
 };
 
@@ -70,6 +73,7 @@ export const SITE_KEYWORDS = [
   "Velvet Suzani Jackets",
   "Block Print Quilts",
   "Cotton Quilts",
+  "Cotton Throws",
   "Embroidered Velvet Jackets",
   "Kashmir Handicraft",
 ];
@@ -113,6 +117,7 @@ function categoryLine(item) {
   if (item.category === "Pashmina") return "Part of our collection of handmade pashmina shawls from Kashmir.";
   if (item.category === "Wall hangings") return "Part of our collection of wall hangings, embroidered by hand in Kashmir.";
   if (item.category === "Quilts") return "Part of our collection of hand block printed cotton quilts, made by hand in Jaipur, India.";
+  if (item.category === "Throws") return "Part of our collection of cotton throws, printed by hand in India.";
   if (item.category === "Jackets") return "Part of our collection of handmade velvet Suzani jackets, hand-embroidered in India.";
   return "";
 }
@@ -150,6 +155,12 @@ function detailLines(item) {
       "Pure 60 x 60 cotton with natural kapas cotton filling. Small shifts in colour and tiny gaps are the marks of hand printing.",
       "Made to order and dispatched within 1 to 2 weeks, with free shipping worldwide.",
     ];
+  if (item.category === "Throws")
+    return [
+      `A 100% cotton throw, ${item.technique === "Dabu print" ? "printed by hand in India with Dabu, a mud resist technique, and carved wooden blocks" : "printed by hand in India with carved wooden blocks"}.${size}`,
+      "Small shifts in colour and tiny gaps are the marks of hand printing.",
+      "In stock and ready to dispatch in 1–2 days, with free shipping worldwide.",
+    ];
   if (item.category === "Jackets")
     return [
       "Completely handmade in India, with hand Suzani embroidery on heavyweight 450 GSM cotton velvet, an embroidered stand collar, full-length sleeves and a striped lining.",
@@ -170,7 +181,7 @@ function detailLines(item) {
 }
 
 // Only chain-stitch, felted and pashmina pieces are described as made in Kashmir.
-const fromKashmir = (item) => !["Jackets", "Quilts"].includes(item.category) && !/tufted|knotted/i.test(item.technique);
+const fromKashmir = (item) => !["Jackets", "Quilts", "Throws"].includes(item.category) && !/tufted|knotted/i.test(item.technique);
 export const originOf = (item) => item.category === "Quilts" ? "Jaipur, India" : (fromKashmir(item) ? "Kashmir, India" : "Handmade in India");
 
 export function describe(item) {
@@ -203,6 +214,7 @@ export const COLLECTION_FOR = {
   "Wall hangings": "/collections/silk-wall-hangings",
   Jackets: "/collections/velvet-suzani-jackets",
   Quilts: "/collections/block-print-quilts",
+  Throws: "/collections/block-print-throws",
 };
 
 export function shortTitle(item) {

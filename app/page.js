@@ -42,6 +42,8 @@ export default function Home() {
   const wallImg = byId["4647621566"]?.images[0];
   const quilts = LISTINGS.filter((l) => l.category === "Quilts").length;
   const quiltImg = byId["4649840996"]?.images[0];
+  const throws = LISTINGS.filter((l) => l.category === "Throws").length;
+  const throwImg = byId["4650134779"]?.images[0];
   const jacketImg = byId["4645555248"]?.images[0];
 
   return (
@@ -89,6 +91,10 @@ export default function Home() {
           <Link href="/collections/block-print-quilts" className="tile">
             {quiltImg && <img src={imgUrl(quiltImg)} alt="Hand block printed cotton quilt with pink poppies on blue" loading="lazy" />}
             <span>Block print quilts <small>{quilts} designs</small></span>
+          </Link>
+          <Link href="/collections/block-print-throws" className="tile">
+            {throwImg && <img src={imgUrl(throwImg)} alt="Hand block printed cotton throw with blue palms draped over a sofa" loading="lazy" />}
+            <span>Block print throws <small>{throws} designs</small></span>
           </Link>
         </div>
       </section>

@@ -122,6 +122,23 @@ export const PAGES = {
       ["Do you ship worldwide?", "Yes. We ship worldwide, with free shipping. For orders to the United States, import duties are included."],
     ],
   },
+  "block-print-throws": {
+    h1: "Block Print & Dabu Throws",
+    metaTitle: "Hand Block Print Cotton Throws | Dabu Mud Resist Sofa Throws",
+    lede: "100% cotton throws printed by hand in India with carved wooden blocks and finished with tassels or knotted fringe.",
+    filter: (l) => l.category === "Throws",
+    body: [
+      "Each throw is 50 × 70 in (127 × 178 cm), a good size for the back of a sofa, a reading chair or the foot of a bed. All are in stock and ready to dispatch in 1–2 days.",
+      "The floral and tree designs are hand block printed. Carved wooden blocks are pressed onto the cloth one at a time, with a separate block for each colour, and lined up by eye.",
+      "The two greys and the indigo are Dabu prints. A paste of mud is pressed onto the cloth with wooden blocks before dyeing. The colour cannot reach the cloth under the mud, so the pattern appears once it is washed away.",
+    ],
+    faq: [
+      ["What are the throws made of?", "100% cotton."],
+      ["What is Dabu printing?", "A mud resist technique practised in parts of Rajasthan and Gujarat. Mud paste is printed onto the cloth by hand, the cloth is dyed, and the pattern shows in the pale colour of the cloth where the mud was."],
+      ["How do I care for a block print throw?", "Dry cleaning is recommended to protect the hand printed colours. Dry and store it away from direct sunlight."],
+      ["Do you ship worldwide?", "Yes, shipping is free worldwide. For orders to the United States, import duties are included."],
+    ],
+  },
   "block-print-quilts": {
     h1: "Hand Block Print Quilts",
     metaTitle: "Hand Block Print Cotton Quilts & Throws | Reversible Jaipuri Razai",

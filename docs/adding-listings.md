@@ -9,7 +9,7 @@
 - **detail**: one plain sentence taken from the Etsy description. Add no facts that are not there.
 - **description**: the whole Etsy description, copied as it is, with line breaks as `\n`. The story, details and care on the product page come from it (`data/stories.js`). Without it the page shows standard details for that type of piece. If Etsy has no story for a listing, write one from its photo in `data/stories-written.js`.
 - **Several sizes on Etsy**: the site sells one size per listing. Use the lowest price and the size it belongs to, and end `detail` with "The price shown is for the 2 × 5 ft size. Larger sizes, up to 8 × 10 ft, can be ordered on Etsy or by message."
-- **Category** comes from the title (`classify` in `app/catalog.js`): "Hand Block Print Quilt ...", jacket, "Silk Wall Hanging ...", cushion/pillow, pashmina/shawl/scarf, otherwise rug.
+- **Category** comes from the title (`classify` in `app/catalog.js`): "Hand Block Print Quilt ...", "Block Print Throw ..." or "Dabu Print Throw ...", jacket, "Silk Wall Hanging ...", cushion/pillow, pashmina/shawl/scarf, otherwise rug.
 - **4 weeks or more to dispatch**: also add the id to `SLOW` in `app/merchant-feed.xml/route.js`, so it stays out of Google Shopping.
 
 Check with a build (`npx next build`), then open a pull request. Vercel sometimes fails while fetching Google Fonts; an empty commit retries it.
