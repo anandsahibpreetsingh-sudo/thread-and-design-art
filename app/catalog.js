@@ -38,12 +38,13 @@ export const CONTACT = {
 
 const IMG = "https://i.etsystatic.com/60754467/";
 
-// Room photos kept on this site (public/images/cushions). Full address, because the product feeds and share links need one.
-const OWN_IMG = "https://threadanddesignart.com/images/cushions/";
+// Room photos kept on this site (public/images/cushions and public/images/rugs). Full address, because the product feeds and share links need one.
+const OWN_IMG = "https://threadanddesignart.com/images/";
 
-// code = "hash/imageid_suffix" (or "G..." raw path from the shop grid, or "S<listing id>" for a room photo on this site)
+// code = "hash/imageid_suffix" (or "G..." raw path from the shop grid, or a room photo on this site: "S<listing id>" for cushions, "R<listing id>" for rugs)
 export function imgUrl(code, size = "794xN") {
-  if (code[0] === "S") return `${OWN_IMG}${code.slice(1)}.jpg`;
+  if (code[0] === "S") return `${OWN_IMG}cushions/${code.slice(1)}.jpg`;
+  if (code[0] === "R") return `${OWN_IMG}rugs/${code.slice(1)}.jpg`;
   if (code[0] === "G") return IMG + code.slice(1).replace(/il_\d+x\d+/, "il_600x600");
   const [h, rest] = code.split("/");
   const [id, suf] = rest.split("_");
