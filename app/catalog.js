@@ -22,6 +22,16 @@ export const ARTISAN_FILM = {
   label: "Film: two artisans in Kashmir embroidering one large floral piece by hand",
 };
 
+// Computer-made (AI) film that illustrates the stitch. It does not show our artisans
+// or a rug we sell, so always keep the words "AI illustration" in its caption.
+export const STITCH_FILM = {
+  src: "/videos/chain-stitch-steps.mp4",
+  poster: "/images/chain-stitch-steps.jpg",
+  label: "AI illustration: chain stitch worked by hand with a hooked needle",
+  width: 1280,
+  height: 720,
+};
+
 // Business details shown in the footer, About page and policies.
 export const BUSINESS = {
   legalName: "JAGS",
