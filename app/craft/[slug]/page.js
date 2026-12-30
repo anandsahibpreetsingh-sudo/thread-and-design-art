@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { byId, imgUrl, ARTISANS } from "../../catalog";
+import { byId, imgUrl, ARTISANS, STITCH_FILM } from "../../catalog";
 import ArtisanFilm from "../../ArtisanFilm";
 
 const PAGES = {
@@ -39,6 +39,7 @@ const PAGES = {
       ["4411348850", 2],
     ],
     film: "Two of our artisans in Kashmir work on one large floral piece, side by side. Each fills in the design by hand, one small loop at a time.",
+    stitchFilm: "How chain stitch is made (AI illustration). The hook goes down through the cloth and brings up a loop, one after another along the drawn design.",
     cta: ["Shop chain-stitch rugs", "/shop?cat=Rugs&tech=Chain%20stitch"],
   },
   pashmina: {
@@ -162,6 +163,7 @@ export default async function Craft(props) {
             </li>
           ))}
         </ol>
+        {p.stitchFilm && <ArtisanFilm film={STITCH_FILM} caption={p.stitchFilm} />}
       </section>
 
       {p.compare && (
