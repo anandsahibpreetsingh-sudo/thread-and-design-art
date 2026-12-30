@@ -51,7 +51,7 @@ export default function QuoteForm({ piece: first }) {
   const [fallback, setFallback] = useState("");
   const done = useRef(null);
   const set = (k) => (e) => setF((v) => ({ ...v, [k]: e.target.value }));
-  const min = minimumFor(products);
+  const min = minimumFor(products, f.business);
 
   useEffect(() => {
     if (state === "sent") done.current?.focus();
@@ -121,7 +121,7 @@ export default function QuoteForm({ piece: first }) {
         </div>
       </fieldset>
       <div className="tq-two">
-        <label>Total number of pieces (minimum {min})
+        <label>Total number of pieces ({min === 1 ? "minimum 1" : `minimum ${min}, or 1 for interior designers and architects`})
           <input type="number" inputMode="numeric" required min={min} max="100000" value={f.quantity} onChange={set("quantity")} />
         </label>
         <label>Needed by (optional)

@@ -45,6 +45,7 @@ export default async function Trade(props) {
           <h2>What to know</h2>
           <ul className="ticks">
             <li><b>Minimum order</b>: {MIN_PIECES} pieces, or {MIN_COVERS} if you only need cushion covers</li>
+            <li><b>Interior designers and architects</b>: single pieces are welcome for design projects. The {MIN_PIECES}-piece minimum applies to shops and bulk orders</li>
             <li><b>Custom work</b>: we can change the size and colours, or make your own design</li>
             <li><b>Price</b>: depends on the quantity, size and design</li>
           </ul>
