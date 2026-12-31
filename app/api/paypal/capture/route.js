@@ -6,6 +6,7 @@ import { guard, readJson } from "../../../../lib/guard";
 
 export const dynamic = "force-dynamic";
 
+const DAY = 24 * 60 * 60 * 1000;
 const squash = (s) => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 export async function POST(request) {
@@ -27,14 +28,16 @@ export async function POST(request) {
     lines = cart.lines;
     const { rates } = await getRates();
     const due = lines.length ? cartTotal(lines, unit.amount?.currency_code, rates, unit.shipping?.address?.country_code) : null;
+    // The money may already be taken, if the answer to an earlier try never reached the buyer's browser.
+    const paid = found.data?.status === "COMPLETED";
     if (!found.ok || found.data.purchase_units.length !== 1 || cart.left || !due || !(Number(unit.amount.value) >= due * 0.95)) {
       console.error("paypal capture refused", paypalProblem(found));
-      return Response.json({ error: "This payment could not be checked. You have not been charged. Please start again." }, { status: 400 });
+      return Response.json({ error: paid ? "unconfirmed" : "This payment could not be checked. You have not been charged. Please start again." }, { status: 400 });
     }
-    r = await paypal(`/v2/checkout/orders/${orderID}/capture`);
+    r = paid ? found : await paypal(`/v2/checkout/orders/${orderID}/capture`);
   } catch (e) {
     console.error("paypal capture", e);
-    return Response.json({ error: "PayPal is not available right now. Please check your PayPal account before you try again." }, { status: 503 });
+    return Response.json({ error: "unconfirmed" }, { status: 503 });
   }
   const cap = r.data?.purchase_units?.[0]?.payments?.captures?.[0];
   if (!r.ok || r.data.status !== "COMPLETED" || !cap) {
@@ -42,6 +45,9 @@ export async function POST(request) {
     const declined = r.data?.details?.some?.((d) => d.issue === "INSTRUMENT_DECLINED");
     return Response.json({ error: declined ? "declined" : "PayPal could not complete the payment." }, { status: 402 });
   }
+
+  // An old payment sent again must not look like a new order.
+  if (cap.create_time && Date.now() - Date.parse(cap.create_time) > DAY) return Response.json({ ok: true, ref: cap.id });
 
   const { buyer } = cleanBuyer(body.buyer);
   if (buyer) {

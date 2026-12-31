@@ -112,12 +112,20 @@ export default function CheckoutClient() {
             },
             onApprove: async (data, actions) => {
               setBusy(true);
-              const r = await fetch("/api/paypal/capture", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ orderID: data.orderID, buyer: buyerRef.current }),
-              });
-              const d = await r.json();
+              const send = async () => {
+                const r = await fetch("/api/paypal/capture", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ orderID: data.orderID, buyer: buyerRef.current }),
+                });
+                return { r, d: await r.json() };
+              };
+              // If the connection drops, ask once more: the server never takes the same payment twice.
+              const { r, d } = await send().catch(send).catch(() => ({ r: { ok: false }, d: { error: "unconfirmed" } }));
+              if (d.error === "unconfirmed") {
+                setBusy(false);
+                return setError(`We could not confirm the payment. Please don't pay again: check your PayPal account, or message us on WhatsApp with this ID: ${data.orderID}`);
+              }
               if (d.error === "declined") {
                 setBusy(false);
                 return actions.restart();

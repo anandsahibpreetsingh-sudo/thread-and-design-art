@@ -1,6 +1,11 @@
+import { PAY } from "../lib/pay";
+
 // Shop policies for orders placed on this website. The returns policy differs from the Etsy shop's, which is set on Etsy.
 // Each section: [heading, paragraph or list of paragraphs].
-export const POLICIES_UPDATED = "29 December 2026";
+export const POLICIES_UPDATED = "31 December 2026";
+
+// Names only the gateways that are switched on.
+const GATEWAYS = PAY.paypal ? "Razorpay or PayPal" : "Razorpay";
 
 export const POLICIES = {
   shipping: {
@@ -49,7 +54,7 @@ export const POLICIES = {
       ["Who we are", "Thread and Design Art is the retail business of the Anand family, whose company Anand Creations has made and exported handmade Kashmiri textiles since 1998. The website is run by JAGS, a sole proprietorship owned by Sahibpreet Singh Anand, at O-2 LGF, Chittaranjan Park, New Delhi 110019, India."],
       ["Products", "Every piece is handmade, and most are one of a kind. Colours can look slightly different on different screens, and small variations in stitching are part of handmade work. Sizes are approximate."],
       ["Prices and currency", "Our prices are set in Indian rupees. Prices in other currencies are converted at the current exchange rate, and you are charged the amount shown on the payment button at checkout. Your bank may add its own foreign-transaction fee."],
-      ["Payment", "Payments on this website are processed securely by Razorpay. We never see or store your full card details."],
+      ["Payment", `Payments on this website are processed securely by ${GATEWAYS}. We never see or store your full card details.`],
       ["Availability", "Because most pieces are one of a kind and are also listed on our Etsy shop, a piece can occasionally sell elsewhere at the same moment. If that happens, we will contact you straight away and either offer a similar piece made to order or refund you in full."],
       ["Shipping and returns", "See our shipping policy and returns & refunds policy."],
       ["Questions and complaints", "Customer care and grievance officer: Sahibpreet Singh Anand, proprietor. Email threadanddesignart@gmail.com or WhatsApp +91 97975 55005. We acknowledge every complaint within 48 hours and aim to resolve it within one month."],
@@ -60,8 +65,8 @@ export const POLICIES = {
     title: "Privacy policy",
     intro: "This explains what we collect when you use this website or comment on our Facebook Page, and what we do with it.",
     sections: [
-      ["What we collect", "When you place an order we collect your name, email address, phone number and shipping address. Payment details are entered with Razorpay, not on our site. When you ask for a trade or bulk quote we collect the contact details, order details and any photo you send with the form."],
-      ["How we use it", "We use your details only to process, ship and support your order, and to reply when you contact us or ask for a quote. We share your shipping details with the courier, and your payment details are handled by Razorpay under its own privacy policy."],
+      ["What we collect", `When you place an order we collect your name, email address, phone number and shipping address. Payment details are entered with ${GATEWAYS}, not on our site. When you ask for a trade or bulk quote we collect the contact details, order details and any photo you send with the form.`],
+      ["How we use it", `We use your details only to process, ship and support your order, and to reply when you contact us or ask for a quote. We share your shipping details with the courier, and your payment details are handled by ${GATEWAYS} under its own privacy policy.`],
       ["What we don't do", "We do not sell your personal information, and we do not send marketing emails unless you ask us to."],
       ["Stored in your browser", "The site remembers your saved pieces and your chosen currency in your own browser. Your approximate country is used only to show prices in your currency."],
       ["Facebook comments", "When you comment on our Facebook Page, we may store your name and comment in our own private tool for up to 90 days, so that we can reply. We may use an AI service to help draft a reply. A person reads every reply before it is sent. You can ask us to delete your comment from our records by emailing us."],
