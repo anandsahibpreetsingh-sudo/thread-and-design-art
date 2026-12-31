@@ -23,11 +23,11 @@ export const ARTISAN_FILM = {
 };
 
 // Computer-made (AI) film that illustrates the stitch. It does not show our artisans
-// or a rug we sell, so always keep the words "AI illustration" in its caption.
+// or a rug we sell, so never caption it as our workshop, our artisans or our product.
 export const STITCH_FILM = {
   src: "/videos/chain-stitch-steps.mp4",
   poster: "/images/chain-stitch-steps.jpg",
-  label: "AI illustration: chain stitch worked by hand with a hooked needle",
+  label: "Illustrative film: chain stitch worked by hand with a hooked needle",
   width: 1280,
   height: 720,
 };
