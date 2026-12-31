@@ -11,7 +11,7 @@ const PAGES = {
     lede:
       "A chain-stitch rug is embroidered, not woven. A hooked needle draws loops of yarn through a base cloth, one chain at a time, until the whole design is filled in.",
     steps: [
-      ["The base cloth", "A tightly woven base cloth is stretched on a frame so the surface stays taut while it is stitched."],
+      ["The base cloth", "The work starts with a tightly woven base cloth. The artisan sits on the floor and drapes it over the knees, with no loom or frame."],
       ["The design", "The pattern is drawn or printed onto the cloth. Traditional motifs include Aubusson florals, tree of life, kilim geometry and modern art."],
       ["The hooked needle", "The artisan works with a short hooked needle, often called an aari. Each pull creates a loop that locks into the one before, forming a continuous chain."],
       ["Filling in colour", "Rows of chain stitch are laid side by side in wool, silk or crewel yarn. Tight rows give the rug its dense, textured surface and sharp colour detail."],
@@ -36,7 +36,7 @@ const PAGES = {
       ["4332018119", 1],
       ["4331608121", 2],
       ["4338424780", 1],
-      ["4411348850", 2],
+      ["4333266320", 0],
     ],
     film: "Two of our artisans in Kashmir work on one large floral piece, side by side. Each fills in the design by hand, one small loop at a time.",
     stitchFilm: "How chain stitch is made (AI illustration). The hook goes down through the cloth and brings up a loop, one after another along the drawn design.",

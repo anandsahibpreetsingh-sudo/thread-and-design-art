@@ -40,7 +40,7 @@ export const PAGES = {
       ["Can chain-stitch rugs be made in custom designs?", "Yes. We make custom designs and sizes to order."],
     ],
     craft: true,
-    photos: [["4332018119", 1], ["4331608121", 2], ["4338424780", 1], ["4411348850", 2]],
+    photos: [["4332018119", 1], ["4331608121", 2], ["4338424780", 1], ["4333266320", 0]],
     sizes: [
       ["2 × 3 ft (60 × 90 cm)", "Beside a bed, at a door or as a wall hanging"],
       ["3 × 5 ft (90 × 150 cm)", "Entryway, study or reading corner"],

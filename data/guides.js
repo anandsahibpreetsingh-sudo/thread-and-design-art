@@ -10,7 +10,7 @@ export const GUIDES = {
         { p: "Choose a chain stitch rug for detailed, colourful designs, a flatter surface and a lower price for the size. Choose a hand-knotted rug if you want a deep pile and the hardest-wearing option for a busy room." },
       ]],
       ["How each one is made", [
-        { p: "A chain stitch rug is embroidered. The artisan pulls loops of wool or silk through a stretched cotton cloth with a hooked needle, row beside row, until the whole cloth is covered." },
+        { p: "A chain stitch rug is embroidered. The artisan pulls loops of wool or silk through a cotton cloth with a hooked needle, row beside row, until the whole cloth is covered." },
         { p: "A hand-knotted rug is built on a loom. Each small knot is tied around the warp threads by hand, then the pile is cut level. A finely knotted rug holds a very large number of knots, which is why it can take many months." },
       ]],
       ["Side by side", [
