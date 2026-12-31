@@ -55,7 +55,7 @@ export default function Header() {
         </button>
         <Link href="/" className="logo" onClick={() => setOpen(false)}>
           <RugMark width={48} bg="transparent" className="logo-mark" />
-          THREAD <i>&amp;</i> DESIGN ART
+          THREAD <i>&amp;</i> DESIGN ART<sup className="tm">™</sup>
         </Link>
         <nav className="nav" aria-label="Main">
           {NAV.slice(0, 5).map((n) => (

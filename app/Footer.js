@@ -11,7 +11,7 @@ export default function Footer() {
         <div>
           <RugMark width={88} ink="#f3eee5" brass="#c9a876" bg="transparent" className="ftr-mark" />
           <p className="logo sm">
-            THREAD <i>&amp;</i> DESIGN ART
+            THREAD <i>&amp;</i> DESIGN ART<sup className="tm">™</sup>
           </p>
           <p className="muted">
             Handmade Kashmiri chain-stitch rugs, cushion covers and pashmina, made by artisans and
@@ -67,7 +67,7 @@ export default function Footer() {
       <div className="wrap fine">
         Thread and Design Art is a trading name of {BUSINESS.legalName} (proprietor: {BUSINESS.proprietor}), {BUSINESS.address}.
         <br />
-        © {new Date().getFullYear()} Thread and Design Art. All rights reserved. ·{" "}
+        © {new Date().getFullYear()} Thread and Design Art™. All rights reserved. ·{" "}
         <Link href="/policies/shipping">Shipping</Link> · <Link href="/policies/returns">Returns &amp; refunds</Link> ·{" "}
         <Link href="/policies/terms">Terms</Link> · <Link href="/policies/privacy">Privacy</Link>
       </div>
