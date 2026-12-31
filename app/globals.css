@@ -303,6 +303,7 @@ tbody th { font-weight: 500; color: var(--ink); }
 .co h1 { margin-bottom: 24px; }
 .co-grid { display: grid; gap: 36px; }
 @media (min-width: 900px) { .co-grid { grid-template-columns: 340px 1fr; align-items: start; } .co-item { position: sticky; top: 100px; } }
+.co-main { scroll-margin-top: 100px; }
 .co-item img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 14px; }
 .co-item h2 { font-size: 20px; margin: 0 0 8px; }
 .co-lines { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 14px; }
