@@ -39,7 +39,7 @@ const PAGES = {
       ["4333266320", 0],
     ],
     film: "Two of our artisans in Kashmir work on one large floral piece, side by side. Each fills in the design by hand, one small loop at a time.",
-    stitchFilm: "How chain stitch is made (AI illustration). The hook goes down through the cloth and brings up a loop, one after another along the drawn design.",
+    stitchFilm: "An illustrative film of how chain stitch is made. The hook goes down through the cloth and brings up a loop, one after another along the drawn design.",
     cta: ["Shop chain-stitch rugs", "/shop?cat=Rugs&tech=Chain%20stitch"],
   },
   pashmina: {
