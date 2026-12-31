@@ -56,6 +56,8 @@ export default function CheckoutClient() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const ppRef = useRef(null);
+  const mainRef = useRef(null);
+  const lastStep = useRef(step);
   // Some pieces cost less outside the US, so the price follows the shipping address.
   const shipTo = buyer.country || country;
   const total = cartInr(lines, shipTo);
@@ -72,6 +74,13 @@ export default function CheckoutClient() {
   const useRazorpay = PAY.razorpay && (inIndia || RAZORPAY_INTL);
   const cannotPay = !!buyer.country && !usePaypal && !useRazorpay;
   const viewing = inIndia ? "INR" : currency;
+
+  // The payment step is much shorter than the address form, so without this the buyer is left looking at the footer.
+  useEffect(() => {
+    if (lastStep.current === step) return;
+    lastStep.current = step;
+    mainRef.current?.scrollIntoView({ block: "start" });
+  }, [step]);
 
   // Fetch the exact amounts once the address is filled in.
   useEffect(() => {
@@ -247,7 +256,7 @@ export default function CheckoutClient() {
           <p className="muted">{single ? <Link href={`/product/${id}`}>← Back to the piece</Link> : <Link href="/shop">← Back to the shop</Link>}</p>
         </aside>
 
-        <div className="co-main">
+        <div className="co-main" ref={mainRef}>
           {step === "address" ? (
             <form onSubmit={submitAddress} className="co-form">
               <h2>Shipping address</h2>
